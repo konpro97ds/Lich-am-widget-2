@@ -4,7 +4,7 @@
     <!-- Gờ trắng bắt sáng phía dưới tạo chiều sâu lõm -->
     <item android:top="1dp">
         <shape android:shape="rectangle">
-            <corners android:radius="16dp" />
+            <corners android:radius="14dp" />
             <solid android:color="#D9FFFFFF" />
         </shape>
     </item>
@@ -12,7 +12,7 @@
     <!-- Lòng khay lún mờ -->
     <item android:bottom="1dp">
         <shape android:shape="rectangle">
-            <corners android:radius="16dp" />
+            <corners android:radius="14dp" />
             <gradient
                 android:angle="270"
                 android:startColor="#260F172A"
@@ -29,13 +29,13 @@
         android:left="1dp"
         android:top="1dp"
         android:right="1dp"
-        android:bottom="14dp">
+        android:bottom="12dp">
         <shape android:shape="rectangle">
             <corners
-                android:topLeftRadius="15dp"
-                android:topRightRadius="15dp"
-                android:bottomLeftRadius="8dp"
-                android:bottomRightRadius="8dp" />
+                android:topLeftRadius="13dp"
+                android:topRightRadius="13dp"
+                android:bottomLeftRadius="7dp"
+                android:bottomRightRadius="7dp" />
             <gradient
                 android:angle="270"
                 android:startColor="#290F172A"

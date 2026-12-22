@@ -1129,7 +1129,28 @@
                     android:textStyle="bold" />
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="Kiểu phông chữ" android:textColor="@color/text_secondary" android:textSize="12sp" />
                 <Spinner android:id="@+id/sp_font_type" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="10dp" android:background="@drawable/bg_field" />
-                <Button android:id="@+id/btn_pick_font" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_btn_glass" android:text="Nạp file phông chữ riêng (.ttf / .otf)" android:textAllCaps="false" android:textColor="@color/btn_glass_text" android:textStyle="bold" />
+                <Button android:id="@+id/btn_pick_font" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_btn_glass" android:contentDescription="Nạp một file phông chữ hoặc thư pháp riêng" android:text="Nạp 1 file phông chữ / thư pháp (.ttf / .otf)" android:textAllCaps="false" android:textColor="@color/btn_glass_text" android:textStyle="bold" />
+                <Button android:id="@+id/btn_pick_font_folder" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_btn_glass" android:contentDescription="Chọn thư mục phông chữ tự động trên máy" android:text="Chọn thư mục phông chữ tự động trên máy" android:textAllCaps="false" android:textColor="@color/btn_glass_text" android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tv_font_folder_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="Chưa chọn thư mục. Khi chọn thư mục, ứng dụng sẽ tự động quét các file .ttf / .otf trên máy."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11.5sp" />
+                <Button
+                    android:id="@+id/btn_choose_folder_font"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_btn_glass"
+                    android:contentDescription="Chọn phông chữ từ thư mục đã liên kết"
+                    android:text="Chọn phông chữ trong thư mục"
+                    android:textAllCaps="false"
+                    android:textColor="@color/btn_glass_text"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
                 <TextView
                     android:id="@+id/tv_custom_font_sample"
                     android:layout_width="match_parent"

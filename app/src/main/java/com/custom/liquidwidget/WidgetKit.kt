@@ -206,37 +206,65 @@ object WidgetKit {
         if (o.clockDate) txt(R.id.tv_clock_date, dateShort, main)
         else rv.setViewVisibility(R.id.tv_clock_date, View.GONE)
 
-        val nextEv = if (o.countdownMode != "OFF")
+        val customEventsToday = CustomEventStore.eventsOn(prefs, dd, mm, yy)
+        val customTitlesToday = customEventsToday.joinToString(" · ") { it.title }
+        val customDetailsToday = CustomEventStore.formatEventDetails(customEventsToday)
+        val gcalOnlyKey = String.format(Locale.US, "gcal_vn_%04d%02d%02d", yy, mm, dd)
+        val gcalOnlyToday = prefs.getString(gcalOnlyKey, null)?.trim().orEmpty()
+        val topEventTitle = when {
+            customTitlesToday.isNotEmpty() -> customTitlesToday
+            gcalOnlyToday.isNotEmpty() -> gcalOnlyToday
+            holidayNameForDisplay.isNotEmpty() -> holidayNameForDisplay
+            else -> ""
+        }
+
+        val nextEv = if (o.countdownMode == "SOLAR" || o.countdownMode == "LUNAR")
             LunarCalendar.getNextEvent(dd, mm, yy) { c -> LiquidWidgetProvider.gcalEventOn(prefs, c) } else null
+        val nextCustomEv = if (o.countdownMode != "OFF")
+            CustomEventStore.getNextCustomEvent(prefs, dd, mm, yy, 365) else null
         val countdown = nextEv?.let { LunarCalendar.countdownText(it.first, it.second) } ?: ""
+        val customCountdown = nextCustomEv?.let { CustomEventStore.countdownTextForCustom(it.first, it.second) } ?: ""
+        val customIsSooner = nextCustomEv != null && (nextEv == null || nextCustomEv.second <= nextEv.second)
+        val solarCountdown = when (o.countdownMode) {
+            "CUSTOM" -> customCountdown
+            "SOLAR" -> if (customIsSooner) customCountdown else countdown
+            "LUNAR" -> if (!customIsSooner && customCountdown.isNotEmpty()) customCountdown else ""
+            else -> ""
+        }
+        val lunarCountdown = when (o.countdownMode) {
+            "LUNAR" -> if (customIsSooner) customCountdown else countdown
+            "SOLAR" -> if (!customIsSooner && customCountdown.isNotEmpty()) customCountdown else ""
+            else -> ""
+        }
         val solarBase = String.format(Locale.US, "%s, %02d/%02d/%d", DOW[dowIdx], dd, mm, yy)
         val twoLineSolar = type == WType.FLIP || type == WType.FLIPFC || type == WType.DUAL || type == WType.STATS
-        val solar = if (o.countdownMode == "SOLAR" && countdown.isNotEmpty()) {
-            if (twoLineSolar) "$solarBase\n$countdown" else "$solarBase · $countdown"
+        val solar = if (solarCountdown.isNotEmpty()) {
+            if (twoLineSolar) "$solarBase\n$solarCountdown" else "$solarBase · $solarCountdown"
         } else solarBase
         txt(R.id.tv_solar, solar, main)
         val lunarBase = lunar.third
-        val lunarLine = when {
-            holidayNameForDisplay.isNotEmpty() -> "$holidayNameForDisplay · $lunarBase"
-            o.countdownMode == "LUNAR" && countdown.isNotEmpty() -> "$lunarBase · $countdown"
-            else -> lunarBase
-        }
+        val lunarLine = if (lunarCountdown.isNotEmpty()) "$lunarBase · $lunarCountdown" else lunarBase
         txt(R.id.tv_lunar, lunarLine, accent, 10.5f * o.lunarScale / 100f)
 
-        // ---- lời chào + ca dao ----
+        // ---- lời chào + ghi chú sự kiện / ca dao ----
         val curTemp = prefs.getInt("last_temp_val", 28)
         val maxTemp = prefs.getInt("last_max_val", 32)
-        val festival = if (holidayNameForDisplay.isNotEmpty()) holidayNameForDisplay else LiquidWidgetProvider.gcalEventOn(prefs, cal)
         rv.setTextViewText(
             R.id.tv_greeting,
             LiquidWidgetProvider.composeGreeting(
-                LiquidWidgetProvider.buildSmartGreeting(hour, "NONE", weatherEff, curTemp, maxTemp), cal, festival, accent, false
+                LiquidWidgetProvider.buildSmartGreeting(hour, "NONE", weatherEff, curTemp, maxTemp), cal, topEventTitle, accent, false
             )
         )
         rv.setTextColor(R.id.tv_greeting, main)
         val quote = LunarCalendar.pickQuote(o.quoteMode, holiday, dd, mm, yy)
-        if (quote.isNotEmpty()) {
-            txt(R.id.tv_quote, "“$quote”", soft)
+        val quoteTextToShow = when {
+            customDetailsToday.isNotBlank() -> "📝 $customDetailsToday"
+            o.quoteMode == "EVENT" -> ""
+            quote.isNotEmpty() -> "“$quote”"
+            else -> ""
+        }
+        if (quoteTextToShow.isNotEmpty()) {
+            txt(R.id.tv_quote, quoteTextToShow, soft)
             rv.setViewVisibility(R.id.tv_quote, View.VISIBLE)
         } else rv.setViewVisibility(R.id.tv_quote, View.GONE)
 

@@ -22,7 +22,7 @@
         <aapt:attr name="android:animation">
             <objectAnimator
                 android:propertyName="translateX"
-                android:duration="4800"
+                android:duration="7600"
                 android:valueFrom="-80"
                 android:valueTo="440"
                 android:repeatCount="infinite"

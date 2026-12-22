@@ -75,11 +75,9 @@ class MainActivity : AppCompatActivity() {
         "Chữ kỹ thuật số (Monospace)",
         "Nét mảnh hiện đại (Sans Light)",
         "Nghiêng nghệ thuật (Serif Italic)",
-        "Thư pháp Việt (Charm)",
-        "Thư pháp mềm mại (Dancing Script)",
-        "Phông chữ riêng đã nạp (.ttf)"
+        "Phông chữ / Thư pháp tự chọn (.ttf / .otf)"
     )
-    private val fontValues = listOf("DEFAULT", "SERIF", "MONO", "LIGHT", "ITALIC", "CALLIGRAPHY", "CALLIGRAPHY_SOFT", "CUSTOM")
+    private val fontValues = listOf("DEFAULT", "SERIF", "MONO", "LIGHT", "ITALIC", "CUSTOM")
 
     private val bgLabels = listOf("Xanh Đêm Sâu (#0F172A)", "Đen Kính Mờ (#090D16)", "Xanh Đại Dương (#0C4A6E)", "Tím Hoàng Hôn (#311042)", "Rêu Ngọc Lục (#064E3B)")
     private val bgValues = listOf("#0F172A", "#090D16", "#0C4A6E", "#311042", "#064E3B")
@@ -186,6 +184,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var sbColonSize: SeekBar
     private lateinit var tvColonSizeVal: TextView
     private lateinit var tvCustomFontSample: TextView
+    private lateinit var btnPickFontFolder: Button
+    private lateinit var btnChooseFolderFont: Button
+    private lateinit var tvFontFolderStatus: TextView
+    private var folderFontEntries: List<CustomFontStore.FontFileEntry> = emptyList()
     private lateinit var spQuoteMode: Spinner
     private lateinit var spWeatherSource: Spinner
     private lateinit var etWeatherKey: EditText
@@ -261,6 +263,7 @@ class MainActivity : AppCompatActivity() {
     private val thumbnailCache = HashMap<String, android.graphics.Bitmap>()
     private val syncHandler = android.os.Handler(android.os.Looper.getMainLooper())
     private var syncTimeoutRunnable: Runnable? = null
+    private var previewDebounceRunnable: Runnable? = null
     private var selectedType: WType? = null
     private var swipePreviewPage: Int = 0
     private var lastRenderedAltType: WType? = null
@@ -277,8 +280,8 @@ class MainActivity : AppCompatActivity() {
 
     private val styleLabels = listOf("Kính lỏng", "Sáng", "Tối", "Trong suốt")
     private val styleValues = listOf("LIQUID", "LIGHT", "DARK", "CLEAR")
-    private val countdownLabels = listOf("Tắt", "Ở dòng ngày dương (thứ, ngày tháng năm)", "Ở dòng âm lịch")
-    private val countdownValues = listOf("OFF", "SOLAR", "LUNAR")
+    private val countdownLabels = listOf("Tắt", "Ở dòng ngày dương (thứ, ngày tháng năm)", "Ở dòng âm lịch", "Chỉ đếm ngược sự kiện của tôi")
+    private val countdownValues = listOf("OFF", "SOLAR", "LUNAR", "CUSTOM")
     private var currentTab = 0
     private var expandedCustIndex = 0
     private var isUiReady = false
@@ -333,33 +336,47 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
+            applyCustomFontUri(uri, preferredName = null)
+        }
+    }
+
+    private val pickFontFolderLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { treeUri: Uri? ->
+        if (treeUri != null) {
             try {
-                val outFile = File(filesDir, "custom_font.ttf")
-                contentResolver.openInputStream(uri)?.use { input ->
-                    FileOutputStream(outFile).use { output ->
-                        input.copyTo(output)
-                    }
-                }
-                // Xác thực file phông chữ hợp lệ
-                val tf = Typeface.createFromFile(outFile)
-                var displayName = "custom_font.ttf"
-                contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
-                    if (c.moveToFirst()) {
-                        val idx = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
-                        if (idx >= 0) displayName = c.getString(idx) ?: displayName
-                    }
-                }
-                prefs.edit()
-                    .putString("font_type", "CUSTOM")
-                    .putString("custom_font_name", displayName)
-                    .apply()
+                contentResolver.takePersistableUriPermission(
+                    treeUri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (_: SecurityException) {}
+            val folderName = CustomFontStore.saveFolderUri(this, prefs, treeUri)
+            val (entries, autoApplied) = CustomFontStore.syncAutoFromFolder(this, prefs, autoApplyFirstIfMissing = true)
+            folderFontEntries = entries
+            refreshFolderFontsUi()
+            if (autoApplied != null) {
                 spFontType.setSelection(fontValues.indexOf("CUSTOM"))
-                refreshCustomFontSample(tf, displayName)
+                refreshCustomFontSample(customNameOverride = autoApplied.displayName)
+                refreshInfoTexts()
                 updateLivePreview()
                 refreshWidgets()
-                Toast.makeText(this, "Đã lưu & áp dụng phông chữ: $displayName", Toast.LENGTH_SHORT).show()
-            } catch (e: Exception) {
-                Toast.makeText(this, "Lỗi đọc file phông chữ: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Đã liên kết \"$folderName\" (${entries.size} phông) và tự áp dụng ${autoApplied.displayName}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else if (entries.isNotEmpty()) {
+                Toast.makeText(
+                    this,
+                    "Đã liên kết \"$folderName\": tìm thấy ${entries.size} phông chữ .ttf/.otf",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                Toast.makeText(
+                    this,
+                    "Thư mục \"$folderName\" chưa có file .ttf hoặc .otf nào.",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
@@ -461,6 +478,9 @@ class MainActivity : AppCompatActivity() {
         sbColonSize = findViewById(R.id.sb_colon_size)
         tvColonSizeVal = findViewById(R.id.tv_colon_size_val)
         tvCustomFontSample = findViewById(R.id.tv_custom_font_sample)
+        btnPickFontFolder = findViewById(R.id.btn_pick_font_folder)
+        btnChooseFolderFont = findViewById(R.id.btn_choose_folder_font)
+        tvFontFolderStatus = findViewById(R.id.tv_font_folder_status)
         spQuoteMode = findViewById(R.id.sp_quote_mode)
         spWeatherSource = findViewById(R.id.sp_weather_source)
         etWeatherKey = findViewById(R.id.et_weather_key)
@@ -579,10 +599,11 @@ class MainActivity : AppCompatActivity() {
         val seekListener = object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar?, p: Int, fromUser: Boolean) {
                 syncSeekLabels()
-                updateLivePreview()
+                scheduleLivePreview(immediate = false)
             }
             override fun onStartTrackingTouch(sb: SeekBar?) {}
             override fun onStopTrackingTouch(sb: SeekBar?) {
+                scheduleLivePreview(immediate = true)
                 if (currentTab == 3 && (sb === sbBgAlpha || sb === sbFrost || sb === sbClockSize || sb === sbTextScale)) {
                     buildGallery()
                 }
@@ -611,7 +632,14 @@ class MainActivity : AppCompatActivity() {
         spLayoutMode.setSelection(prefs.getInt("layout_mode", 0).coerceIn(0, 2))
 
         spFontType.adapter = adapterOf(fontLabels)
-        spFontType.setSelection(fontValues.indexOf(prefs.getString("font_type", "DEFAULT")).coerceAtLeast(0))
+        val savedFontRaw = prefs.getString("font_type", "DEFAULT") ?: "DEFAULT"
+        val normalizedSavedFont = when (savedFontRaw) {
+            "CALLIGRAPHY", "CALLIGRAPHY_SOFT" -> if (CustomFontStore.hasCustomFont(this)) "CUSTOM" else "DEFAULT"
+            else -> savedFontRaw
+        }
+        spFontType.setSelection(fontValues.indexOf(normalizedSavedFont).coerceAtLeast(0))
+        folderFontEntries = CustomFontStore.loadCachedEntries(prefs)
+        refreshFolderFontsUi()
 
         spBgColor.adapter = adapterOf(bgLabels)
         spBgColor.setSelection(bgValues.indexOf(prefs.getString("bg_color", "#0F172A")).coerceAtLeast(0))
@@ -768,7 +796,7 @@ class MainActivity : AppCompatActivity() {
             val hdr = findViewById<View>(hdrId)
             ColorOsMotion.bindTapGlow(hdr, scaleDown = 0.98f, delayForScroll = true)
             hdr.setOnClickListener {
-                if (isUiReady && ::rootMain.isInitialized) {
+                if (isUiReady && ::rootMain.isInitialized && !DevicePerfProfile.isLowEnd(this)) {
                     val tr = TransitionSet().apply {
                         ordering = TransitionSet.ORDERING_TOGETHER
                         addTransition(ChangeBounds())
@@ -802,10 +830,14 @@ class MainActivity : AppCompatActivity() {
         ColorOsMotion.bindTapGlow(btnPinWidget, scaleDown = 0.96f, delayForScroll = false)
         ColorOsMotion.bindTapGlow(btnApply, scaleDown = 0.96f, delayForScroll = false)
         ColorOsMotion.bindTapGlow(btnPickFont, scaleDown = 0.97f, delayForScroll = true)
+        ColorOsMotion.bindTapGlow(btnPickFontFolder, scaleDown = 0.97f, delayForScroll = true)
+        ColorOsMotion.bindTapGlow(btnChooseFolderFont, scaleDown = 0.97f, delayForScroll = true)
         ColorOsMotion.bindTapGlow(btnSyncWeather, scaleDown = 0.97f, delayForScroll = true)
         ColorOsMotion.bindTapGlow(btnSearchPlace, scaleDown = 0.96f, delayForScroll = true)
         ColorOsMotion.bindTapGlow(findViewById(R.id.btn_author_menu), scaleDown = 0.92f, delayForScroll = false)
         btnPickFont.setOnClickListener { pickFontLauncher.launch("*/*") }
+        btnPickFontFolder.setOnClickListener { pickFontFolderLauncher.launch(null) }
+        btnChooseFolderFont.setOnClickListener { openFolderFontPicker() }
 
         btnSyncWeather.setOnClickListener {
             flushKeyDraft()
@@ -899,6 +931,21 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (::tvFontFolderStatus.isInitialized && CustomFontStore.getFolderUri(prefs) != null) {
+            Thread {
+                val (entries, autoApplied) = CustomFontStore.syncAutoFromFolder(this, prefs, autoApplyFirstIfMissing = true)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    folderFontEntries = entries
+                    refreshFolderFontsUi()
+                    if (autoApplied != null && ::spFontType.isInitialized) {
+                        spFontType.setSelection(fontValues.indexOf("CUSTOM"))
+                        refreshCustomFontSample(customNameOverride = autoApplied.displayName)
+                        refreshWidgets()
+                    }
+                }
+            }.start()
+        }
         if (::tvWeatherStatus.isInitialized) refreshWeatherStatus()
         if (::pbSyncWeatherSpin.isInitialized) applySyncSpinnerUi(WeatherWorker.isSyncing(prefs))
         if (isUiReady && currentTab != 0 && ::previewRoot.isInitialized) updateLivePreview()
@@ -927,6 +974,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        previewDebounceRunnable?.let { syncHandler.removeCallbacks(it) }
+        previewDebounceRunnable = null
         PowerPolicy.isAppForeground = false
         if (::previewRoot.isInitialized) WidgetPreviewHelper.pausePreviewAnimations(previewRoot)
         try { unregisterReceiver(batteryReceiver) } catch (_: Exception) {}
@@ -934,6 +983,21 @@ class MainActivity : AppCompatActivity() {
         sendBroadcast(Intent(this, LiquidWidgetProvider::class.java).apply {
             action = "com.custom.liquidwidget.UNFREEZE_ANIMATIONS"
         })
+    }
+
+    private fun scheduleLivePreview(immediate: Boolean) {
+        previewDebounceRunnable?.let { syncHandler.removeCallbacks(it) }
+        if (immediate) {
+            previewDebounceRunnable = null
+            updateLivePreview()
+            return
+        }
+        val r = Runnable {
+            previewDebounceRunnable = null
+            if (!isFinishing && !isDestroyed) updateLivePreview()
+        }
+        previewDebounceRunnable = r
+        syncHandler.postDelayed(r, DevicePerfProfile.previewDebounceMs(this))
     }
 
     // ------------------------------------------------------------------ tab & accordion
@@ -1062,14 +1126,80 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun applyCustomFontUri(uri: Uri, preferredName: String?) {
+        try {
+            val (outFile, displayName) = CustomFontStore.importFontFromUri(this, uri, preferredName)
+            val tf = Typeface.createFromFile(outFile)
+            prefs.edit()
+                .putString("font_type", "CUSTOM")
+                .putString(CustomFontStore.PREF_FONT_NAME, displayName)
+                .apply()
+            spFontType.setSelection(fontValues.indexOf("CUSTOM"))
+            refreshCustomFontSample(tf, displayName)
+            refreshFolderFontsUi()
+            refreshInfoTexts()
+            updateLivePreview()
+            refreshWidgets()
+            Toast.makeText(this, "Đã lưu & áp dụng phông chữ: $displayName", Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Lỗi đọc file phông chữ: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun refreshFolderFontsUi() {
+        if (!::tvFontFolderStatus.isInitialized || !::btnChooseFolderFont.isInitialized) return
+        val folderUri = CustomFontStore.getFolderUri(prefs)
+        val folderName = prefs.getString(CustomFontStore.PREF_FOLDER_NAME, null)?.takeIf { it.isNotBlank() }
+            ?: folderUri?.let { CustomFontStore.getFolderDisplayName(this, it) }
+        if (folderUri == null) {
+            tvFontFolderStatus.text = "Chưa chọn thư mục. Khi chọn thư mục, ứng dụng sẽ tự động quét các file .ttf / .otf trên máy."
+            btnChooseFolderFont.visibility = View.GONE
+            return
+        }
+        val count = folderFontEntries.size
+        val activeName = prefs.getString(CustomFontStore.PREF_FONT_NAME, "").orEmpty()
+        if (count == 0) {
+            tvFontFolderStatus.text = "Thư mục \"$folderName\": chưa tìm thấy file .ttf / .otf."
+            btnChooseFolderFont.visibility = View.GONE
+        } else {
+            val activeLabel = if (activeName.isNotBlank()) " · Đang dùng: $activeName" else ""
+            tvFontFolderStatus.text = "Thư mục \"$folderName\": tự động nhận $count phông chữ$activeLabel"
+            btnChooseFolderFont.text = "Chọn phông chữ trong thư mục ($count)"
+            btnChooseFolderFont.visibility = View.VISIBLE
+        }
+    }
+
+    private fun openFolderFontPicker() {
+        if (folderFontEntries.isEmpty()) {
+            val (entries, _) = CustomFontStore.syncAutoFromFolder(this, prefs, autoApplyFirstIfMissing = false)
+            folderFontEntries = entries
+            refreshFolderFontsUi()
+        }
+        if (folderFontEntries.isEmpty()) {
+            Toast.makeText(this, "Chưa có file phông chữ .ttf/.otf trong thư mục đã chọn.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val activeName = prefs.getString(CustomFontStore.PREF_FONT_NAME, "").orEmpty()
+        val selIdx = folderFontEntries.indexOfFirst { it.displayName == activeName }.coerceAtLeast(0)
+        EffectPickerSheet.show(
+            context = this,
+            title = "Chọn phông chữ / thư pháp từ thư mục",
+            labels = folderFontEntries.map { it.displayName },
+            selectedIndex = selIdx
+        ) { pickedIdx ->
+            val picked = folderFontEntries.getOrNull(pickedIdx) ?: return@show
+            applyCustomFontUri(Uri.parse(picked.uriString), preferredName = picked.displayName)
+        }
+    }
+
     private fun refreshCustomFontSample(loadedTf: Typeface? = null, customNameOverride: String? = null) {
         if (!::tvCustomFontSample.isInitialized) return
         val selectedFont = fontValues.getOrNull(spFontType.selectedItemPosition) ?: "DEFAULT"
         if (selectedFont == "CUSTOM") {
-            val customFile = File(filesDir, "custom_font.ttf")
+            val customFile = CustomFontStore.customFontFile(this)
             if (customFile.exists() && customFile.length() > 100) {
                 val tf = loadedTf ?: try { Typeface.createFromFile(customFile) } catch (_: Exception) { null }
-                val name = customNameOverride ?: prefs.getString("custom_font_name", "custom_font.ttf") ?: "custom_font.ttf"
+                val name = customNameOverride ?: prefs.getString(CustomFontStore.PREF_FONT_NAME, CustomFontStore.CUSTOM_FONT_FILENAME) ?: CustomFontStore.CUSTOM_FONT_FILENAME
                 if (tf != null) {
                     tvCustomFontSample.typeface = tf
                     tvCustomFontSample.text = "Đã lưu: $name\n12:45 · Tâm an vạn sự an · Lịch Âm"
@@ -1077,7 +1207,9 @@ class MainActivity : AppCompatActivity() {
                     return
                 }
             }
-            tvCustomFontSample.visibility = View.GONE
+            tvCustomFontSample.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC)
+            tvCustomFontSample.text = "Chưa nạp file phông chữ thư pháp. Chọn 1 file hoặc thư mục .ttf / .otf ở trên."
+            tvCustomFontSample.visibility = View.VISIBLE
             return
         }
         val tf = WidgetArtRenderer.loadCustomTypeface(this, selectedFont)
@@ -1472,18 +1604,32 @@ class MainActivity : AppCompatActivity() {
         val holiday = LunarCalendar.getVietnameseHoliday(dd, mm, yy)
         val moon = MoonPhase.compute()
         val lunar = LunarCalendar.getLunarInfo(dd, mm, yy).third
-        tvTodayInfo.text = "📅 $lunar\n🌙 ${moon.name} · ${(moon.illumination * 100).toInt()}% sáng · tuổi trăng ${String.format(Locale.US, "%.1f", moon.ageDays)} ngày" +
-            if (holiday.name.isNotEmpty()) "\n🎉 ${holiday.name}" else ""
+        val customToday = CustomEventStore.eventsOn(prefs, dd, mm, yy)
+        val customNext = CustomEventStore.getNextCustomEvent(prefs, dd, mm, yy, 365)
+        val sb = StringBuilder()
+        sb.append("📅 $lunar\n🌙 ${moon.name} · ${(moon.illumination * 100).toInt()}% sáng · tuổi trăng ${String.format(Locale.US, "%.1f", moon.ageDays)} ngày")
+        if (holiday.name.isNotEmpty()) sb.append("\n🎉 ${holiday.name}")
+        if (customToday.isNotEmpty()) {
+            for (ev in customToday) {
+                sb.append("\n📌 ${ev.title}")
+                if (ev.note.isNotBlank()) sb.append("\n   📝 ${ev.note}")
+            }
+        }
+        if (customNext != null) {
+            sb.append("\n⏳ Sự kiện của tôi: ${CustomEventStore.countdownTextForCustom(customNext.first, customNext.second)}")
+        }
+        tvTodayInfo.text = sb.toString()
         val mode = quoteValues[spQuoteMode.selectedItemPosition.coerceAtLeast(0)]
         val q = LunarCalendar.pickQuote(mode, holiday, dd, mm, yy)
+        val customDetails = CustomEventStore.formatEventDetails(customToday)
         val selFont = fontValues.getOrNull(spFontType.selectedItemPosition) ?: "DEFAULT"
-        val useCallig = selFont == "CALLIGRAPHY" || selFont == "CALLIGRAPHY_SOFT" || (mode == "RANDOM" && selFont == "DEFAULT")
-        tvQuotePreview.typeface = if (useCallig) {
-            WidgetArtRenderer.loadCustomTypeface(this, if (selFont == "CALLIGRAPHY_SOFT") "CALLIGRAPHY_SOFT" else "CALLIGRAPHY")
-        } else {
-            WidgetArtRenderer.loadCustomTypeface(this, selFont)
+        tvQuotePreview.typeface = WidgetArtRenderer.loadCustomTypeface(this, selFont)
+        tvQuotePreview.text = when {
+            customDetails.isNotBlank() -> "📝 $customDetails"
+            q.isEmpty() -> "Hôm nay không có ngày lễ hay ghi chú sự kiện."
+            mode == "EVENT" -> q
+            else -> "“$q”"
         }
-        tvQuotePreview.text = if (q.isNotEmpty()) "“$q”" else "Hôm nay không có ngày lễ nên chưa có lời hay. Chọn \"Mỗi ngày một câu\" để luôn có."
     }
 
     // ------------------------------------------------------------------ lưu & xem trước
@@ -1744,7 +1890,13 @@ class MainActivity : AppCompatActivity() {
         lunarStripColorHex = selectedLunarStripColorHex,
         glassBorderColorHex = selectedGlassBorderColorHex,
         textShadowEnabled = if (::swTextShadow.isInitialized) swTextShadow.isChecked else true,
-        textShadowColorHex = selectedShadowColorHex
+        textShadowColorHex = selectedShadowColorHex,
+        powerMode = powerValues.getOrElse(spPowerMode.selectedItemPosition) { "AUTO" },
+        alwaysAnimateVnMapDot = PowerPolicy.allowedFor(
+            this,
+            powerValues.getOrElse(spPowerMode.selectedItemPosition) { "AUTO" },
+            ignoreForeground = true
+        )
     )
 
     private fun buildLiveMainPreview(wDp: Int, hDp: Int, parent: android.view.ViewGroup): View {

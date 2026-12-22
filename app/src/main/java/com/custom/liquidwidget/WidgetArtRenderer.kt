@@ -10,7 +10,18 @@ import kotlin.math.sin
 
 object WidgetArtRenderer {
 
-    private val glassBaseCache = object : android.util.LruCache<String, Bitmap>(16) {
+    private val glassBaseCache = object : android.util.LruCache<String, Bitmap>(8 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount.coerceAtLeast(1)
+        override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {}
+    }
+
+    private val textBitmapCache = object : android.util.LruCache<String, Bitmap>(2 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount.coerceAtLeast(1)
+        override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {}
+    }
+
+    private val skylineCache = object : android.util.LruCache<String, Bitmap>(3 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount.coerceAtLeast(1)
         override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {}
     }
 
@@ -125,8 +136,8 @@ object WidgetArtRenderer {
     }
 
     fun loadCustomTypeface(context: Context, fontType: String): Typeface {
-        if (fontType == "CUSTOM") {
-            val customFile = File(context.filesDir, "custom_font.ttf")
+        if (fontType == "CUSTOM" || fontType == "CALLIGRAPHY" || fontType == "CALLIGRAPHY_SOFT") {
+            val customFile = CustomFontStore.customFontFile(context)
             if (customFile.exists() && customFile.length() > 100) {
                 try {
                     val tf = Typeface.createFromFile(customFile)
@@ -138,11 +149,7 @@ object WidgetArtRenderer {
             "SERIF" -> Typeface.create(Typeface.SERIF, Typeface.BOLD)
             "MONO" -> Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
             "LIGHT" -> Typeface.create("sans-serif-thin", Typeface.NORMAL)
-            "ITALIC" -> Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC)
-            "CALLIGRAPHY" -> androidx.core.content.res.ResourcesCompat.getFont(context, R.font.charm)
-                ?: Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC)
-            "CALLIGRAPHY_SOFT" -> androidx.core.content.res.ResourcesCompat.getFont(context, R.font.dancing_script)
-                ?: Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC)
+            "ITALIC", "CALLIGRAPHY", "CALLIGRAPHY_SOFT" -> Typeface.create(Typeface.SERIF, Typeface.BOLD_ITALIC)
             else -> Typeface.create("sans-serif-medium", Typeface.BOLD)
         }
     }
@@ -158,6 +165,10 @@ object WidgetArtRenderer {
         shadowColor: Int = Color.argb(185, 0, 0, 0)
     ): Bitmap {
         val density = context.resources.displayMetrics.density
+        val cacheKey = "${text}|${(spSize * 10).toInt()}|$color|${tf.hashCode()}|$shadowEnabled|$shadowColor|${(density * 10).toInt()}"
+        textBitmapCache.get(cacheKey)?.let { cached ->
+            if (!cached.isRecycled) return cached
+        }
         val lines = text.split("\n")
         val shAlpha = Color.alpha(shadowColor).coerceIn(110, 245)
         val strokeColor = Color.argb(shAlpha, Color.red(shadowColor), Color.green(shadowColor), Color.blue(shadowColor))
@@ -174,7 +185,9 @@ object WidgetArtRenderer {
             strokeCap = Paint.Cap.ROUND
             this.color = strokeColor
             typeface = tf
-            setShadowLayer(4.2f * density, 1.0f * density, 1.6f * density, shadowColor)
+            if (!DevicePerfProfile.isLowEnd(context)) {
+                setShadowLayer(3.4f * density, 1.0f * density, 1.4f * density, shadowColor)
+            }
         }
         val fillPaints = lines.indices.map { fillPaintFor(it) }
         val strokePaints = if (shadowEnabled) lines.indices.map { strokePaintFor(it) } else emptyList()
@@ -192,6 +205,7 @@ object WidgetArtRenderer {
             canvas.drawText(lines[i], 3 * density, baseline, fillPaints[i])
             y += heights[i]
         }
+        textBitmapCache.put(cacheKey, bmp)
         return bmp
     }
 
@@ -1112,21 +1126,24 @@ object WidgetArtRenderer {
         aspectRatio: Float = 2.15f,
         light: Boolean = false,
         frostPercent: Int = 55,
-        borderColorHex: String = "AUTO"
+        borderColorHex: String = "AUTO",
+        maxHeightPx: Int = 280,
+        lowQuality: Boolean = false
     ): Bitmap {
         val frost = (frostPercent / 100f).coerceIn(0f, 1f)
         val aspect = aspectRatio.coerceIn(0.55f, 4.5f)
         val aspectBucket = (aspect * 10f).toInt()
-        val cacheKey = "$hexColor|$alphaPercent|$aspectBucket|$light|$frostPercent|$borderColorHex"
+        val hhCap = maxHeightPx.coerceIn(180, 360)
+        val cacheKey = "$hexColor|$alphaPercent|$aspectBucket|$light|$frostPercent|$borderColorHex|$hhCap|$lowQuality"
         glassBaseCache.get(cacheKey)?.let { cached ->
             if (!cached.isRecycled) return cached
         }
         val (w, h) = if (aspect >= 1f) {
-            val hh = 360
-            (hh * aspect).toInt().coerceIn(360, 1120) to hh
+            val hh = hhCap
+            (hh * aspect).toInt().coerceIn(hhCap, 880) to hh
         } else {
-            val ww = 360
-            ww to (ww / aspect).toInt().coerceIn(360, 720)
+            val ww = hhCap
+            ww to (ww / aspect).toInt().coerceIn(hhCap, 560)
         }
         val radius = minOf(w, h) * 0.125f
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -1139,76 +1156,96 @@ object WidgetArtRenderer {
 
         val baseColor = Color.parseColor(hexColor)
         val alpha = (alphaPercent * 255 / 100).coerceIn(0, 255)
+        val fillFactor = (alphaPercent / 100f).coerceIn(0f, 1f)
         val r = Color.red(baseColor)
         val g = Color.green(baseColor)
         val b = Color.blue(baseColor)
 
-        val glassBasePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, 0f, w.toFloat(), h.toFloat(),
-                intArrayOf(
-                    Color.argb((alpha * 1.12f).toInt().coerceAtMost(255), (r + 18).coerceAtMost(255), (g + 22).coerceAtMost(255), (b + 30).coerceAtMost(255)),
-                    Color.argb(alpha, r, g, b),
-                    Color.argb((alpha * 1.15f).toInt().coerceAtMost(255), (r * 0.88f).toInt(), (g * 0.88f).toInt(), (b * 0.92f).toInt())
-                ),
-                floatArrayOf(0f, 0.5f, 1f),
-                Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRect(rect, glassBasePaint)
-
-        val blobAlpha = (30 + 70 * frost).toInt()
-        val blobs = arrayOf(
-            floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 190f, 255f),
-            floatArrayOf(0.82f, 0.72f, 0.38f, 255f, if (light) 200f else 170f, if (light) 220f else 120f),
-            floatArrayOf(0.55f, 0.10f, 0.22f, 190f, 255f, 230f)
-        )
-        for (bl in blobs) {
-            val blobPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.argb((blobAlpha * if (light) 0.8f else 0.55f).toInt(), bl[3].toInt(), bl[4].toInt(), bl[5].toInt())
-                maskFilter = BlurMaskFilter(h * 0.30f, BlurMaskFilter.Blur.NORMAL)
+        if (alpha > 0) {
+            val glassBasePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(
+                    0f, 0f, w.toFloat(), h.toFloat(),
+                    intArrayOf(
+                        Color.argb((alpha * 1.12f).toInt().coerceAtMost(255), (r + 18).coerceAtMost(255), (g + 22).coerceAtMost(255), (b + 30).coerceAtMost(255)),
+                        Color.argb(alpha, r, g, b),
+                        Color.argb((alpha * 1.15f).toInt().coerceAtMost(255), (r * 0.88f).toInt(), (g * 0.88f).toInt(), (b * 0.92f).toInt())
+                    ),
+                    floatArrayOf(0f, 0.5f, 1f),
+                    Shader.TileMode.CLAMP
+                )
             }
-            canvas.drawCircle(w * bl[0], h * bl[1], h * bl[2], blobPaint)
+            canvas.drawRect(rect, glassBasePaint)
+
+            val blobAlpha = ((30 + 70 * frost) * fillFactor).toInt()
+            if (blobAlpha > 0) {
+                val blobs = arrayOf(
+                    floatArrayOf(0.18f, 0.28f, 0.34f, if (light) 255f else 120f, if (light) 214f else 190f, 255f),
+                    floatArrayOf(0.82f, 0.72f, 0.38f, 255f, if (light) 200f else 170f, if (light) 220f else 120f),
+                    floatArrayOf(0.55f, 0.10f, 0.22f, 190f, 255f, 230f)
+                )
+                for (bl in blobs) {
+                    val col = Color.argb((blobAlpha * if (light) 0.8f else 0.55f).toInt(), bl[3].toInt(), bl[4].toInt(), bl[5].toInt())
+                    val blobPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        if (lowQuality) {
+                            shader = RadialGradient(
+                                w * bl[0], h * bl[1], h * bl[2] * 1.35f,
+                                intArrayOf(col, Color.TRANSPARENT),
+                                null, Shader.TileMode.CLAMP
+                            )
+                        } else {
+                            color = col
+                            maskFilter = BlurMaskFilter(h * 0.30f, BlurMaskFilter.Blur.NORMAL)
+                        }
+                    }
+                    canvas.drawCircle(w * bl[0], h * bl[1], h * bl[2] * if (lowQuality) 1.35f else 1f, blobPaint)
+                }
+            }
+
+            val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(
+                    0f, 0f, w * 0.85f, h * 0.85f,
+                    intArrayOf(
+                        Color.argb(((if (light) 120 else 58) * fillFactor).toInt(), 255, 255, 255),
+                        Color.argb((12 * fillFactor).toInt(), 255, 255, 255),
+                        Color.argb(0, 255, 255, 255),
+                        Color.argb(((if (light) 70 else 32) * fillFactor).toInt(), 255, 255, 255)
+                    ),
+                    floatArrayOf(0f, 0.35f, 0.7f, 1f),
+                    Shader.TileMode.CLAMP
+                )
+            }
+            canvas.drawRect(rect, sheenPaint)
         }
 
-        val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, 0f, w * 0.85f, h * 0.85f,
-                intArrayOf(
-                    Color.argb(if (light) 120 else 58, 255, 255, 255),
-                    Color.argb(12, 255, 255, 255),
-                    Color.argb(0, 255, 255, 255),
-                    Color.argb(if (light) 70 else 32, 255, 255, 255)
-                ),
-                floatArrayOf(0f, 0.35f, 0.7f, 1f),
-                Shader.TileMode.CLAMP
-            )
+        // Hạt sương kính mờ vẫn hoạt động kể cả khi nền trong suốt 0% ("chỉ mờ nền, không có nền màu")
+        if (frost > 0f) {
+            val noisePaint = Paint().apply {
+                shader = BitmapShader(frostNoiseTile(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+                val noiseFactor = if (alpha == 0) 0.65f * frost else (0.25f + 0.75f * frost)
+                this.alpha = (255 * noiseFactor).toInt().coerceIn(0, 255)
+            }
+            canvas.drawRect(rect, noisePaint)
         }
-        canvas.drawRect(rect, sheenPaint)
 
-        val noisePaint = Paint().apply {
-            shader = BitmapShader(frostNoiseTile(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
-            this.alpha = (255 * (0.25f + 0.75f * frost)).toInt()
-        }
-        canvas.drawRect(rect, noisePaint)
+        if (alpha > 0) {
+            val dropPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(
+                    0f, 0f, 0f, h * 0.5f,
+                    intArrayOf(Color.argb(((60 + 70 * frost) * fillFactor).toInt(), 255, 255, 255), Color.argb(0, 255, 255, 255)),
+                    null, Shader.TileMode.CLAMP
+                )
+            }
+            canvas.drawOval(RectF(w * 0.04f, -h * 0.28f, w * 0.78f, h * 0.30f), dropPaint)
 
-        val dropPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, 0f, 0f, h * 0.5f,
-                intArrayOf(Color.argb((60 + 70 * frost).toInt(), 255, 255, 255), Color.argb(0, 255, 255, 255)),
-                null, Shader.TileMode.CLAMP
-            )
+            val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(
+                    0f, h * 0.55f, 0f, h.toFloat(),
+                    intArrayOf(Color.argb(0, 0, 0, 0), Color.argb(((if (light) 26 else 52) * fillFactor).toInt(), 0, 0, 0)),
+                    null, Shader.TileMode.CLAMP
+                )
+            }
+            canvas.drawRect(rect, depthPaint)
         }
-        canvas.drawOval(RectF(w * 0.04f, -h * 0.28f, w * 0.78f, h * 0.30f), dropPaint)
-
-        val depthPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                0f, h * 0.55f, 0f, h.toFloat(),
-                intArrayOf(Color.argb(0, 0, 0, 0), Color.argb(if (light) 26 else 52, 0, 0, 0)),
-                null, Shader.TileMode.CLAMP
-            )
-        }
-        canvas.drawRect(rect, depthPaint)
 
         val hasCustomBorder = !borderColorHex.equals("AUTO", true) && borderColorHex.startsWith("#")
         val customBorderCol = if (hasCustomBorder) WidgetTheme.parseColorSafe(borderColorHex, Color.WHITE) else Color.WHITE
@@ -1233,6 +1270,15 @@ object WidgetArtRenderer {
 
         canvas.restore()
 
+        // Cắt bo tròn 4 góc bằng BitmapShader đảm bảo trong suốt tuyệt đối ngoài viền mà không làm mất pixel bên trong
+        val outBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val outCanvas = Canvas(outBmp)
+        val shaderPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            shader = BitmapShader(bmp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        }
+        outCanvas.drawRoundRect(rect, radius, radius, shaderPaint)
+        bmp.recycle()
+
         val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = if (hasCustomBorder) 3.4f else 2.6f
@@ -1246,9 +1292,25 @@ object WidgetArtRenderer {
                 null, Shader.TileMode.CLAMP
             )
         }
-        canvas.drawRoundRect(rect, radius, radius, borderPaint)
-        glassBaseCache.put(cacheKey, bmp)
-        return bmp
+        outCanvas.drawRoundRect(rect, radius, radius, borderPaint)
+        glassBaseCache.put(cacheKey, outBmp)
+        return outBmp
+    }
+
+    /** Cắt bo tròn 4 góc bitmap bằng BitmapShader khớp viền widget (tránh tràn góc trên mọi launcher). */
+    fun clipBitmapToWidgetCorners(src: Bitmap, radiusRatio: Float = 0.125f, insetPx: Float = 2f): Bitmap {
+        val w = src.width
+        val h = src.height
+        if (w <= 4 || h <= 4) return src
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        val radius = minOf(w, h) * radiusRatio
+        val rect = RectF(insetPx, insetPx, w - insetPx, h - insetPx)
+        val shaderPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            shader = BitmapShader(src, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        }
+        canvas.drawRoundRect(rect, radius, radius, shaderPaint)
+        return out
     }
 
     /** Vẽ nền kính bo tròn cho dải lịch âm khi người dùng tùy chỉnh màu dải lịch âm hoặc kính viền nền. */
@@ -2620,19 +2682,29 @@ object WidgetArtRenderer {
         sunriseMin: Int = 360,
         sunsetMin: Int = 1080,
         weatherEffect: String = "NONE",
-        widgetAspectRatio: Float = 1.45f
+        widgetAspectRatio: Float = 1.45f,
+        lowQuality: Boolean = false
     ): Bitmap {
         val w = widthPx.coerceAtLeast(360)
         val h = heightPx.coerceAtLeast(80)
+        val minBucket = currentMin / 5
+        val aspectBucket = (widgetAspectRatio.coerceIn(0.55f, 4.5f) * 10f).toInt()
+        val cacheKey = "sky|$w|$h|$isNight|$isLightTheme|$minBucket|$sunriseMin|$sunsetMin|$weatherEffect|$aspectBucket|$lowQuality"
+        skylineCache.get(cacheKey)?.let { cached ->
+            if (!cached.isRecycled) return cached
+        }
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
 
-        // Cắt bo tròn 2 góc đáy khớp hoàn toàn đường bo viền kính lỏng để dãy nhà không bao giờ lồi ra ngoài widget
+        // Cắt bo tròn 2 góc đáy khớp hoàn toàn đường bo viền kính lỏng (radiusRatio = 0.125f, inset = 2f) để dãy nhà không tràn ra ngoài
         val estWidgetH = w / widgetAspectRatio.coerceIn(0.55f, 4.5f)
         val bottomCornerR = (minOf(w.toFloat(), estWidgetH) * 0.125f).coerceIn(28f, h * 0.85f)
+        val insetX = (w * 0.006f).coerceAtLeast(2f)
+        val insetBottom = (h * 0.015f).coerceAtLeast(2f)
+        val clipRect = RectF(insetX, 0f, w - insetX, h - insetBottom)
         val clipPath = Path().apply {
             addRoundRect(
-                RectF(w * 0.008f, 0f, w * 0.992f, h * 0.99f),
+                clipRect,
                 floatArrayOf(0f, 0f, 0f, 0f, bottomCornerR, bottomCornerR, bottomCornerR, bottomCornerR),
                 Path.Direction.CW
             )
@@ -2998,7 +3070,7 @@ object WidgetArtRenderer {
                     if (lightOnLevel > 0.08f && roll < 7) {
                         val p = if (roll % 2 == 0) winLitPaint else winWarmPaint
                         canvas.drawRect(wx, wy, wx + winW, wy + winH, p)
-                        if (roll < 3) {
+                        if (roll < 3 && !lowQuality) {
                             val halo = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                                 color = Color.argb((65 * lightOnLevel).toInt(), 253, 224, 71)
                                 maskFilter = BlurMaskFilter(3.5f, BlurMaskFilter.Blur.NORMAL)
@@ -3083,18 +3155,30 @@ object WidgetArtRenderer {
             }
         }
 
-        // Làm mềm 2 rìa trái/phải và mép đáy để dải nhà nằm gọn lỏm bên trong khung kính bo tròn
+        // Làm mềm 2 rìa trái/phải và mặt đáy trong clipPath đã cắt bo tròn (không cần tạo maskBmp phụ)
         val hFade = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
             shader = LinearGradient(
                 0f, 0f, w.toFloat(), 0f,
                 intArrayOf(Color.TRANSPARENT, Color.BLACK, Color.BLACK, Color.TRANSPARENT),
-                floatArrayOf(0.010f, 0.036f, 0.964f, 0.990f),
+                floatArrayOf(0.014f, 0.042f, 0.958f, 0.986f),
                 Shader.TileMode.CLAMP
             )
         }
         canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), hFade)
+
         canvas.restoreToCount(mainLayer)
-        return bmp
+
+        // Cắt bo tròn 2 góc đáy bằng BitmapShader đảm bảo xóa sạch ngoài khung mà giữ nguyên độ sắc nét bên trong
+        val outSkyBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val outSkyCanvas = Canvas(outSkyBmp)
+        val skyShaderPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            shader = BitmapShader(bmp, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        }
+        outSkyCanvas.drawPath(clipPath, skyShaderPaint)
+        bmp.recycle()
+
+        skylineCache.put(cacheKey, outSkyBmp)
+        return outSkyBmp
     }
 }

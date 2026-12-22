@@ -53,7 +53,9 @@ data class WidgetPreviewConfig(
     val lunarStripColorHex: String = "AUTO",
     val glassBorderColorHex: String = "AUTO",
     val textShadowEnabled: Boolean = true,
-    val textShadowColorHex: String = "#B3000000"
+    val textShadowColorHex: String = "#B3000000",
+    val powerMode: String = "AUTO",
+    val alwaysAnimateVnMapDot: Boolean = false
 )
 
 object WidgetPreviewHelper {
@@ -100,7 +102,14 @@ object WidgetPreviewHelper {
         val actualHdp = if (root.height > 0) (root.height / dMetrics).toInt().coerceAtLeast(110) else cfg.previewHeightDp
         val aspectRatio = (actualWdp.toFloat() / actualHdp.toFloat()).coerceIn(0.55f, 4.5f)
 
-        val customBgBmp = BackgroundPresets.resolveBitmap(context, prefs, aspectRatio, targetW = (actualWdp * 2).coerceIn(480, 960))
+        val lowQuality = DevicePerfProfile.shouldThrottle(context, cfg.powerMode)
+        val bgTargetW = if (lowQuality) (actualWdp * 1.35f).toInt().coerceIn(320, 520) else (actualWdp * 1.7f).toInt().coerceIn(420, 720)
+        val rawCustomBgBmp = BackgroundPresets.resolveBitmap(context, prefs, aspectRatio, targetW = bgTargetW)
+        val customBgBmp = rawCustomBgBmp?.let { src ->
+            val clipped = WidgetArtRenderer.clipBitmapToWidgetCorners(src)
+            if (clipped !== src) src.recycle()
+            clipped
+        }
         val hideWeatherOnBg = cfg.customBgHideWeatherFx ?: prefs.getBoolean("custom_bg_hide_weather_fx", false)
         val suppressWeatherOnBg = (customBgBmp != null) && hideWeatherOnBg
         root.findViewById<ImageView>(R.id.iv_custom_bg)?.apply {
@@ -111,25 +120,61 @@ object WidgetPreviewHelper {
                 visibility = View.GONE
             }
         }
+        val bgModePref = prefs.getString("custom_bg_mode", BackgroundPresets.MODE_DEFAULT) ?: BackgroundPresets.MODE_DEFAULT
+        val bgPresetPref = prefs.getString("custom_bg_preset", "VN_MAP_NIGHT") ?: "VN_MAP_NIGHT"
+        val bgGpsDotOn = prefs.getBoolean("custom_bg_gps_dot", true)
+        val showVnMapDot = customBgBmp != null &&
+            bgModePref == BackgroundPresets.MODE_PRESET &&
+            (bgPresetPref == "VN_MAP_NIGHT" || bgPresetPref == "VN_MAP_DAY") &&
+            bgGpsDotOn &&
+            (cfg.animate || cfg.alwaysAnimateVnMapDot) &&
+            cfg.enableEffects
+        var vnMapDotPositioned = false
+        val frameVnDot = root.findViewById<View>(R.id.frame_vn_map_dot)
+        val pbVnDot = root.findViewById<View>(R.id.pb_vn_map_dot)
+        if (showVnMapDot) {
+            val mapW = bgTargetW.coerceIn(240, 960)
+            val mapH = (mapW / aspectRatio.coerceIn(0.6f, 4.2f)).toInt().coerceIn(140, 720)
+            val mapLat = prefs.getFloat("lat", 10.8231f).toDouble()
+            val mapLon = prefs.getFloat("lon", 106.6297f).toDouble()
+            val dotNorm = VietnamMapRenderer.computeGpsDotNormalized(mapW, mapH, mapLat, mapLon)
+            if (dotNorm != null) {
+                val innerWdp = (actualWdp - 8).coerceAtLeast(160).toFloat()
+                val innerHdp = (actualHdp - 8).coerceAtLeast(96).toFloat()
+                val maxPadL = ((innerWdp - 48f).coerceAtLeast(0f) * dMetrics).toInt()
+                val maxPadT = ((innerHdp - 48f).coerceAtLeast(0f) * dMetrics).toInt()
+                val padL = ((dotNorm.first * innerWdp - 24f) * dMetrics).toInt().coerceIn(0, maxPadL)
+                val padT = ((dotNorm.second * innerHdp - 24f) * dMetrics).toInt().coerceIn(0, maxPadT)
+                frameVnDot?.setPadding(padL, padT, 0, 0)
+                pbVnDot?.visibility = View.VISIBLE
+                vnMapDotPositioned = true
+            } else {
+                pbVnDot?.visibility = View.GONE
+            }
+        } else {
+            pbVnDot?.visibility = View.GONE
+        }
         root.findViewById<ImageView>(R.id.iv_glass_bg)?.apply {
             if (customBgBmp != null) {
                 visibility = View.GONE
             } else {
                 setImageBitmap(
                     WidgetArtRenderer.drawLiquidGlassBaseBitmap(
-                        style.bgHex,
-                        style.bgAlpha,
-                        aspectRatio,
-                        style.isLight,
-                        cfg.frost,
-                        cfg.glassBorderColorHex
+                        hexColor = style.bgHex,
+                        alphaPercent = style.bgAlpha,
+                        aspectRatio = aspectRatio,
+                        light = style.isLight,
+                        frostPercent = cfg.frost,
+                        borderColorHex = cfg.glassBorderColorHex,
+                        maxHeightPx = DevicePerfProfile.maxGlassHeightPx(context, cfg.powerMode),
+                        lowQuality = lowQuality
                     )
                 )
                 visibility = View.VISIBLE
             }
         }
-        root.findViewById<ProgressBar>(R.id.pb_glass_shimmer)?.visibility =
-            if (cfg.enableEffects && cfg.glassShimmer && !suppressWeatherOnBg) View.VISIBLE else View.GONE
+        val showShimmer = cfg.enableEffects && cfg.glassShimmer && !suppressWeatherOnBg && DevicePerfProfile.allowGlassShimmer(context, cfg.powerMode)
+        root.findViewById<ProgressBar>(R.id.pb_glass_shimmer)?.visibility = if (showShimmer) View.VISIBLE else View.GONE
 
         val weatherFxEnabled = cfg.enableEffects && !suppressWeatherOnBg
         val isWeatherOnlyEffect = activeEffect in setOf(
@@ -138,7 +183,8 @@ object WidgetPreviewHelper {
         )
         val skipOpaqueSkyArtOnBg = customBgBmp != null && (suppressWeatherOnBg && isWeatherOnlyEffect || (!suppressWeatherOnBg && activeEffect in setOf("CLOUD", "RAIN", "THUNDER")))
         val isEventScene = SceneEffects.isEventEffect(cfg.enableEffects, activeEffect)
-        val artBmp = if (!cfg.enableEffects || skipOpaqueSkyArtOnBg) null else LiquidWidgetProvider.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff, yy)
+        val rawArtBmp = if (!cfg.enableEffects || skipOpaqueSkyArtOnBg) null else LiquidWidgetProvider.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff, yy)
+        val artBmp = rawArtBmp?.let { WidgetArtRenderer.clipBitmapToWidgetCorners(it) }
         val artAlpha = when {
             customBgBmp != null && isWeatherOnlyEffect -> 150
             activeEffect == "MOON_CLOUD" -> 175
@@ -378,9 +424,12 @@ object WidgetPreviewHelper {
         val colonScale = (cfg.colonSizePct / 100f).coerceIn(0.5f, 1.6f)
         val colonH = (effectiveClockSize * 0.72f * d * colonScale).toInt().coerceAtLeast((14 * d).toInt())
         val colonW = (colonH * 14f / 36f).toInt().coerceAtLeast((6 * d).toInt())
-        for (id in intArrayOf(R.id.pb_colon, R.id.pb_colon_c, R.id.pb_colon_r)) {
+        val colonPbIds = intArrayOf(R.id.pb_colon, R.id.pb_colon_c, R.id.pb_colon_r)
+        for (idx in colonPbIds.indices) {
+            val id = colonPbIds[idx]
+            val isActiveLayout = (idx == cfg.layoutMode)
             root.findViewById<ProgressBar>(id)?.let { pb ->
-                pb.visibility = if (!isHidden && !isSolid) View.VISIBLE else View.GONE
+                pb.visibility = if (isActiveLayout && !isHidden && !isSolid) View.VISIBLE else View.GONE
                 pb.layoutParams = pb.layoutParams.apply {
                     width = colonW
                     height = colonH
@@ -390,9 +439,12 @@ object WidgetPreviewHelper {
                 }
             }
         }
-        for (id in intArrayOf(R.id.iv_colon, R.id.iv_colon_c, R.id.iv_colon_r)) {
+        val colonIvIds = intArrayOf(R.id.iv_colon, R.id.iv_colon_c, R.id.iv_colon_r)
+        for (idx in colonIvIds.indices) {
+            val id = colonIvIds[idx]
+            val isActiveLayout = (idx == cfg.layoutMode)
             root.findViewById<ImageView>(id)?.let { iv ->
-                iv.visibility = if (!isHidden && isSolid) View.VISIBLE else View.GONE
+                iv.visibility = if (isActiveLayout && !isHidden && isSolid) View.VISIBLE else View.GONE
                 iv.layoutParams = iv.layoutParams.apply {
                     width = colonW
                     height = colonH
@@ -408,21 +460,33 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.layout_header_right)?.visibility = if (cfg.layoutMode == 2) View.VISIBLE else View.GONE
 
         val quote = LunarCalendar.pickQuote(cfg.quoteMode, holiday, dd, mm, yy)
+        val customEventsToday = CustomEventStore.eventsOn(prefs, dd, mm, yy)
+        val customTitlesToday = customEventsToday.joinToString(" · ") { it.title }
+        val customDetailsToday = CustomEventStore.formatEventDetails(customEventsToday)
+        val gcalOnlyKey = String.format(Locale.US, "gcal_vn_%04d%02d%02d", yy, mm, dd)
+        val gcalOnlyToday = prefs.getString(gcalOnlyKey, null)?.trim().orEmpty()
         val holidayNameForDisplay = if (holiday.themeType == "NONE") holiday.name else ""
-        val festival = if (holidayNameForDisplay.isNotEmpty()) holidayNameForDisplay else LiquidWidgetProvider.gcalEventOn(prefs, cal)
+        val topEventTitle = when {
+            customTitlesToday.isNotEmpty() -> customTitlesToday
+            gcalOnlyToday.isNotEmpty() -> gcalOnlyToday
+            holidayNameForDisplay.isNotEmpty() -> holidayNameForDisplay
+            else -> ""
+        }
         val greeting = LiquidWidgetProvider.composeGreeting(
-            LiquidWidgetProvider.buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal), cal, festival, accentColor, false
+            LiquidWidgetProvider.buildSmartGreeting(hour, activeEffect, weatherEff, curTempVal, maxTempVal), cal, topEventTitle, accentColor, false
         )
+        val quoteTextToShow = when {
+            customDetailsToday.isNotBlank() -> "📝 $customDetailsToday"
+            cfg.quoteMode == "EVENT" -> ""
+            quote.isNotEmpty() -> "“$quote”"
+            else -> ""
+        }
         root.findViewById<TextView>(R.id.tv_quote)?.apply {
-            if (quote.isNotEmpty()) {
-                text = "“$quote”"
-                val useCalligraphy = cfg.fontType == "CALLIGRAPHY" || cfg.fontType == "CALLIGRAPHY_SOFT" || (cfg.quoteMode == "RANDOM" && cfg.fontType == "DEFAULT")
-                this.typeface = if (useCalligraphy) {
-                    WidgetArtRenderer.loadCustomTypeface(context, if (cfg.fontType == "CALLIGRAPHY_SOFT") "CALLIGRAPHY_SOFT" else "CALLIGRAPHY")
-                } else {
-                    typeface
-                }
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, (if (useCalligraphy) 12.5f else 10.5f) * cfg.textScale)
+            if (quoteTextToShow.isNotEmpty()) {
+                text = quoteTextToShow
+                val isCustom = cfg.fontType == "CUSTOM" || cfg.fontType == "CALLIGRAPHY" || cfg.fontType == "CALLIGRAPHY_SOFT"
+                this.typeface = typeface
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, (if (isCustom) 11.5f else 10.5f) * cfg.textScale)
                 setTextColor((mainColor and 0x00FFFFFF) or (0xE0 shl 24))
                 applyShadow(this, 3.2f)
                 visibility = View.VISIBLE
@@ -434,7 +498,7 @@ object WidgetPreviewHelper {
         val pbBatteryCharging = root.findViewById<ProgressBar>(R.id.pb_battery_charging)
         val tvBatteryText = root.findViewById<TextView>(R.id.tv_battery_text)
         if (zoneBatteryPill != null && tvBatteryText != null) {
-            if (cfg.showBattery && bInfo.percent >= 0) {
+            if (cfg.showBattery && bInfo.percent >= 0 && actualHdp >= 135) {
                 zoneBatteryPill.visibility = View.VISIBLE
                 val tempFormatted = if (bInfo.tempC > 0f) String.format(Locale.forLanguageTag("vi"), "%.1f°C", bInfo.tempC) else "--"
                 when {
@@ -463,21 +527,33 @@ object WidgetPreviewHelper {
         }
 
         val dayOfWeek = arrayOf("", "Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy")[cal.get(Calendar.DAY_OF_WEEK)]
-        val nextEv = if (cfg.countdownMode != "OFF") LunarCalendar.getNextEvent(dd, mm, yy) { c -> LiquidWidgetProvider.gcalEventOn(prefs, c) } else null
+        val nextEv = if (cfg.countdownMode == "SOLAR" || cfg.countdownMode == "LUNAR") LunarCalendar.getNextEvent(dd, mm, yy) { c -> LiquidWidgetProvider.gcalEventOn(prefs, c) } else null
+        val nextCustomEv = if (cfg.countdownMode != "OFF") CustomEventStore.getNextCustomEvent(prefs, dd, mm, yy, 365) else null
         val countdownStr = nextEv?.let { LunarCalendar.countdownText(it.first, it.second) } ?: ""
+        val customCountdownStr = nextCustomEv?.let { CustomEventStore.countdownTextForCustom(it.first, it.second) } ?: ""
+        val customIsSooner = nextCustomEv != null && (nextEv == null || nextCustomEv.second <= nextEv.second)
+        val solarCountdown = when (cfg.countdownMode) {
+            "CUSTOM" -> customCountdownStr
+            "SOLAR" -> if (customIsSooner) customCountdownStr else countdownStr
+            "LUNAR" -> if (!customIsSooner && customCountdownStr.isNotEmpty()) customCountdownStr else ""
+            else -> ""
+        }
+        val lunarCountdown = when (cfg.countdownMode) {
+            "LUNAR" -> if (customIsSooner) customCountdownStr else countdownStr
+            "SOLAR" -> if (!customIsSooner && customCountdownStr.isNotEmpty()) customCountdownStr else ""
+            else -> ""
+        }
         val solarBase = "$dayOfWeek, $dd tháng $mm, $yy"
-        val solarStr = if (cfg.countdownMode == "SOLAR" && countdownStr.isNotEmpty()) "$solarBase · $countdownStr" else solarBase
-        val solarBitmapStr = if (cfg.countdownMode == "SOLAR" && countdownStr.isNotEmpty()) "$solarBase\n$countdownStr" else solarBase
+        val solarStr = if (solarCountdown.isNotEmpty()) "$solarBase · $solarCountdown" else solarBase
+        val solarBitmapStr = if (solarCountdown.isNotEmpty()) "$solarBase\n$solarCountdown" else solarBase
         val baseLunarStr = lunarToday.third
 
         val gcalEvent = LiquidWidgetProvider.gcalEventOn(prefs, cal)
-        val folkEvent = LunarCalendar.getFolkBuddhistObservance(dd, mm, yy)
-        val lunarCountdown = if (cfg.countdownMode == "LUNAR") countdownStr else ""
         val displayLunarOrHoliday = LunarCalendar.formatLunarDisplay(
             baseLunarStr = baseLunarStr,
-            holidayName = holidayNameForDisplay,
-            gcalEvent = gcalEvent,
-            folkBuddhistEvent = folkEvent,
+            holidayName = "",
+            gcalEvent = "",
+            folkBuddhistEvent = "",
             countdownStr = lunarCountdown
         )
         val compactLunarOrHoliday = displayLunarOrHoliday.replace("\n", " · ")
@@ -539,18 +615,18 @@ object WidgetPreviewHelper {
             if (showLunarWaterLily && isWestWind) View.VISIBLE else View.GONE
         root.findViewById<View>(R.id.pb_lunar_water_lily_rtl)?.visibility =
             if (showLunarWaterLily && !isWestWind) View.VISIBLE else View.GONE
-        val hasCustomStrip = (activeEffect != "LOTUS" || style.isLight) &&
-            (!cfg.lunarStripColorHex.equals("AUTO", true) || !cfg.glassBorderColorHex.equals("AUTO", true))
+        val hasCustomStrip = !cfg.lunarStripColorHex.equals("AUTO", true) || !cfg.glassBorderColorHex.equals("AUTO", true)
         root.findViewById<ImageView>(R.id.iv_lunar_strip_bg)?.apply {
             if (hasCustomStrip) {
-                setImageBitmap(WidgetArtRenderer.drawLunarStripBgBitmap(720, 120, cfg.lunarStripColorHex, cfg.glassBorderColorHex, style.isLight))
+                val (stripW, stripH) = DevicePerfProfile.lunarStripSize(context, cfg.powerMode)
+                setImageBitmap(WidgetArtRenderer.drawLunarStripBgBitmap(stripW, stripH, cfg.lunarStripColorHex, cfg.glassBorderColorHex, style.isLight))
                 visibility = View.VISIBLE
             } else {
                 visibility = View.GONE
             }
         }
         root.findViewById<View>(R.id.zone_week_calendar)?.setBackgroundResource(
-            if (hasCustomStrip || (showLunarWaterLily && !style.isLight)) 0 else R.drawable.bg_glass_pill
+            if (hasCustomStrip) 0 else R.drawable.bg_glass_pill
         )
         val showLunarSnowCap = (cfg.enableEffects && activeEffect == "XMAS") || (weatherFxEnabled && (
             activeEffect == "FREEZE" ||
@@ -559,7 +635,8 @@ object WidgetPreviewHelper {
         ))
         root.findViewById<ImageView>(R.id.iv_lunar_snow_cap)?.apply {
             if (showLunarSnowCap) {
-                setImageBitmap(WidgetArtRenderer.drawLunarSnowCapBitmap(720, 96, style.isLight))
+                val (snowW, snowH) = DevicePerfProfile.snowCapSize(context, cfg.powerMode)
+                setImageBitmap(WidgetArtRenderer.drawLunarSnowCapBitmap(snowW, snowH, style.isLight))
                 visibility = View.VISIBLE
             } else {
                 visibility = View.GONE
@@ -602,6 +679,15 @@ object WidgetPreviewHelper {
         val dayIds = intArrayOf(R.id.day_0, R.id.day_1, R.id.day_2, R.id.day_3, R.id.day_4, R.id.day_5, R.id.day_6)
         val labels = arrayOf("T2", "T3", "T4", "T5", "T6", "T7", "CN")
 
+        val colWScale = (actualWdp / 310f).coerceIn(0.68f, 1.0f)
+        val stripHScale = (actualHdp / 210f).coerceIn(0.72f, 1.0f)
+        val dayTextSp = (10.5f * cfg.textScale * minOf(colWScale, stripHScale)).coerceIn(7.0f, 11.5f)
+        val fcTextSp = (9.5f * cfg.textScale * minOf(colWScale, stripHScale)).coerceIn(6.5f, 10.5f)
+        val stripPadVPx = ((if (actualHdp < 170) 1f else 2f) * dMetrics).toInt()
+        val stripPadHPx = ((if (actualWdp < 250) 2f else 3f) * dMetrics).toInt()
+        root.findViewById<View>(R.id.zone_week_calendar)?.setPadding(stripPadHPx, stripPadVPx, stripPadHPx, stripPadVPx)
+        root.findViewById<View>(R.id.zone_forecast_strip)?.setPadding(stripPadHPx, stripPadVPx, stripPadHPx, stripPadVPx)
+
         for (i in 0..6) {
             val d = weekCal.get(Calendar.DAY_OF_MONTH)
             val m = weekCal.get(Calendar.MONTH) + 1
@@ -627,7 +713,7 @@ object WidgetPreviewHelper {
                 } else {
                     text = baseText
                 }
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f * cfg.textScale)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, dayTextSp)
                 this.typeface = typeface
                 applyShadow(this, 2.8f)
                 if (i == todayIndexInWeek) {
@@ -652,7 +738,7 @@ object WidgetPreviewHelper {
             val content = "$colHeader\n$raw"
             root.findViewById<TextView>(fcIds[i])?.apply {
                 text = content
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f * cfg.textScale)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, fcTextSp)
                 setTextColor(if (i == 0) accentColor else mainColor)
                 this.typeface = typeface
                 applyShadow(this, 2.6f)
@@ -662,15 +748,16 @@ object WidgetPreviewHelper {
             if (!suppressWeatherOnBg) {
                 setImageBitmap(
                     WidgetArtRenderer.drawCitySkylineBitmap(
-                        widthPx = (cfg.previewWidthDp * 2).coerceIn(480, 960),
-                        heightPx = 192,
+                        widthPx = DevicePerfProfile.maxSkylineWidthPx(context, cfg.previewWidthDp, cfg.powerMode),
+                        heightPx = DevicePerfProfile.maxSkylineHeightPx(context, cfg.powerMode),
                         isNight = isNight,
                         isLightTheme = style.isLight,
                         currentMin = currentMin,
                         sunriseMin = sunriseMin,
                         sunsetMin = sunsetMin,
                         weatherEffect = "NONE",
-                        widgetAspectRatio = aspectRatio
+                        widgetAspectRatio = aspectRatio,
+                        lowQuality = lowQuality
                     )
                 )
                 visibility = View.VISIBLE
@@ -681,6 +768,9 @@ object WidgetPreviewHelper {
         root.findViewById<View>(R.id.pb_city_rain)?.visibility = View.GONE
         if (!cfg.animate) {
             pausePreviewAnimations(root)
+            if (cfg.alwaysAnimateVnMapDot && vnMapDotPositioned) {
+                pbVnDot?.visibility = View.VISIBLE
+            }
             if (!hasCustomStrip) {
                 root.findViewById<View>(R.id.zone_week_calendar)?.setBackgroundResource(R.drawable.bg_glass_pill)
             }

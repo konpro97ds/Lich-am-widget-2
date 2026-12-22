@@ -532,7 +532,6 @@ class WidgetPreviewSmokeTest {
         )
         assertEquals(0, android.graphics.Color.alpha(skylineBmp.getPixel(1, skylineBmp.height - 1)))
         assertEquals(0, android.graphics.Color.alpha(skylineBmp.getPixel(skylineBmp.width - 2, skylineBmp.height - 1)))
-        skylineBmp.recycle()
 
         // 2. 30/4 - 1/5 foreground asset & scene + spark animators inflate cleanly
         val natScene = WidgetArtRenderer.renderNational304Scene(ctx, 2026)
@@ -656,14 +655,13 @@ class WidgetPreviewSmokeTest {
         assertTrue(WidgetTheme.resolve(ctx, "DARK", "WOMENS_INTL", "#0F172A", 55, "AUTO", "#FFD54F").isLight)
         assertTrue(WidgetTheme.resolve(ctx, "DARK", "FATHERS_DAY", "#0F172A", 55, "AUTO", "#FFD54F").isLight)
 
-        // 5. Real Vietnamese calligraphy fonts load from res/font/
+        // 5. Calligraphy font styles now fall back cleanly to serif bold-italic when no user font file is imported
         val tfDefault = WidgetArtRenderer.loadCustomTypeface(ctx, "DEFAULT")
         val tfCallig = WidgetArtRenderer.loadCustomTypeface(ctx, "CALLIGRAPHY")
-        val tfSoft = WidgetArtRenderer.loadCustomTypeface(ctx, "CALLIGRAPHY_SOFT")
+        val tfCustom = WidgetArtRenderer.loadCustomTypeface(ctx, "CUSTOM")
         assertNotNull(tfCallig)
-        assertNotNull(tfSoft)
-        assertTrue("Calligraphy typeface should differ from default", tfCallig != tfDefault)
-        assertTrue("Soft calligraphy typeface should differ from default", tfSoft != tfDefault)
+        assertNotNull(tfCustom)
+        assertTrue("Legacy calligraphy fallback should differ from default sans", tfCallig != tfDefault)
 
         // 6. MainActivity sw_clock_bg switch toggles clock_bg pref & updates clock background
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
@@ -791,5 +789,257 @@ class WidgetPreviewSmokeTest {
             it.tag == "ScrollView" && it.msg.contains("Invalid pointerId")
         }
         assertTrue("Expected zero ScrollView pointerId errors, got: $pointerErrors", pointerErrors.isEmpty())
+    }
+
+    @Test
+    fun customFontsFrostSkylineLotusAndEventQuoteWork() {
+        val ctx = ApplicationProvider.getApplicationContext<Application>()
+        val prefs = ctx.getSharedPreferences("test_font_store", android.content.Context.MODE_PRIVATE)
+        prefs.edit().clear().apply()
+
+        // 1. CustomFontStore detects .ttf / .otf and caches entries cleanly
+        assertTrue(CustomFontStore.isFontFileName("ThuPhap.ttf"))
+        assertTrue(CustomFontStore.isFontFileName("Script.OTF"))
+        assertTrue(!CustomFontStore.isFontFileName("notes.txt"))
+        val sampleEntries = listOf(
+            CustomFontStore.FontFileEntry("Charm-Bold.ttf", "content://fonts/1"),
+            CustomFontStore.FontFileEntry("HoaTay.otf", "content://fonts/2")
+        )
+        CustomFontStore.saveCachedEntries(prefs, sampleEntries)
+        assertEquals(sampleEntries, CustomFontStore.loadCachedEntries(prefs))
+
+        // 2. EVENT quote mode returns holiday name only (empty when no holiday)
+        val holiday = LunarCalendar.HolidayInfo(
+            name = "Ngày Quốc tế Phụ nữ 8/3",
+            quote = "Câu thơ dài không được hiện ở chế độ chỉ tên ngày lễ",
+            themeType = "WOMENS_INTL"
+        )
+        assertEquals(
+            "Ngày Quốc tế Phụ nữ 8/3",
+            LunarCalendar.pickQuote("EVENT", holiday, 8, 3, 2026)
+        )
+        assertEquals(
+            "",
+            LunarCalendar.pickQuote("EVENT", LunarCalendar.HolidayInfo("", "", "NONE"), 15, 6, 2026)
+        )
+
+        // 3. Light theme preserves bgAlpha = 0 when user requests transparent frost-only mode
+        val lightZero = WidgetTheme.resolve(ctx, "LIGHT", "CLEAR", "#0F172A", 0, "AUTO", "#FFD54F")
+        assertEquals(0, lightZero.bgAlpha)
+
+        // 4. drawLiquidGlassBaseBitmap with alphaPercent = 0 leaves center transparent (no solid color fill)
+        val clearGlass = WidgetArtRenderer.drawLiquidGlassBaseBitmap("#0F172A", 0, 2.0f, false, 0, "AUTO")
+        assertEquals(0, android.graphics.Color.alpha(clearGlass.getPixel(clearGlass.width / 2, clearGlass.height / 2)))
+        val frostOnlyGlass = WidgetArtRenderer.drawLiquidGlassBaseBitmap("#0F172A", 0, 2.0f, false, 60, "AUTO")
+        val centerFrostAlpha = android.graphics.Color.alpha(frostOnlyGlass.getPixel(frostOnlyGlass.width / 2, frostOnlyGlass.height / 2))
+        assertTrue("Frost-only glass must stay very transparent (no opaque bg), alpha=$centerFrostAlpha", centerFrostAlpha < 45)
+
+        // 5. City skyline bottom corners are strictly clipped transparent outside rounded border
+        val skyline = WidgetArtRenderer.drawCitySkylineBitmap(640, 192, isNight = true, isLightTheme = false, widgetAspectRatio = 1.45f)
+        assertEquals(0, android.graphics.Color.alpha(skyline.getPixel(1, skyline.height - 1)))
+        assertEquals(0, android.graphics.Color.alpha(skyline.getPixel(skyline.width - 2, skyline.height - 1)))
+        assertEquals(0, android.graphics.Color.alpha(skyline.getPixel(0, skyline.height - 10)))
+
+        // 6. Lotus water drifting strip keeps balanced glass pill background on dark & light themes
+        assertNotNull(androidx.core.content.ContextCompat.getDrawable(ctx, R.drawable.anim_lunar_water_lily))
+        assertNotNull(androidx.core.content.ContextCompat.getDrawable(ctx, R.drawable.anim_lunar_water_lily_rtl))
+        val inflater = android.view.LayoutInflater.from(ctx)
+        val root = inflater.inflate(R.layout.widget_liquid, FrameLayout(ctx), false)
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(enableEffects = true, animate = true, widgetTheme = "DARK", testEffectMode = "LOTUS")
+        )
+        assertNotNull(
+            "Lotus strip must keep glass pill background on dark theme for balanced framing",
+            root.findViewById<View>(R.id.zone_week_calendar).background
+        )
+    }
+
+    @Test
+    fun customEventDetailsCountdownSingleNoticeAndPerfCacheWork() {
+        val ctx = ApplicationProvider.getApplicationContext<Application>()
+        val prefs = ctx.getSharedPreferences("widget_prefs", android.content.Context.MODE_PRIVATE)
+        prefs.edit().clear().apply()
+
+        val cal = java.util.Calendar.getInstance()
+        val dd = cal.get(java.util.Calendar.DAY_OF_MONTH)
+        val mm = cal.get(java.util.Calendar.MONTH) + 1
+        val yy = cal.get(java.util.Calendar.YEAR)
+
+        // 1. Custom event note/details & next custom event countdown
+        val tomorrow = (cal.clone() as java.util.Calendar).apply { add(java.util.Calendar.DAY_OF_MONTH, 3) }
+        val todayEv = CustomEventStore.CustomEvent(
+            id = "ev_today",
+            title = "Họp gia đình",
+            isLunar = false,
+            day = dd,
+            month = mm,
+            year = yy,
+            note = "Mua bánh kem và hoa quả"
+        )
+        val futureEv = CustomEventStore.CustomEvent(
+            id = "ev_future",
+            title = "Sinh nhật Lan",
+            isLunar = false,
+            day = tomorrow.get(java.util.Calendar.DAY_OF_MONTH),
+            month = tomorrow.get(java.util.Calendar.MONTH) + 1,
+            year = tomorrow.get(java.util.Calendar.YEAR),
+            note = "Quà sách"
+        )
+        assertEquals("Mua bánh kem và hoa quả", CustomEventStore.formatEventDetails(listOf(todayEv)))
+        val next = CustomEventStore.getNextCustomEvent(listOf(todayEv, futureEv), dd, mm, yy, 365)
+        assertNotNull(next)
+        assertEquals("Sinh nhật Lan", next!!.first.title)
+        assertEquals(3, next.second)
+        val cdText = CustomEventStore.countdownTextForCustom(next.first, next.second)
+        assertTrue("Expected countdown text to include title and note, got: $cdText", cdText.contains("Sinh nhật Lan") && cdText.contains("Quà sách") && cdText.contains("còn 3 ngày"))
+
+        // 2. Preview renders custom event title ONCE at top, shows note in tv_quote, hides tv_quote when no note in EVENT mode
+        CustomEventStore.save(prefs, listOf(todayEv, futureEv))
+        val inflater = android.view.LayoutInflater.from(ctx)
+        val root = inflater.inflate(R.layout.widget_liquid, FrameLayout(ctx), false)
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(quoteMode = "EVENT", countdownMode = "CUSTOM", testEffectMode = "CLEAR")
+        )
+        val tvGreeting = root.findViewById<android.widget.TextView>(R.id.tv_greeting)
+        val tvQuote = root.findViewById<android.widget.TextView>(R.id.tv_quote)
+        assertTrue("Top greeting should include today's event title", tvGreeting.text.toString().contains("Họp gia đình"))
+        assertEquals(View.VISIBLE, tvQuote.visibility)
+        assertTrue("tv_quote should display event note details", tvQuote.text.toString().contains("Mua bánh kem và hoa quả"))
+
+        // Remove today's event -> tv_quote must be GONE in EVENT mode (no duplicate/empty notice)
+        CustomEventStore.save(prefs, listOf(futureEv))
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(quoteMode = "EVENT", countdownMode = "CUSTOM", testEffectMode = "CLEAR")
+        )
+        assertEquals(View.GONE, tvQuote.visibility)
+        assertTrue("Top greeting should not include removed event", !tvGreeting.text.toString().contains("Họp gia đình"))
+
+        // 3. Performance helpers: skyline caching returns same instance, DevicePerfProfile caps are valid
+        val sky1 = WidgetArtRenderer.drawCitySkylineBitmap(480, 120, isNight = true, isLightTheme = false, currentMin = 1200, widgetAspectRatio = 1.5f, lowQuality = true)
+        val sky2 = WidgetArtRenderer.drawCitySkylineBitmap(480, 120, isNight = true, isLightTheme = false, currentMin = 1202, widgetAspectRatio = 1.5f, lowQuality = true)
+        assertTrue("Expected skyline bitmap cache hit inside 5-minute bucket", sky1 === sky2)
+        assertTrue(DevicePerfProfile.maxGlassHeightPx(ctx, "SAVER") in 180..280)
+        assertTrue(DevicePerfProfile.maxSkylineWidthPx(ctx, 320, "SAVER") in 360..520)
+        assertTrue(!DevicePerfProfile.allowGlassShimmer(ctx, "SAVER"))
+    }
+
+    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    @Test
+    fun compactStripCornerClippingLauncherPerfAndVnMapDotWork() {
+        val ctx = ApplicationProvider.getApplicationContext<Application>()
+        val prefs = ctx.getSharedPreferences("widget_prefs", android.content.Context.MODE_PRIVATE)
+        prefs.edit().clear().apply()
+        val inflater = android.view.LayoutInflater.from(ctx)
+        val root = inflater.inflate(R.layout.widget_liquid, FrameLayout(ctx), false)
+
+        // 1. Compact widget preserves lunar dates on day_0..day_6 and scales font size down cleanly
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(previewWidthDp = 320, previewHeightDp = 220, layoutMode = 0, animate = true)
+        )
+        val day0NormalPx = root.findViewById<android.widget.TextView>(R.id.day_0).textSize
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(previewWidthDp = 190, previewHeightDp = 130, layoutMode = 0, animate = true, showBattery = true)
+        )
+        val day0Compact = root.findViewById<android.widget.TextView>(R.id.day_0)
+        assertTrue("Compact day_0 text size must shrink below normal", day0Compact.textSize < day0NormalPx)
+        assertEquals(View.GONE, root.findViewById<View>(R.id.zone_battery_pill).visibility)
+        for (id in intArrayOf(R.id.day_0, R.id.day_1, R.id.day_2, R.id.day_3, R.id.day_4, R.id.day_5, R.id.day_6)) {
+            val tv = root.findViewById<android.widget.TextView>(id)
+            assertEquals(View.VISIBLE, tv.visibility)
+            val lines = tv.text.toString().lines()
+            assertTrue("Expected 3 lines (dow, solar, lunar) on compact strip, got: $lines", lines.size == 3 && lines[2].contains("/"))
+        }
+
+        // 2. Rounded corner clipping strictly clears all 4 corners to alpha 0 and preserves interior pixels
+        val solidBmp = android.graphics.Bitmap.createBitmap(320, 200, android.graphics.Bitmap.Config.ARGB_8888)
+        solidBmp.eraseColor(android.graphics.Color.RED)
+        val clipped = WidgetArtRenderer.clipBitmapToWidgetCorners(solidBmp)
+        assertEquals(0, android.graphics.Color.alpha(clipped.getPixel(0, 0)))
+        assertEquals(0, android.graphics.Color.alpha(clipped.getPixel(319, 0)))
+        assertEquals(0, android.graphics.Color.alpha(clipped.getPixel(0, 199)))
+        assertEquals(0, android.graphics.Color.alpha(clipped.getPixel(319, 199)))
+        assertEquals(255, android.graphics.Color.alpha(clipped.getPixel(160, 100)))
+        val glass = WidgetArtRenderer.drawLiquidGlassBaseBitmap("#0F172A", 80, 1.73f, false, 50, "AUTO")
+        assertEquals(0, android.graphics.Color.alpha(glass.getPixel(0, 0)))
+        assertEquals(0, android.graphics.Color.alpha(glass.getPixel(glass.width - 1, glass.height - 1)))
+        assertTrue(
+            "Glass center must remain visible after corner masking",
+            android.graphics.Color.alpha(glass.getPixel(glass.width / 2, glass.height / 2)) > 150
+        )
+        val sky = WidgetArtRenderer.drawCitySkylineBitmap(512, 144, isNight = true, isLightTheme = false, widgetAspectRatio = 1.73f)
+        assertEquals(0, android.graphics.Color.alpha(sky.getPixel(0, sky.height - 1)))
+        assertEquals(0, android.graphics.Color.alpha(sky.getPixel(sky.width - 1, sky.height - 1)))
+        assertTrue(
+            "Skyline interior near road must remain drawn after corner masking",
+            android.graphics.Color.alpha(sky.getPixel(sky.width / 2, (sky.height * 0.90f).toInt())) > 100
+        )
+
+        // 3. ViewFlippers do not auto-start in XML, and only active layout's colon ProgressBar is visible
+        for (vfId in intArrayOf(
+            R.id.vf_scene_womens, R.id.vf_scene_vn_women, R.id.vf_scene_fathers,
+            R.id.vf_scene_teachers, R.id.vf_scene_than_tai, R.id.vf_scene_doan_ngo
+        )) {
+            val vf = root.findViewById<android.widget.ViewFlipper>(vfId)
+            assertTrue("ViewFlipper should not autoStart to prevent launcher lag", !vf.isAutoStart)
+        }
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(layoutMode = 1, clockColon = "BLINK", animate = false)
+        )
+        assertEquals(View.GONE, root.findViewById<View>(R.id.pb_colon).visibility)
+        assertEquals(View.VISIBLE, root.findViewById<View>(R.id.pb_colon_c).visibility)
+        assertEquals(View.GONE, root.findViewById<View>(R.id.pb_colon_r).visibility)
+
+        // 4. Vietnam map animated GPS dot coordinates & visibility gating
+        val hanoiNorm = VietnamMapRenderer.computeGpsDotNormalized(640, 400, 21.0285, 105.8542)
+        val hcmcNorm = VietnamMapRenderer.computeGpsDotNormalized(640, 400, 10.7769, 106.7009)
+        assertNotNull(hanoiNorm)
+        assertNotNull(hcmcNorm)
+        assertTrue("Hanoi should be north (smaller y) of HCMC", hanoiNorm!!.second < hcmcNorm!!.second)
+        assertTrue(hanoiNorm.first in 0f..1f && hanoiNorm.second in 0f..1f)
+
+        prefs.edit()
+            .putString("custom_bg_mode", BackgroundPresets.MODE_PRESET)
+            .putString("custom_bg_preset", "VN_MAP_NIGHT")
+            .putBoolean("custom_bg_gps_dot", true)
+            .putFloat("lat", 10.8231f)
+            .putFloat("lon", 106.6297f)
+            .apply()
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(previewWidthDp = 320, previewHeightDp = 220, enableEffects = true, animate = true)
+        )
+        assertEquals(View.VISIBLE, root.findViewById<View>(R.id.pb_vn_map_dot).visibility)
+        val radarDrawable = androidx.core.content.ContextCompat.getDrawable(ctx, R.drawable.anim_vn_map_dot_pulse)
+        assertTrue(
+            "GPS radar drawable must be an AnimationDrawable for launcher compatibility",
+            radarDrawable is android.graphics.drawable.AnimationDrawable && radarDrawable.numberOfFrames >= 8
+        )
+
+        // Disabled when animate=false (unless alwaysAnimateVnMapDot=true for in-app preview)
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(previewWidthDp = 320, previewHeightDp = 220, enableEffects = true, animate = false, alwaysAnimateVnMapDot = false)
+        )
+        assertEquals(View.GONE, root.findViewById<View>(R.id.pb_vn_map_dot).visibility)
+
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(previewWidthDp = 320, previewHeightDp = 220, enableEffects = true, animate = false, alwaysAnimateVnMapDot = true)
+        )
+        assertEquals(View.VISIBLE, root.findViewById<View>(R.id.pb_vn_map_dot).visibility)
+
+        // Disabled when GPS dot toggle is off
+        prefs.edit().putBoolean("custom_bg_gps_dot", false).apply()
+        WidgetPreviewHelper.renderPreview(
+            ctx, root,
+            WidgetPreviewConfig(previewWidthDp = 320, previewHeightDp = 220, enableEffects = true, animate = true, alwaysAnimateVnMapDot = true)
+        )
+        assertEquals(View.GONE, root.findViewById<View>(R.id.pb_vn_map_dot).visibility)
     }
 }

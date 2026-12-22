@@ -3,6 +3,8 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipChildren="true"
+    android:clipToPadding="true"
     android:padding="4dp">
 
     <!-- 1. Lớp nền Kính Lỏng thuần túy -->
@@ -13,22 +15,22 @@
         android:scaleType="fitXY"
         android:src="@drawable/bg_liquid_glass" />
 
-    <!-- 2. Khung cắt bo góc 4 cạnh theo đúng chiều sâu thị sai -->
+    <!-- 2. Khung cắt bo góc 4 cạnh khớp tuyệt đối viền nền kính lỏng -->
     <FrameLayout
         android:id="@+id/frame_effects_clip"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_margin="2dp"
         android:background="@drawable/bg_glass_clip_mask"
-        android:backgroundTint="#00000000"
-        android:clipToOutline="true">
+        android:clipChildren="true"
+        android:clipToOutline="true"
+        android:clipToPadding="true">
 
         <!-- Tầng 0: Hình nền tuỳ chọn / Bản đồ Việt Nam (chỉ hiện khi người dùng chọn ở tab Nền) -->
         <ImageView
             android:id="@+id/iv_custom_bg"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
+            android:scaleType="fitXY"
             android:visibility="gone"
             android:contentDescription="@string/app_name" />
 
@@ -47,7 +49,7 @@
             android:id="@+id/iv_weather_art"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop" />
+            android:scaleType="fitXY" />
 
         <!-- Mặt trời hào quang: ảnh nền vẽ trong app (SunRenderer); đây là lớp lấp lánh đặt đúng tâm mặt trời -->
         <FrameLayout
@@ -98,7 +100,7 @@
             android:id="@+id/iv_event_art_fg"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
+            android:scaleType="fitXY"
             android:visibility="gone" />
 
         <ProgressBar
@@ -169,7 +171,7 @@
                 android:id="@+id/vf_scene_womens"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:autoStart="true"
+                android:autoStart="false"
                 android:flipInterval="450"
                 android:visibility="gone">
                 <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f0" />
@@ -187,7 +189,7 @@
                 android:id="@+id/vf_scene_vn_women"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:autoStart="true"
+                android:autoStart="false"
                 android:flipInterval="420"
                 android:visibility="gone">
                 <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f0" />
@@ -205,7 +207,7 @@
                 android:id="@+id/vf_scene_fathers"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:autoStart="true"
+                android:autoStart="false"
                 android:flipInterval="270"
                 android:visibility="gone">
                 <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f0" />
@@ -230,7 +232,7 @@
                 android:id="@+id/vf_scene_teachers"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:autoStart="true"
+                android:autoStart="false"
                 android:flipInterval="540"
                 android:visibility="gone">
                 <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f0" />
@@ -392,7 +394,7 @@
                 android:id="@+id/vf_scene_than_tai"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:autoStart="true"
+                android:autoStart="false"
                 android:flipInterval="420"
                 android:visibility="gone">
                 <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/than_tai_f0" />
@@ -414,7 +416,7 @@
                 android:id="@+id/vf_scene_doan_ngo"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:autoStart="true"
+                android:autoStart="false"
                 android:flipInterval="280"
                 android:visibility="gone">
                 <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f0" />
@@ -560,14 +562,14 @@
             android:indeterminateOnly="false"
             android:visibility="gone" />
 
-        <!-- Dải nhà phố thành phố nhỏ phía dưới dải dự báo thời tiết 7 ngày + quầng sáng mặt trời mọc/lặn mờ mượt + hiệu ứng mưa -->
+        <!-- Dải nhà phố thành phố nhỏ phía dưới dải dự báo thời tiết 7 ngày + quầng sáng mặt trời mọc/lặn mờ mượt -->
         <FrameLayout
             android:id="@+id/frame_city_skyline"
             android:layout_width="match_parent"
             android:layout_height="96dp"
             android:layout_gravity="bottom"
-            android:layout_marginHorizontal="2dp"
-            android:layout_marginBottom="2dp">
+            android:clipChildren="true"
+            android:clipToPadding="true">
             <ImageView
                 android:id="@+id/iv_city_skyline"
                 android:layout_width="match_parent"
@@ -584,18 +586,40 @@
                 android:indeterminateDrawable="@drawable/anim_city_rain"
                 android:visibility="gone" />
         </FrameLayout>
+
+        <!-- Hiệu ứng chấm radar vị trí GPS trên Bản đồ Việt Nam (đặt trên nền/mây, dưới chữ nội dung để luôn sáng rõ) -->
+        <FrameLayout
+            android:id="@+id/frame_vn_map_dot"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false">
+
+            <ProgressBar
+                android:id="@+id/pb_vn_map_dot"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|start"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/anim_vn_map_dot_pulse"
+                android:indeterminateOnly="true"
+                android:maxHeight="48dp"
+                android:maxWidth="48dp"
+                android:minHeight="48dp"
+                android:minWidth="48dp"
+                android:visibility="gone" />
+        </FrameLayout>
     </FrameLayout>
 
     <!-- 3. Nội dung chính -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipChildren="false"
-        android:clipToPadding="false"
+        android:clipChildren="true"
+        android:clipToPadding="true"
         android:orientation="vertical"
-        android:paddingHorizontal="14dp"
-        android:paddingTop="13dp"
-        android:paddingBottom="16dp">
+        android:paddingHorizontal="11dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="9dp">
 
         <LinearLayout
             android:id="@+id/ll_top_header"
@@ -1379,8 +1403,8 @@
             android:id="@+id/pb_week_rain_splash"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginBottom="-34dp"
+            android:layout_height="34dp"
+            android:layout_marginBottom="-28dp"
             android:indeterminate="true"
             android:indeterminateDrawable="@drawable/anim_week_rain_splash"
             android:visibility="gone" />
@@ -1390,7 +1414,9 @@
             android:id="@+id/frame_week_calendar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:clipChildren="false">
+            android:layout_marginHorizontal="2dp"
+            android:clipChildren="true"
+            android:clipToPadding="true">
 
             <!-- Nền tùy biến dải lịch âm & kính viền -->
             <ImageView
@@ -1406,10 +1432,11 @@
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:layout_gravity="fill"
                 android:indeterminate="true"
                 android:indeterminateDrawable="@drawable/anim_lunar_water_lily"
                 android:indeterminateOnly="true"
-                android:maxHeight="200dp"
+                android:maxHeight="48dp"
                 android:maxWidth="2000dp"
                 android:minHeight="0dp"
                 android:minWidth="0dp"
@@ -1421,10 +1448,11 @@
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:layout_gravity="fill"
                 android:indeterminate="true"
                 android:indeterminateDrawable="@drawable/anim_lunar_water_lily_rtl"
                 android:indeterminateOnly="true"
-                android:maxHeight="200dp"
+                android:maxHeight="48dp"
                 android:maxWidth="2000dp"
                 android:minHeight="0dp"
                 android:minWidth="0dp"
@@ -1437,18 +1465,18 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_glass_pill"
                 android:gravity="center_vertical"
-                android:minHeight="48dp"
+                android:minHeight="36dp"
                 android:orientation="horizontal"
-                android:paddingHorizontal="4dp"
-                android:paddingVertical="4dp">
+                android:paddingHorizontal="2dp"
+                android:paddingVertical="2dp">
 
-                <TextView android:id="@+id/day_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="1.5dp" android:minHeight="42dp" android:gravity="center" android:includeFontPadding="false" android:paddingVertical="3dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10.5sp" />
-                <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="1.5dp" android:minHeight="42dp" android:gravity="center" android:includeFontPadding="false" android:paddingVertical="3dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10.5sp" />
-                <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="1.5dp" android:minHeight="42dp" android:gravity="center" android:includeFontPadding="false" android:paddingVertical="3dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10.5sp" />
-                <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="1.5dp" android:minHeight="42dp" android:gravity="center" android:includeFontPadding="false" android:paddingVertical="3dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10.5sp" />
-                <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="1.5dp" android:minHeight="42dp" android:gravity="center" android:includeFontPadding="false" android:paddingVertical="3dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10.5sp" />
-                <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="1.5dp" android:minHeight="42dp" android:gravity="center" android:includeFontPadding="false" android:paddingVertical="3dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10.5sp" />
-                <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="1.5dp" android:minHeight="42dp" android:gravity="center" android:includeFontPadding="false" android:paddingVertical="3dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10.5sp" />
+                <TextView android:id="@+id/day_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="0.5dp" android:minHeight="32dp" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="0.5dp" android:minHeight="32dp" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="0.5dp" android:minHeight="32dp" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="0.5dp" android:minHeight="32dp" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="0.5dp" android:minHeight="32dp" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="0.5dp" android:minHeight="32dp" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="0.5dp" android:minHeight="32dp" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
             </LinearLayout>
 
             <ProgressBar
@@ -1464,9 +1492,9 @@
                 android:id="@+id/pb_tet_hangings"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="22dp"
+                android:layout_height="18dp"
                 android:layout_gravity="bottom"
-                android:layout_marginBottom="-18dp"
+                android:layout_marginBottom="-4dp"
                 android:indeterminate="true"
                 android:indeterminateDrawable="@drawable/anim_tet_hangings"
                 android:visibility="gone" />
@@ -1475,35 +1503,35 @@
             <ImageView
                 android:id="@+id/iv_lunar_snow_cap"
                 android:layout_width="match_parent"
-                android:layout_height="34dp"
+                android:layout_height="26dp"
                 android:layout_gravity="top"
-                android:layout_marginTop="-7dp"
+                android:layout_marginTop="-3dp"
                 android:scaleType="fitXY"
                 android:visibility="gone" />
         </FrameLayout>
 
-        <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY TỚI (thiết kế kính lún xuống, cách đáy rõ ràng) -->
+        <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY TỚI (thiết kế kính lún xuống, vừa khít trong viền bo tròn widget) -->
         <LinearLayout
             android:id="@+id/zone_forecast_strip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="2dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginBottom="2dp"
             android:background="@drawable/bg_recessed_strip_dark"
             android:gravity="center_vertical"
-            android:minHeight="44dp"
+            android:minHeight="34dp"
             android:orientation="horizontal"
-            android:paddingHorizontal="4dp"
-            android:paddingVertical="4dp">
+            android:paddingHorizontal="2dp"
+            android:paddingVertical="2dp">
 
-            <TextView android:id="@+id/fc_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.96" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9.5sp" />
-            <TextView android:id="@+id/fc_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.96" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9.5sp" />
-            <TextView android:id="@+id/fc_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.96" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9.5sp" />
-            <TextView android:id="@+id/fc_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.96" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9.5sp" />
-            <TextView android:id="@+id/fc_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.96" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9.5sp" />
-            <TextView android:id="@+id/fc_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.96" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9.5sp" />
-            <TextView android:id="@+id/fc_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.96" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9.5sp" />
+            <TextView android:id="@+id/fc_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -1513,8 +1541,8 @@
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:layout_gravity="top|end"
-        android:layout_marginTop="14dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginTop="11dp"
+        android:layout_marginEnd="13dp"
         android:background="@drawable/bg_glass_pill">
 
         <TextView

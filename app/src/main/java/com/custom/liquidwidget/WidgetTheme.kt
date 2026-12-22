@@ -80,7 +80,8 @@ object WidgetTheme {
             parseColorSafe(textHex, Color.parseColor("#0F172A"))
         }
         val acc = if (accentHex.equals("#FFFFFF", true)) Color.parseColor("#1D4ED8") else mix(accent, Color.BLACK, 0.42f)
-        return Resolved(true, hex, (bgAlpha + 10).coerceAtMost(86), main, acc, Color.parseColor("#B91C1C"))
+        val resolvedAlpha = if (bgAlpha <= 0) 0 else (bgAlpha + 10).coerceAtMost(86)
+        return Resolved(true, hex, resolvedAlpha, main, acc, Color.parseColor("#B91C1C"))
     }
 
     /** Màu chữ đồng hồ theo lựa chọn hoặc mã màu #RRGGBB; nền sáng thì tự cân chỉnh cho dễ đọc. */

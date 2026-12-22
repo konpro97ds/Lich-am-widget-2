@@ -110,7 +110,8 @@ object SceneEffects {
         R.id.pb_scene_teachers,
         R.id.vf_scene_teachers,
         R.id.pb_scene_valentine,
-        R.id.pb_city_rain
+        R.id.pb_city_rain,
+        R.id.pb_vn_map_dot
     )
 
     /**

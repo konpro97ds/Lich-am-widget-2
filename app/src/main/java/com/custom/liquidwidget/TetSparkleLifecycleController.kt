@@ -16,8 +16,8 @@ class TetSparkleLifecycleController(
     context: Context,
     private val appWidgetId: Int,
     private val buildRemoteViews: (phase: Float) -> RemoteViews,
-    private val frameIntervalMs: Long = 260L,
-    private val phaseStep: Float = 0.015f
+    private val frameIntervalMs: Long = 420L,
+    private val phaseStep: Float = 0.022f
 ) {
     private val appContext = context.applicationContext
     private val handler = Handler(Looper.getMainLooper())
@@ -118,6 +118,8 @@ class TetSparkleLifecycleController(
 
     private fun canAnimate(): Boolean {
         return TetScheduleWindow.isTetActive() &&
+            !DevicePerfProfile.isLowEnd(appContext) &&
+            !DevicePerfProfile.isPowerSave(appContext) &&
             isScreenInteractive &&
             !isAppPausedOrOpened &&
             isDeviceInteractive()

@@ -121,6 +121,20 @@ object CustomEventStore {
         return list.joinToString(" · ") { it.title }
     }
 
+    /** Trả về ghi chú/thông tin chi tiết người dùng đã thêm cho sự kiện trong ngày. */
+    fun eventDetailsOn(prefs: SharedPreferences, dd: Int, mm: Int, yy: Int): String =
+        formatEventDetails(eventsOn(prefs, dd, mm, yy))
+
+    fun formatEventDetails(events: List<CustomEvent>): String {
+        val withNote = events.filter { it.note.isNotBlank() }
+        if (withNote.isEmpty()) return ""
+        return if (events.size == 1) {
+            withNote[0].note
+        } else {
+            withNote.joinToString(" · ") { "${it.title}: ${it.note}" }
+        }
+    }
+
     fun nextOccurrenceDays(event: CustomEvent, fromDd: Int, fromMm: Int, fromYy: Int, maxDays: Int = 400): Int? {
         if (matchesDate(event, fromDd, fromMm, fromYy)) return 0
         val cal = Calendar.getInstance().apply { set(fromYy, fromMm - 1, fromDd) }
@@ -131,6 +145,41 @@ object CustomEventStore {
             }
         }
         return null
+    }
+
+    /** Tìm sự kiện tự tạo gần nhất sắp tới (từ ngày mai đến maxDays ngày tới). */
+    fun getNextCustomEvent(
+        prefs: SharedPreferences,
+        fromDd: Int,
+        fromMm: Int,
+        fromYy: Int,
+        maxDays: Int = 365
+    ): Pair<CustomEvent, Int>? = getNextCustomEvent(load(prefs), fromDd, fromMm, fromYy, maxDays)
+
+    fun getNextCustomEvent(
+        events: List<CustomEvent>,
+        fromDd: Int,
+        fromMm: Int,
+        fromYy: Int,
+        maxDays: Int = 365
+    ): Pair<CustomEvent, Int>? {
+        if (events.isEmpty()) return null
+        val cal = Calendar.getInstance().apply { set(fromYy, fromMm - 1, fromDd) }
+        for (offset in 1..maxDays) {
+            cal.add(Calendar.DAY_OF_MONTH, 1)
+            val d = cal.get(Calendar.DAY_OF_MONTH)
+            val m = cal.get(Calendar.MONTH) + 1
+            val y = cal.get(Calendar.YEAR)
+            val matched = events.firstOrNull { matchesDate(it, d, m, y) }
+            if (matched != null) return matched to offset
+        }
+        return null
+    }
+
+    fun countdownTextForCustom(event: CustomEvent, days: Int): String {
+        val base = if (days == 1) "ngày mai: ${event.title}" else "còn $days ngày: ${event.title}"
+        val shortNote = event.note.trim().replace("\n", " ")
+        return if (shortNote.isNotEmpty() && shortNote.length <= 28) "$base ($shortNote)" else base
     }
 
     fun formatDateBadge(event: CustomEvent): String {

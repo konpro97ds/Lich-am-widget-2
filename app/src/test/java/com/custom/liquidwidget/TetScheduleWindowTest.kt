@@ -35,7 +35,8 @@ class TetScheduleWindowTest {
             folkBuddhistEvent = "",
             countdownStr = ""
         )
-        assertTrue("Expected formatted display to contain Tết Nguyên Đán", formatted.contains("Tết Nguyên Đán"))
+        assertTrue("Expected formatted display to contain lunar date", formatted.contains(info.third))
+        assertFalse("Expected formatted display to omit duplicate holiday name", formatted.contains("Tết Nguyên Đán"))
     }
 
     @Test

@@ -113,8 +113,8 @@ object LunarCalendar {
     }
 
     /**
-     * Ghép hiển thị vùng Lịch Âm & Sự kiện theo quy tắc:
-     * Trùng nhiều thông tin trong ngày thì mỗi mục xuống một dòng (\n).
+     * Chỉ hiển thị ngày Âm lịch (và dòng đếm ngược nếu đặt ở vùng Âm lịch).
+     * Tên ngày lễ / sự kiện chỉ hiện duy nhất 1 lần ở phía trên để tránh lặp thông báo.
      */
     fun formatLunarDisplay(
         baseLunarStr: String,
@@ -124,33 +124,10 @@ object LunarCalendar {
         countdownStr: String
     ): String {
         val lines = mutableListOf<String>()
-
-        if (holidayName.isNotBlank()) {
-            lines += holidayName
-        }
-
-        if (gcalEvent.isNotBlank() && !gcalEvent.equals(holidayName, ignoreCase = true)) {
-            lines += "📅 $gcalEvent"
-        }
-
-        if (folkBuddhistEvent.isNotBlank()) {
-            val cleanHoliday = holidayName.replace(Regex("^[^\\p{L}\\p{N}]+"), "").trim()
-            val cleanFolk = folkBuddhistEvent.replace(Regex("^[^\\p{L}\\p{N}]+"), "").trim()
-            val isDuplicate = cleanHoliday.isNotEmpty() && (
-                cleanFolk.contains(cleanHoliday, ignoreCase = true) ||
-                cleanHoliday.contains(cleanFolk, ignoreCase = true)
-            )
-            if (!isDuplicate) {
-                lines += folkBuddhistEvent
-            }
-        }
-
         lines += baseLunarStr
-
         if (countdownStr.isNotBlank()) {
             lines += countdownStr
         }
-
         return lines.joinToString("\n")
     }
 
@@ -358,10 +335,11 @@ object LunarCalendar {
     }
 
     /**
-     * @param mode "OFF" không hiện | "EVENT" chỉ ngày lễ | "DAILY" ngày lễ, ngày thường hiện câu của ngày | "RANDOM" ngẫu nhiên thư pháp & danh ngôn
+     * @param mode "OFF" không hiện | "EVENT" chỉ tên ngày lễ & kỷ niệm | "DAILY" ngày lễ, ngày thường hiện câu của ngày | "RANDOM" ngẫu nhiên thư pháp & danh ngôn
      */
     fun pickQuote(mode: String, holiday: HolidayInfo, dd: Int, mm: Int, yy: Int): String = when (mode) {
         "OFF" -> ""
+        "EVENT" -> holiday.name
         "DAILY" -> holiday.quote.ifEmpty {
             val folk = getFolkBuddhistObservance(dd, mm, yy)
             quoteFor(folk).ifEmpty { getDailyProverb(dd, mm, yy) }
@@ -371,7 +349,7 @@ object LunarCalendar {
             val idx = ((slot % DAILY_PROVERBS.size) + DAILY_PROVERBS.size) % DAILY_PROVERBS.size
             DAILY_PROVERBS[idx]
         }
-        else -> holiday.quote.ifEmpty { quoteFor(getFolkBuddhistObservance(dd, mm, yy)) }
+        else -> holiday.name
     }
 
     /**

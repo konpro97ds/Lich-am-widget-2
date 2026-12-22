@@ -35,6 +35,30 @@ object VietnamMapRenderer {
         return u to v
     }
 
+    private fun computeMapRect(w: Int, h: Int): RectF {
+        val padY = h * 0.045f
+        val availH = (h - padY * 2f).coerceAtLeast(80f)
+        val availW = (w * 0.88f).coerceAtLeast(100f)
+        val drawH = min(availH, availW / MAP_ASPECT)
+        val drawW = drawH * MAP_ASPECT
+        val mapLeft = ((w - drawW) * 0.58f).coerceIn(w * 0.06f, (w - drawW - w * 0.03f).coerceAtLeast(0f))
+        val mapTop = (h - drawH) * 0.5f
+        return RectF(mapLeft, mapTop, mapLeft + drawW, mapTop + drawH)
+    }
+
+    /** Trả về tọa độ chuẩn hóa (0..1, 0..1) của chấm GPS trên khung bản đồ để đặt hiệu ứng radar động khớp chính xác. */
+    fun computeGpsDotNormalized(widthPx: Int, heightPx: Int, userLat: Double, userLon: Double): Pair<Float, Float>? {
+        if (userLat == 0.0 && userLon == 0.0) return null
+        val w = widthPx.coerceIn(240, 1280)
+        val h = heightPx.coerceIn(140, 960)
+        val mapRect = computeMapRect(w, h)
+        val (u, v) = toNormalizedUV(userLat, userLon)
+        val margin = w * 0.035f
+        val ux = (mapRect.left + u * mapRect.width()).coerceIn(margin, w - margin)
+        val uy = (mapRect.top + v * mapRect.height()).coerceIn(margin, h - margin)
+        return (ux / w.toFloat()) to (uy / h.toFloat())
+    }
+
     fun render(
         context: Context,
         widthPx: Int,
@@ -65,14 +89,11 @@ object VietnamMapRenderer {
         canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), oceanPaint)
 
         // Đặt bản đồ cân đối bên phải nhẹ để chừa vùng thoáng cho đồng hồ bên trái
-        val padY = h * 0.045f
-        val availH = (h - padY * 2f).coerceAtLeast(80f)
-        val availW = (w * 0.88f).coerceAtLeast(100f)
-        val drawH = min(availH, availW / MAP_ASPECT)
-        val drawW = drawH * MAP_ASPECT
-        val mapLeft = ((w - drawW) * 0.58f).coerceIn(w * 0.06f, (w - drawW - w * 0.03f).coerceAtLeast(0f))
-        val mapTop = (h - drawH) * 0.5f
-        val mapRect = RectF(mapLeft, mapTop, mapLeft + drawW, mapTop + drawH)
+        val mapRect = computeMapRect(w, h)
+        val mapLeft = mapRect.left
+        val mapTop = mapRect.top
+        val drawW = mapRect.width()
+        val drawH = mapRect.height()
 
         fun uvToX(u: Float): Float = mapLeft + u * drawW
         fun uvToY(v: Float): Float = mapTop + v * drawH
