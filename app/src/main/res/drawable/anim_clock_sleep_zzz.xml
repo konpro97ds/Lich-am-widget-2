@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="32dp"
+            android:viewportWidth="48"
+            android:viewportHeight="32">
+
+            <!-- Chữ z nhỏ 1 ở thấp hơn -->
+            <group android:name="z_1">
+                <path
+                    android:name="z_1_path"
+                    android:strokeColor="#00E0F2FE"
+                    android:strokeWidth="1.5"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M7,23 L13,23 L7,28.5 L13,28.5" />
+            </group>
+
+            <!-- Chữ Z vừa 2 ở giữa -->
+            <group android:name="z_2">
+                <path
+                    android:name="z_2_path"
+                    android:strokeColor="#00BAE6FD"
+                    android:strokeWidth="1.7"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M18,16 L26,16 L18,23.5 L26,23.5" />
+            </group>
+
+            <!-- Chữ Z lớn 3 ở trên cùng phía cuối dải -->
+            <group android:name="z_3">
+                <path
+                    android:name="z_3_path"
+                    android:strokeColor="#00FFFFFF"
+                    android:strokeWidth="1.95"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:pathData="M31,7.5 L41,7.5 L31,17 L41,17" />
+            </group>
+
+            <!-- Chấm sao ngủ nhỏ khẽ nhấp nháy -->
+            <path
+                android:name="sleep_dot"
+                android:fillColor="#00E0F2FE"
+                android:pathData="M43.5,4.2 L44.3,6.0 L46.1,6.8 L44.3,7.6 L43.5,9.4 L42.7,7.6 L40.9,6.8 L42.7,6.0 Z" />
+        </vector>
+    </aapt:attr>
+
+    <target android:name="z_1">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="3200" android:valueFrom="2.5" android:valueTo="-5.5" android:repeatCount="infinite" android:repeatMode="restart" />
+                <objectAnimator android:propertyName="translateX" android:duration="3200" android:valueFrom="-1.0" android:valueTo="2.0" android:repeatCount="infinite" android:repeatMode="restart" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="z_1_path">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeColor" android:duration="3200" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.0" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.22" android:value="#D9E0F2FE" />
+                    <keyframe android:fraction="0.72" android:value="#99E0F2FE" />
+                    <keyframe android:fraction="1.0" android:value="#00E0F2FE" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <target android:name="z_2">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="550" android:duration="3200" android:valueFrom="2.5" android:valueTo="-6.0" android:repeatCount="infinite" android:repeatMode="restart" />
+                <objectAnimator android:propertyName="translateX" android:startOffset="550" android:duration="3200" android:valueFrom="-1.0" android:valueTo="2.5" android:repeatCount="infinite" android:repeatMode="restart" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="z_2_path">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeColor" android:startOffset="550" android:duration="3200" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.0" android:value="#00BAE6FD" />
+                    <keyframe android:fraction="0.25" android:value="#E6BAE6FD" />
+                    <keyframe android:fraction="0.76" android:value="#99BAE6FD" />
+                    <keyframe android:fraction="1.0" android:value="#00BAE6FD" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <target android:name="z_3">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:startOffset="1100" android:duration="3200" android:valueFrom="2.0" android:valueTo="-5.0" android:repeatCount="infinite" android:repeatMode="restart" />
+                <objectAnimator android:propertyName="translateX" android:startOffset="1100" android:duration="3200" android:valueFrom="-1.5" android:valueTo="2.5" android:repeatCount="infinite" android:repeatMode="restart" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="z_3_path">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeColor" android:startOffset="1100" android:duration="3200" android:repeatCount="infinite" android:repeatMode="restart">
+                <propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.0" android:value="#00FFFFFF" />
+                    <keyframe android:fraction="0.28" android:value="#F2FFFFFF" />
+                    <keyframe android:fraction="0.80" android:value="#99FFFFFF" />
+                    <keyframe android:fraction="1.0" android:value="#00FFFFFF" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+
+    <target android:name="sleep_dot">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillColor" android:duration="2600" android:repeatCount="infinite" android:repeatMode="reverse">
+                <propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType">
+                    <keyframe android:fraction="0.0" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.5" android:value="#CCE0F2FE" />
+                    <keyframe android:fraction="1.0" android:value="#33BAE6FD" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vector Tết Đoan Ngọ (5/5 ÂL): Khói hương bay lượn & bụi nắng hè vàng nhẹ hài hòa trên nền giấy cổ -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+
+            <!-- Làn khói trắng mờ bay lượn từ trái qua phải dọc theo dải khói của hình nền -->
+            <group android:name="smoke_wisp_a">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeAlpha="0.34"
+                    android:strokeColor="#FFFBF0"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="5.5"
+                    android:pathData="M18,108 C42,96 68,118 96,110 C118,104 134,114 148,110" />
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeAlpha="0.22"
+                    android:strokeColor="#FFFDF5"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="3.2"
+                    android:pathData="M34,98 C58,90 80,108 106,101" />
+            </group>
+
+            <group android:name="smoke_wisp_b">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeAlpha="0.32"
+                    android:strokeColor="#FFFBF0"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="6.0"
+                    android:pathData="M142,74 C168,54 202,62 232,48 C258,36 286,44 316,32" />
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeAlpha="0.20"
+                    android:strokeColor="#FFFFFF"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="3.4"
+                    android:pathData="M168,66 C198,48 228,56 262,42" />
+            </group>
+
+            <group android:name="smoke_wisp_c">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeAlpha="0.28"
+                    android:strokeColor="#FFFBF2"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="4.6"
+                    android:pathData="M272,48 C294,40 318,34 348,24" />
+            </group>
+
+            <!-- Hạt phấn hoa / nắng ấm bay chậm dịu dàng -->
+            <group android:name="herbal_motes">
+                <path android:fillColor="#66FEF08A" android:pathData="M86,52 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+                <path android:fillColor="#55FDE68A" android:pathData="M148,38 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
+                <path android:fillColor="#6686EFAC" android:pathData="M226,64 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path android:fillColor="#55FEF3C7" android:pathData="M294,54 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+                <path android:fillColor="#55FCD34D" android:pathData="M114,96 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="smoke_wisp_a">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="5200" android:propertyName="translateX" android:valueFrom="-12" android:valueTo="20" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="4600" android:propertyName="translateY" android:valueFrom="3" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="smoke_wisp_b">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="6000" android:propertyName="translateX" android:valueFrom="-16" android:valueTo="22" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="5000" android:propertyName="translateY" android:valueFrom="5" android:valueTo="-7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="smoke_wisp_c">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="4800" android:propertyName="translateX" android:valueFrom="-10" android:valueTo="18" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="4200" android:propertyName="translateY" android:valueFrom="4" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="herbal_motes">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="7200" android:propertyName="translateY" android:valueFrom="8" android:valueTo="-12" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="5600" android:propertyName="translateX" android:valueFrom="-6" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

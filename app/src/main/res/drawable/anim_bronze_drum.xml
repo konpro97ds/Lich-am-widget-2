@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiệu ứng ánh bụi vàng & đốm sáng hoa sen lấp lánh phủ nhẹ trên nền Trống Đồng Đông Sơn -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+
+            <!-- Luồng đốm sáng vàng trôi chậm chính giữa widget -->
+            <group android:name="bokeh_drift_a">
+                <path
+                    android:fillColor="#99FEF08A"
+                    android:pathData="M140,118 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+                <path
+                    android:fillColor="#CCFFFBEB"
+                    android:pathData="M178,96 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+                <path
+                    android:fillColor="#88FDE047"
+                    android:pathData="M210,126 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+                <path
+                    android:fillColor="#AAFEF3C7"
+                    android:pathData="M160,142 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+                <path
+                    android:fillColor="#77F59E0B"
+                    android:pathData="M228,104 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0" />
+            </group>
+
+            <!-- Lớp hạt sáng phụ trôi lệch nhịp -->
+            <group android:name="bokeh_drift_b">
+                <path
+                    android:fillColor="#BBFEF08A"
+                    android:pathData="M120,136 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0" />
+                <path
+                    android:fillColor="#99FFFBEB"
+                    android:pathData="M196,114 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path
+                    android:fillColor="#88FCD34D"
+                    android:pathData="M234,138 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+                <path
+                    android:fillColor="#AAFEF9C3"
+                    android:pathData="M148,88 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+            </group>
+
+            <!-- Ngôi sao 4 cánh lấp lánh nhẹ trên nền đỏ son và đóa sen -->
+            <group
+                android:name="sparkle_twinkle"
+                android:pivotX="184"
+                android:pivotY="118">
+                <path
+                    android:fillColor="#EEFFFBEB"
+                    android:pathData="M168,108 L169.2,111.5 L172.7,112.7 L169.2,113.9 L168,117.4 L166.8,113.9 L163.3,112.7 L166.8,111.5 Z" />
+                <path
+                    android:fillColor="#DDFEF08A"
+                    android:pathData="M214,94 L215.0,97.0 L218.0,98.0 L215.0,99.0 L214,102.0 L213.0,99.0 L210.0,98.0 L213.0,97.0 Z" />
+                <path
+                    android:fillColor="#CCFEF9C3"
+                    android:pathData="M132,128 L132.9,130.6 L135.5,131.5 L132.9,132.4 L132,135.0 L131.1,132.4 L128.5,131.5 L131.1,130.6 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="bokeh_drift_a">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="4800"
+                android:propertyName="translateY"
+                android:valueFrom="8"
+                android:valueTo="-14"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="bokeh_drift_b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="6200"
+                android:propertyName="translateY"
+                android:valueFrom="4"
+                android:valueTo="-18"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="sparkle_twinkle">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="2600"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.80"
+                    android:valueTo="1.15"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator
+                    android:duration="2600"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.80"
+                    android:valueTo="1.15"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

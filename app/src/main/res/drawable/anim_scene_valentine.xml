@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vector Lễ Tình Nhân (14/2): Trái tim thủy tinh hồng tím bay lên & lấp lánh -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
+
+            <!-- Trái tim lớn chính giữa widget -->
+            <group android:name="heart_pulse" android:pivotX="180" android:pivotY="96">
+                <path android:fillColor="#44FB7185" android:pathData="M180,126 C154,108 142,92 142,76 C142,62 152,52 166,52 C174,52 178,57 180,61 C182,57 186,52 194,52 C208,52 218,62 218,76 C218,92 206,108 180,126 Z" />
+                <path android:fillColor="#CCFB7185" android:pathData="M180,118 C160,104 150,91 150,78 C150,67 158,59 169,59 C175,59 178,63 180,67 C182,63 185,59 191,59 C202,59 210,67 210,78 C210,91 200,104 180,118 Z" />
+                <path android:fillColor="#88FFFFFF" android:pathData="M162,69 C158,71 156,75 156,79 C158,76 162,72 166,71 Z" />
+            </group>
+
+            <!-- Trái tim nhỏ bay lên -->
+            <group android:name="hearts_rise">
+                <path android:fillColor="#BBF472B6" android:pathData="M138,162 C132,157 129,153 129,149 C129,145 132,143 135,143 C136.5,143 137.5,144 138,145 C138.5,144 139.5,143 141,143 C144,143 147,145 147,149 C147,153 144,157 138,162 Z" />
+                <path android:fillColor="#BBFDA4AF" android:pathData="M224,174 C219,170 216,166 216,163 C216,160 219,158 221.5,158 C222.8,158 223.6,158.8 224,159.6 C224.4,158.8 225.2,158 226.5,158 C229,158 232,160 232,163 C232,166 229,170 224,174 Z" />
+                <path android:fillColor="#AAFBCFE8" android:pathData="M182,180 C178,176 176,173 176,170 C176,167.5 178,166 180,166 C181,166 181.7,166.7 182,167.3 C182.3,166.7 183,166 184,166 C186,166 188,167.5 188,170 C188,173 186,176 182,180 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="heart_pulse">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="1600" android:propertyName="scaleX" android:valueFrom="0.93" android:valueTo="1.08" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="1600" android:propertyName="scaleY" android:valueFrom="0.93" android:valueTo="1.08" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="hearts_rise">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="5600" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-195" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:duration="2800" android:propertyName="translateX" android:valueFrom="-8" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

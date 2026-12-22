@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gió đông (phải → trái): hoa sen neo cố định khẽ đung đưa, nước & ánh lấp lánh trôi liền mạch theo chiều gió -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="54dp"
+            android:viewportWidth="360"
+            android:viewportHeight="54">
+
+            <clip-path android:pathData="M16,0 H344 A16,16 0 0 1 360,16 V38 A16,16 0 0 1 344,54 H16 A16,16 0 0 1 0,38 V16 A16,16 0 0 1 16,0 Z" />
+
+            <!-- Mặt nước xanh ngọc bích trong suốt bo góc kín dải lịch tuần -->
+            <path android:pathData="M16,0 H344 A16,16 0 0 1 360,16 V38 A16,16 0 0 1 344,54 H16 A16,16 0 0 1 0,38 V16 A16,16 0 0 1 16,0 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:type="linear"
+                        android:startX="0"
+                        android:startY="0"
+                        android:endX="0"
+                        android:endY="54">
+                        <item android:offset="0" android:color="#4A22D3EE" />
+                        <item android:offset="0.55" android:color="#6E0284C7" />
+                        <item android:offset="1" android:color="#A60C4A6E" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+
+            <path
+                android:pathData="M16,0.7 H344 A15.3,15.3 0 0 1 359.3,16 V38 A15.3,15.3 0 0 1 344,53.3 H16 A15.3,15.3 0 0 1 0.7,38 V16 A15.3,15.3 0 0 1 16,0.7 Z"
+                android:fillColor="#00000000"
+                android:strokeWidth="1"
+                android:strokeColor="#80BAE6FD" />
+
+            <group android:name="wave_far">
+                <path
+                    android:pathData="M-48,16 Q-36,11 -24,16 T0,16 T24,16 T48,16 T72,16 T96,16 T120,16 T144,16 T168,16 T192,16 T216,16 T240,16 T264,16 T288,16 T312,16 T336,16 T360,16 T384,16 T408,16 T432,16"
+                    android:fillColor="#00000000"
+                    android:strokeColor="#70E0F2FE"
+                    android:strokeWidth="1.2"
+                    android:strokeLineCap="round" />
+            </group>
+
+            <group android:name="wave_mid">
+                <path
+                    android:pathData="M-48,29 Q-36,34 -24,29 T0,29 T24,29 T48,29 T72,29 T96,29 T120,29 T144,29 T168,29 T192,29 T216,29 T240,29 T264,29 T288,29 T312,29 T336,29 T360,29 T384,29 T408,29 T432,29"
+                    android:fillColor="#00000000"
+                    android:strokeColor="#99BAE6FD"
+                    android:strokeWidth="1.45"
+                    android:strokeLineCap="round" />
+            </group>
+
+            <group android:name="wave_near">
+                <path
+                    android:pathData="M-56,42 H-34 M4,42 H26 M64,42 H86 M124,42 H146 M184,42 H206 M244,42 H266 M304,42 H326 M364,42 H386 M424,42 H446"
+                    android:fillColor="#00000000"
+                    android:strokeColor="#66FFFFFF"
+                    android:strokeWidth="1.15"
+                    android:strokeLineCap="round" />
+            </group>
+
+            <group android:name="sparkle_stream_a" android:alpha="0.85">
+                <path android:fillColor="#E6FFFFFF" android:pathData="M-156,14 L-154.9,17.1 L-151.8,18.2 L-154.9,19.3 L-156,22.4 L-157.1,19.3 L-160.2,18.2 L-157.1,17.1 Z" />
+                <path android:fillColor="#CCBAE6FD" android:pathData="M-104,28 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path android:fillColor="#F0FFFFFF" android:pathData="M-46,24 L-45.1,26.5 L-42.6,27.4 L-45.1,28.3 L-46,30.8 L-46.9,28.3 L-49.4,27.4 L-46.9,26.5 Z" />
+
+                <path android:fillColor="#E6FFFFFF" android:pathData="M24,14 L25.1,17.1 L28.2,18.2 L25.1,19.3 L24,22.4 L22.9,19.3 L19.8,18.2 L22.9,17.1 Z" />
+                <path android:fillColor="#CCBAE6FD" android:pathData="M76,28 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path android:fillColor="#F0FFFFFF" android:pathData="M134,24 L134.9,26.5 L137.4,27.4 L134.9,28.3 L134,30.8 L133.1,28.3 L130.6,27.4 L133.1,26.5 Z" />
+
+                <path android:fillColor="#E6FFFFFF" android:pathData="M204,14 L205.1,17.1 L208.2,18.2 L205.1,19.3 L204,22.4 L202.9,19.3 L199.8,18.2 L202.9,17.1 Z" />
+                <path android:fillColor="#CCBAE6FD" android:pathData="M256,28 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path android:fillColor="#F0FFFFFF" android:pathData="M314,24 L314.9,26.5 L317.4,27.4 L314.9,28.3 L314,30.8 L313.1,28.3 L310.6,27.4 L313.1,26.5 Z" />
+
+                <path android:fillColor="#E6FFFFFF" android:pathData="M384,14 L385.1,17.1 L388.2,18.2 L385.1,19.3 L384,22.4 L382.9,19.3 L379.8,18.2 L382.9,17.1 Z" />
+                <path android:fillColor="#CCBAE6FD" android:pathData="M436,28 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path android:fillColor="#F0FFFFFF" android:pathData="M494,24 L494.9,26.5 L497.4,27.4 L494.9,28.3 L494,30.8 L493.1,28.3 L490.6,27.4 L493.1,26.5 Z" />
+            </group>
+
+            <group android:name="sparkle_stream_b" android:alpha="0.55">
+                <path android:fillColor="#E6FEF08A" android:pathData="M-128,33 L-127.1,35.4 L-124.7,36.3 L-127.1,37.2 L-128,39.6 L-128.9,37.2 L-131.3,36.3 L-128.9,35.4 Z" />
+                <path android:fillColor="#D9FFFFFF" android:pathData="M-78,13 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+                <path android:fillColor="#E6FFFFFF" android:pathData="M-18,21 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+
+                <path android:fillColor="#E6FEF08A" android:pathData="M52,33 L52.9,35.4 L55.3,36.3 L52.9,37.2 L52,39.6 L51.1,37.2 L48.7,36.3 L51.1,35.4 Z" />
+                <path android:fillColor="#D9FFFFFF" android:pathData="M102,13 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+                <path android:fillColor="#E6FFFFFF" android:pathData="M162,21 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+
+                <path android:fillColor="#E6FEF08A" android:pathData="M232,33 L232.9,35.4 L235.3,36.3 L232.9,37.2 L232,39.6 L231.1,37.2 L228.7,36.3 L231.1,35.4 Z" />
+                <path android:fillColor="#D9FFFFFF" android:pathData="M282,13 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+                <path android:fillColor="#E6FFFFFF" android:pathData="M342,21 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+
+                <path android:fillColor="#E6FEF08A" android:pathData="M412,33 L412.9,35.4 L415.3,36.3 L412.9,37.2 L412,39.6 L411.1,37.2 L408.7,36.3 L411.1,35.4 Z" />
+                <path android:fillColor="#D9FFFFFF" android:pathData="M462,13 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+                <path android:fillColor="#E6FFFFFF" android:pathData="M522,21 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+
+            <group android:name="lily_left" android:pivotX="48" android:pivotY="44">
+                <path android:fillColor="#E615803D" android:pathData="M26,43 C26,37 70,37 70,43 C70,49 26,49 26,43 Z" />
+                <path android:fillColor="#EC4899" android:pathData="M34,41 C31,33 38,29 48,39 C58,29 65,33 62,41 Z" />
+                <path android:fillColor="#F9A8D4" android:pathData="M39,41 C38,31 44,28 48,37 C52,28 58,31 57,41 Z" />
+                <path android:fillColor="#FDF2F8" android:pathData="M43,41 C43,31 48,25 48,25 C48,25 53,31 53,41 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M45,38 a3,2 0 1,0 6,0 a3,2 0 1,0 -6,0" />
+            </group>
+
+            <group android:name="lily_center" android:pivotX="180" android:pivotY="43">
+                <path android:fillColor="#EB166534" android:pathData="M154,42 C154,35 206,35 206,42 C206,49 154,49 154,42 Z" />
+                <path android:fillColor="#DB2777" android:pathData="M162,40 C159,31 168,26 180,38 C192,26 201,31 198,40 Z" />
+                <path android:fillColor="#F472B6" android:pathData="M168,40 C166,30 174,25 180,36 C186,25 194,30 192,40 Z" />
+                <path android:fillColor="#FCE7F3" android:pathData="M174,40 C174,29 180,22 180,22 C180,22 186,29 186,40 Z" />
+                <path android:fillColor="#FDE047" android:pathData="M176.5,36 a3.5,2.2 0 1,0 7,0 a3.5,2.2 0 1,0 -7,0" />
+            </group>
+
+            <group android:name="lily_right" android:pivotX="312" android:pivotY="44">
+                <path android:fillColor="#E615803D" android:pathData="M292,43 C292,37 332,37 332,43 C332,49 292,49 292,43 Z" />
+                <path android:fillColor="#EC4899" android:pathData="M299,41 C296,33 303,29 312,39 C321,29 328,33 325,41 Z" />
+                <path android:fillColor="#F9A8D4" android:pathData="M304,41 C303,32 308,28 312,37 C316,28 321,32 320,41 Z" />
+                <path android:fillColor="#FDF2F8" android:pathData="M307,41 C307,32 312,26 312,26 C312,26 317,32 317,41 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M309,38 a3,1.9 0 1,0 6,0 a3,1.9 0 1,0 -6,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Dòng nước trôi liền mạch phải → trái theo gió đông -->
+    <target android:name="wave_far">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="3400"
+                android:propertyName="translateX"
+                android:valueFrom="0"
+                android:valueTo="-48"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="wave_mid">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="2600"
+                android:propertyName="translateX"
+                android:valueFrom="0"
+                android:valueTo="-48"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="wave_near">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="2100"
+                android:propertyName="translateX"
+                android:valueFrom="0"
+                android:valueTo="-60"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <!-- Lấp lánh trôi theo dòng chảy phải → trái & nhấp nháy sáng dịu -->
+    <target android:name="sparkle_stream_a">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="6200"
+                    android:propertyName="translateX"
+                    android:valueFrom="0"
+                    android:valueTo="-180"
+                    android:repeatCount="infinite"
+                    android:repeatMode="restart"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:duration="1400"
+                    android:propertyName="alpha"
+                    android:valueFrom="0.35"
+                    android:valueTo="1.0"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="sparkle_stream_b">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="4800"
+                    android:propertyName="translateX"
+                    android:valueFrom="0"
+                    android:valueTo="-180"
+                    android:repeatCount="infinite"
+                    android:repeatMode="restart"
+                    android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator
+                    android:duration="1150"
+                    android:propertyName="alpha"
+                    android:valueFrom="0.95"
+                    android:valueTo="0.25"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Hoa sen neo cố định, chỉ nghiêng & nhấp nhô rất nhẹ tại chỗ -->
+    <target android:name="lily_left">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="2900"
+                    android:propertyName="rotation"
+                    android:valueFrom="2.6"
+                    android:valueTo="-2.6"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator
+                    android:duration="2400"
+                    android:propertyName="translateY"
+                    android:valueFrom="-1.0"
+                    android:valueTo="1.0"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lily_center">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="3400"
+                    android:propertyName="rotation"
+                    android:valueFrom="-2.2"
+                    android:valueTo="2.2"
+                    android:startOffset="350"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator
+                    android:duration="2700"
+                    android:propertyName="translateY"
+                    android:valueFrom="1.1"
+                    android:valueTo="-1.1"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lily_right">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="3100"
+                    android:propertyName="rotation"
+                    android:valueFrom="2.4"
+                    android:valueTo="-2.4"
+                    android:startOffset="550"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator
+                    android:duration="2550"
+                    android:propertyName="translateY"
+                    android:valueFrom="-0.9"
+                    android:valueTo="1.0"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="200dp"
+            android:height="52dp"
+            android:viewportWidth="200"
+            android:viewportHeight="52">
+
+            <!-- Bóng mềm dưới thân máy lạnh -->
+            <path
+                android:fillColor="#280F172A"
+                android:pathData="M42,24 L158,24 Q162,24 162,26 Q100,30 38,26 Q38,24 42,24 Z" />
+
+            <!-- Thân máy lạnh treo tường kính sáng dịu -->
+            <path
+                android:pathData="M38,8 Q38,4 42,4 L158,4 Q162,4 162,8 L162,20 Q162,25 157,25 L43,25 Q38,25 38,20 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:startX="100"
+                        android:startY="4"
+                        android:endX="100"
+                        android:endY="25"
+                        android:type="linear">
+                        <item android:offset="0.0" android:color="#F0F5FA" />
+                        <item android:offset="0.58" android:color="#DDE7F2" />
+                        <item android:offset="1.0" android:color="#C3D4E8" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+
+            <!-- Viền kính mượt quanh máy lạnh -->
+            <path
+                android:strokeColor="#CCFFFFFF"
+                android:strokeWidth="1.0"
+                android:pathData="M42,4.5 L158,4.5 Q161.5,4.5 161.5,8 L161.5,20 Q161.5,24.5 157,24.5 L43,24.5 Q38.5,24.5 38.5,20 L38.5,8 Q38.5,4.5 42,4.5 Z" />
+
+            <!-- Đường khe mặt trước và cửa hút gió trên -->
+            <path
+                android:strokeColor="#5964748B"
+                android:strokeWidth="0.9"
+                android:pathData="M41,17.5 L159,17.5" />
+            <path
+                android:strokeColor="#40FFFFFF"
+                android:strokeWidth="1.0"
+                android:strokeLineCap="round"
+                android:pathData="M46,8 L154,8" />
+
+            <!-- Khe gió màu tối bên trong đáy máy lạnh -->
+            <path
+                android:fillColor="#991E293B"
+                android:pathData="M46,19.5 L154,19.5 L152,23.5 L48,23.5 Z" />
+
+            <!-- Cánh đảo gió (louver) đung đưa nhẹ -->
+            <group android:name="ac_louver" android:pivotX="100" android:pivotY="20.5">
+                <path
+                    android:fillColor="#E2ECF6"
+                    android:strokeColor="#6664748B"
+                    android:strokeWidth="0.6"
+                    android:pathData="M47,20.5 L153,20.5 L152.2,22.8 L47.8,22.8 Z" />
+            </group>
+
+            <!-- Đèn LED xanh băng & vạch hiển thị chế độ lạnh -->
+            <path
+                android:name="ac_led"
+                android:fillColor="#FF22D3EE"
+                android:pathData="M148,12.2 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" />
+            <path
+                android:fillColor="#660EA5E9"
+                android:pathData="M132,10.8 L142,10.8 A1.4,1.4 0 0,1 142,13.6 L132,13.6 A1.4,1.4 0 0,1 132,10.8 Z" />
+
+            <!-- 5 luồng gió lạnh uốn lượn thổi xuống đồng hồ -->
+            <group android:name="wind_1">
+                <path android:name="wind_p1" android:strokeColor="#00BAE6FD" android:strokeWidth="1.5" android:strokeLineCap="round"
+                    android:pathData="M56,25 Q50,31 54,36 Q57,41 51,46" />
+            </group>
+            <group android:name="wind_2">
+                <path android:name="wind_p2" android:strokeColor="#00E0F2FE" android:strokeWidth="1.65" android:strokeLineCap="round"
+                    android:pathData="M78,25 Q72,32 76,38 Q79,43 73,48" />
+            </group>
+            <group android:name="wind_3">
+                <path android:name="wind_p3" android:strokeColor="#00FFFFFF" android:strokeWidth="1.75" android:strokeLineCap="round"
+                    android:pathData="M100,25 Q94,32 99,38 Q103,43 97,49" />
+            </group>
+            <group android:name="wind_4">
+                <path android:name="wind_p4" android:strokeColor="#00E0F2FE" android:strokeWidth="1.65" android:strokeLineCap="round"
+                    android:pathData="M122,25 Q116,32 120,38 Q123,43 117,48" />
+            </group>
+            <group android:name="wind_5">
+                <path android:name="wind_p5" android:strokeColor="#00BAE6FD" android:strokeWidth="1.5" android:strokeLineCap="round"
+                    android:pathData="M144,25 Q138,31 142,36 Q145,41 139,46" />
+            </group>
+
+            <!-- 4 hạt hơi lạnh lấp lánh trôi theo gió xuống đồng hồ -->
+            <group android:name="chill_1">
+                <path android:name="chill_p1" android:fillColor="#00FFFFFF"
+                    android:pathData="M65,27 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+            </group>
+            <group android:name="chill_2">
+                <path android:name="chill_p2" android:fillColor="#00BAE6FD"
+                    android:pathData="M90,28 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+            </group>
+            <group android:name="chill_3">
+                <path android:name="chill_p3" android:fillColor="#00FFFFFF"
+                    android:pathData="M114,27 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+            </group>
+            <group android:name="chill_4">
+                <path android:name="chill_p4" android:fillColor="#00BAE6FD"
+                    android:pathData="M135,28 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Cánh đảo gió nhẹ nhàng -->
+    <target android:name="ac_louver">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:duration="2400" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="-0.4" android:valueTo="1.2" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <!-- Đèn báo máy lạnh nhấp nháy dịu -->
+    <target android:name="ac_led">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:duration="1800" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.55" android:valueTo="1.0" />
+        </aapt:attr>
+    </target>
+
+    <!-- 5 luồng gió lạnh thổi xuống liên tục -->
+    <target android:name="wind_1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:duration="1800" android:valueFrom="-2" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="wind_p1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:duration="1800" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00BAE6FD" /><keyframe android:fraction="0.25" android:value="#CCBAE6FD" /><keyframe android:fraction="0.72" android:value="#80E0F2FE" /><keyframe android:fraction="1.0" android:value="#00E0F2FE" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="wind_2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="360" android:duration="1700" android:valueFrom="-2" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="wind_p2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="360" android:duration="1700" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00E0F2FE" /><keyframe android:fraction="0.25" android:value="#DCE0F2FE" /><keyframe android:fraction="0.72" android:value="#88FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="wind_3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="720" android:duration="1650" android:valueFrom="-2" android:valueTo="8.5" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="wind_p3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="720" android:duration="1650" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.25" android:value="#E6FFFFFF" /><keyframe android:fraction="0.72" android:value="#99BAE6FD" /><keyframe android:fraction="1.0" android:value="#00BAE6FD" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="wind_4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="1080" android:duration="1750" android:valueFrom="-2" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="wind_p4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="1080" android:duration="1750" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00E0F2FE" /><keyframe android:fraction="0.25" android:value="#DCE0F2FE" /><keyframe android:fraction="0.72" android:value="#88FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="wind_5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="1420" android:duration="1850" android:valueFrom="-2" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="wind_p5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="1420" android:duration="1850" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00BAE6FD" /><keyframe android:fraction="0.25" android:value="#CCBAE6FD" /><keyframe android:fraction="0.72" android:value="#80E0F2FE" /><keyframe android:fraction="1.0" android:value="#00E0F2FE" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <!-- 4 hạt hơi lạnh trôi nhẹ xuống -->
+    <target android:name="chill_1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:duration="2200" android:valueFrom="0" android:valueTo="21" android:repeatCount="infinite" android:repeatMode="restart" /></aapt:attr></target>
+    <target android:name="chill_p1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:duration="2200" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.25" android:value="#CCFFFFFF" /><keyframe android:fraction="0.80" android:value="#66E0F2FE" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="chill_2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="550" android:duration="2400" android:valueFrom="0" android:valueTo="22" android:repeatCount="infinite" android:repeatMode="restart" /></aapt:attr></target>
+    <target android:name="chill_p2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:startOffset="550" android:duration="2400" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00BAE6FD" /><keyframe android:fraction="0.25" android:value="#CCBAE6FD" /><keyframe android:fraction="0.80" android:value="#66BAE6FD" /><keyframe android:fraction="1.0" android:value="#00BAE6FD" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="chill_3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="1100" android:duration="2100" android:valueFrom="0" android:valueTo="21" android:repeatCount="infinite" android:repeatMode="restart" /></aapt:attr></target>
+    <target android:name="chill_p3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:startOffset="1100" android:duration="2100" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.25" android:value="#CCFFFFFF" /><keyframe android:fraction="0.80" android:value="#66E0F2FE" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="chill_4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="1650" android:duration="2300" android:valueFrom="0" android:valueTo="22" android:repeatCount="infinite" android:repeatMode="restart" /></aapt:attr></target>
+    <target android:name="chill_p4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:startOffset="1650" android:duration="2300" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00BAE6FD" /><keyframe android:fraction="0.25" android:value="#CCBAE6FD" /><keyframe android:fraction="0.80" android:value="#66BAE6FD" /><keyframe android:fraction="1.0" android:value="#00BAE6FD" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+</animated-vector>

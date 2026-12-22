@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="false">
+    <item android:duration="450">
+        <vector android:width="11dp" android:height="36dp" android:viewportWidth="11" android:viewportHeight="36">
+            <path android:fillColor="#FFFFFFFF"
+                android:pathData="M5.5,12.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M5.5,23.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+        </vector>
+    </item>
+    <item android:duration="550">
+        <vector android:width="11dp" android:height="36dp" android:viewportWidth="11" android:viewportHeight="36">
+            <path android:fillColor="#4DFFFFFF"
+                android:pathData="M5.5,12.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M5.5,23.5 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+        </vector>
+    </item>
+</animation-list>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dải kính lún xuống (giao diện TỐI): bóng đổ lõm ở mép trên/trong + gờ sáng mảnh ở mép dưới -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Gờ sáng mỏng phía dưới tạo cảm giác bề mặt kính bị nhấn lõm vào trong -->
+    <item android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="#38FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- Lòng khay lún sâu -->
+    <item android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#48000000"
+                android:centerColor="#26000000"
+                android:endColor="#1A000000" />
+            <stroke
+                android:width="0.9dp"
+                android:color="#3D000000" />
+        </shape>
+    </item>
+
+    <!-- Bóng đổ trong từ mép trên xuống -->
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="14dp">
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="15dp"
+                android:topRightRadius="15dp"
+                android:bottomLeftRadius="8dp"
+                android:bottomRightRadius="8dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#4D000000"
+                android:centerColor="#1A000000"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

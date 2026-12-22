@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="160dp"
+            android:height="64dp"
+            android:viewportWidth="160"
+            android:viewportHeight="64">
+
+            <!-- Khối băng mờ phủ trực tiếp lên mặt chữ số đồng hồ -->
+            <path
+                android:name="ice_slab"
+                android:pathData="M4,10 Q42,6 80,9 Q118,6 156,10 L156,50 Q122,55 80,52 Q38,55 4,50 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:startX="80"
+                        android:startY="6"
+                        android:endX="80"
+                        android:endY="55"
+                        android:type="linear">
+                        <item android:offset="0.0" android:color="#80E0F2FE" />
+                        <item android:offset="0.45" android:color="#3D7DD3FC" />
+                        <item android:offset="1.0" android:color="#5238BDF8" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+
+            <!-- Dải phản quang kính băng chéo ngang trực tiếp qua mặt số -->
+            <path
+                android:fillColor="#47FFFFFF"
+                android:pathData="M18,9 L42,9 L20,52 L6,52 Z M96,9 L114,9 L92,52 L78,52 Z" />
+
+            <!-- Vết nứt tinh thể băng chéo qua chữ số -->
+            <path
+                android:strokeColor="#CCFFFFFF"
+                android:strokeWidth="0.95"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:pathData="M28,12 L36,24 L31,34 L42,46 M36,24 L46,28 M124,11 L116,23 L123,35 L112,48 M116,23 L106,27 M76,12 L82,25 L75,38" />
+
+            <!-- Lớp tuyết băng dày bám chặt trên đỉnh chữ số giờ & phút -->
+            <path
+                android:fillColor="#EBF0F9FF"
+                android:pathData="M4,11 C12,5 26,6 38,8 C50,4 64,6 76,10 C84,8 92,8 102,10 C114,5 128,6 142,8 C150,6 155,8 156,12 C152,16 142,17 130,15 C118,17 104,15 92,16 C80,15 68,17 56,15 C42,17 28,15 16,16 C8,16 5,14 4,11 Z" />
+            <path
+                android:strokeColor="#FFFFFFFF"
+                android:strokeWidth="1.2"
+                android:strokeLineCap="round"
+                android:pathData="M10,9 C22,5 38,6 52,5 M64,7 C76,5 88,6 100,8 M114,6 C128,5 142,6 151,9" />
+
+            <!-- 8 nhũ băng 3D sắc nhọn rủ xuống trực tiếp trước mặt chữ số -->
+            <path
+                android:pathData="M14,13 L21,13 L17.5,38 Z M31,13 L39,13 L35,31 Z M48,13 L54,13 L51,26 Z M67,13 L73,13 L70,35 Z M86,13 L93,13 L89.5,39 Z M106,13 L112,13 L109,28 Z M124,13 L132,13 L128,34 Z M142,13 L149,13 L145.5,40 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:startX="80"
+                        android:startY="13"
+                        android:endX="80"
+                        android:endY="40"
+                        android:type="linear">
+                        <item android:offset="0.0" android:color="#F2FFFFFF" />
+                        <item android:offset="0.48" android:color="#CCF0F9FF" />
+                        <item android:offset="1.0" android:color="#E67DD3FC" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+
+            <!-- Cạnh bóng sáng trên từng nhũ băng -->
+            <path
+                android:strokeColor="#FFFFFFFF"
+                android:strokeWidth="0.9"
+                android:strokeLineCap="round"
+                android:pathData="M16.2,14.5 L17.3,34 M33.4,14.5 L34.7,28 M68.8,14.5 L69.8,31 M88.0,14.5 L89.2,35 M126.4,14.5 L127.7,30 M144.0,14.5 L145.2,36" />
+
+            <!-- Nhũ băng nhỏ bám mép đáy đồng hồ -->
+            <path
+                android:fillColor="#CCE0F2FE"
+                android:pathData="M12,49 L18,49 L15,61 Z M44,49 L50,49 L47,59 Z M77,49 L83,49 L80,62 Z M110,49 L116,49 L113,60 Z M140,49 L147,49 L143.5,62 Z" />
+
+            <!-- Viền hoa văn băng sương (frost fern) ở hai cạnh ngoài -->
+            <path
+                android:strokeColor="#D9FFFFFF"
+                android:strokeWidth="1.05"
+                android:strokeLineCap="round"
+                android:pathData="M5,26 L15,20 M10,23 L8,16 M10,23 L17,24 M155,26 L145,20 M150,23 L152,16 M150,23 L143,24 M6,44 L15,39 M154,44 L145,39" />
+
+            <!-- 5 tia lấp lánh tinh thể băng trên mặt đồng hồ -->
+            <group android:name="glint_1" android:pivotX="17.5" android:pivotY="37">
+                <path android:name="glint_p1" android:fillColor="#FFFFFFFF" android:fillAlpha="0.0"
+                    android:pathData="M17.5,32 L18.7,35.8 L22.5,37 L18.7,38.2 L17.5,42 L16.3,38.2 L12.5,37 L16.3,35.8 Z" />
+            </group>
+            <group android:name="glint_2" android:pivotX="89.5" android:pivotY="39">
+                <path android:name="glint_p2" android:fillColor="#FFE0F2FE" android:fillAlpha="0.0"
+                    android:pathData="M89.5,34 L90.8,37.7 L94.5,39 L90.8,40.3 L89.5,44 L88.2,40.3 L84.5,39 L88.2,37.7 Z" />
+            </group>
+            <group android:name="glint_3" android:pivotX="145.5" android:pivotY="40">
+                <path android:name="glint_p3" android:fillColor="#FFFFFFFF" android:fillAlpha="0.0"
+                    android:pathData="M145.5,35 L146.7,38.8 L150.5,40 L146.7,41.2 L145.5,45 L144.3,41.2 L140.5,40 L144.3,38.8 Z" />
+            </group>
+            <group android:name="glint_4" android:pivotX="52" android:pivotY="14">
+                <path android:name="glint_p4" android:fillColor="#FFFFFFFF" android:fillAlpha="0.0"
+                    android:pathData="M52,10 L53.1,12.9 L56,14 L53.1,15.1 L52,18 L50.9,15.1 L48,14 L50.9,12.9 Z" />
+            </group>
+            <group android:name="glint_5" android:pivotX="128" android:pivotY="34">
+                <path android:name="glint_p5" android:fillColor="#FFFFFFFF" android:fillAlpha="0.0"
+                    android:pathData="M128,30 L129.0,33.0 L132,34 L129.0,35.0 L128,38 L127.0,35.0 L124,34 L127.0,33.0 Z" />
+            </group>
+
+            <!-- 4 hạt sương băng rơi ngang qua mặt số -->
+            <group android:name="snow_1">
+                <path android:name="snow_p1" android:fillColor="#FFFFFF" android:fillAlpha="0.0"
+                    android:pathData="M28,18 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+            </group>
+            <group android:name="snow_2">
+                <path android:name="snow_p2" android:fillColor="#E0F2FE" android:fillAlpha="0.0"
+                    android:pathData="M64,16 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+            </group>
+            <group android:name="snow_3">
+                <path android:name="snow_p3" android:fillColor="#FFFFFF" android:fillAlpha="0.0"
+                    android:pathData="M104,19 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
+            </group>
+            <group android:name="snow_4">
+                <path android:name="snow_p4" android:fillColor="#BAE6FD" android:fillAlpha="0.0"
+                    android:pathData="M138,17 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Màng băng thở ánh lạnh -->
+    <target android:name="ice_slab">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="fillAlpha" android:duration="3400" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.70" android:valueTo="1.0" />
+        </aapt:attr>
+    </target>
+
+    <!-- 5 tia lấp lánh -->
+    <target android:name="glint_1">
+        <aapt:attr name="android:animation"><set android:ordering="together">
+            <objectAnimator android:propertyName="scaleX" android:duration="2700" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleX"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.2" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+            <objectAnimator android:propertyName="scaleY" android:duration="2700" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleY"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.2" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+        </set></aapt:attr>
+    </target>
+    <target android:name="glint_p1">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:duration="2700" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="0.98" /><keyframe android:fraction="0.55" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+
+    <target android:name="glint_2">
+        <aapt:attr name="android:animation"><set android:ordering="together">
+            <objectAnimator android:propertyName="scaleX" android:startOffset="850" android:duration="3100" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleX"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.2" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+            <objectAnimator android:propertyName="scaleY" android:startOffset="850" android:duration="3100" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleY"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.2" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+        </set></aapt:attr>
+    </target>
+    <target android:name="glint_p2">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:startOffset="850" android:duration="3100" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="0.96" /><keyframe android:fraction="0.55" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+
+    <target android:name="glint_3">
+        <aapt:attr name="android:animation"><set android:ordering="together">
+            <objectAnimator android:propertyName="scaleX" android:startOffset="1650" android:duration="2950" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleX"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.15" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+            <objectAnimator android:propertyName="scaleY" android:startOffset="1650" android:duration="2950" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleY"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.15" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+        </set></aapt:attr>
+    </target>
+    <target android:name="glint_p3">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:startOffset="1650" android:duration="2950" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="0.95" /><keyframe android:fraction="0.55" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+
+    <target android:name="glint_4">
+        <aapt:attr name="android:animation"><set android:ordering="together">
+            <objectAnimator android:propertyName="scaleX" android:startOffset="420" android:duration="3300" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleX"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.15" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+            <objectAnimator android:propertyName="scaleY" android:startOffset="420" android:duration="3300" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleY"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.15" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+        </set></aapt:attr>
+    </target>
+    <target android:name="glint_p4">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:startOffset="420" android:duration="3300" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="0.92" /><keyframe android:fraction="0.55" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+
+    <target android:name="glint_5">
+        <aapt:attr name="android:animation"><set android:ordering="together">
+            <objectAnimator android:propertyName="scaleX" android:startOffset="2100" android:duration="2850" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleX"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.15" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+            <objectAnimator android:propertyName="scaleY" android:startOffset="2100" android:duration="2850" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="scaleY"><keyframe android:fraction="0.0" android:value="0.2" /><keyframe android:fraction="0.25" android:value="1.15" /><keyframe android:fraction="0.55" android:value="0.2" /><keyframe android:fraction="1.0" android:value="0.2" /></propertyValuesHolder></objectAnimator>
+        </set></aapt:attr>
+    </target>
+    <target android:name="glint_p5">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:startOffset="2100" android:duration="2850" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="0.94" /><keyframe android:fraction="0.55" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+
+    <!-- 4 hạt tuyết / sương băng rơi chầm chậm qua mặt đồng hồ -->
+    <target android:name="snow_1"><aapt:attr name="android:animation"><set android:ordering="together"><objectAnimator android:propertyName="translateY" android:duration="3800" android:valueFrom="0" android:valueTo="40" android:repeatCount="infinite" android:repeatMode="restart" /><objectAnimator android:propertyName="translateX" android:duration="3800" android:valueFrom="-2" android:valueTo="4" android:repeatCount="infinite" android:repeatMode="restart" /></set></aapt:attr></target>
+    <target android:name="snow_p1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:duration="3800" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.22" android:value="0.90" /><keyframe android:fraction="0.80" android:value="0.78" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="snow_2"><aapt:attr name="android:animation"><set android:ordering="together"><objectAnimator android:propertyName="translateY" android:startOffset="950" android:duration="4200" android:valueFrom="0" android:valueTo="42" android:repeatCount="infinite" android:repeatMode="restart" /><objectAnimator android:propertyName="translateX" android:startOffset="950" android:duration="4200" android:valueFrom="2" android:valueTo="-3" android:repeatCount="infinite" android:repeatMode="restart" /></set></aapt:attr></target>
+    <target android:name="snow_p2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:startOffset="950" android:duration="4200" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.22" android:value="0.86" /><keyframe android:fraction="0.80" android:value="0.72" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="snow_3"><aapt:attr name="android:animation"><set android:ordering="together"><objectAnimator android:propertyName="translateY" android:startOffset="1900" android:duration="3600" android:valueFrom="0" android:valueTo="38" android:repeatCount="infinite" android:repeatMode="restart" /><objectAnimator android:propertyName="translateX" android:startOffset="1900" android:duration="3600" android:valueFrom="-1" android:valueTo="3" android:repeatCount="infinite" android:repeatMode="restart" /></set></aapt:attr></target>
+    <target android:name="snow_p3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:startOffset="1900" android:duration="3600" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.22" android:value="0.88" /><keyframe android:fraction="0.80" android:value="0.74" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="snow_4"><aapt:attr name="android:animation"><set android:ordering="together"><objectAnimator android:propertyName="translateY" android:startOffset="2800" android:duration="4000" android:valueFrom="0" android:valueTo="40" android:repeatCount="infinite" android:repeatMode="restart" /><objectAnimator android:propertyName="translateX" android:startOffset="2800" android:duration="4000" android:valueFrom="1" android:valueTo="-3" android:repeatCount="infinite" android:repeatMode="restart" /></set></aapt:attr></target>
+    <target android:name="snow_p4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:startOffset="2800" android:duration="4000" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.22" android:value="0.85" /><keyframe android:fraction="0.80" android:value="0.72" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+</animated-vector>

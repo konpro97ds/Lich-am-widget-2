@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiệu ứng Tuyết rơi đa tầng LIÊN TỤC KHÔNG NGỪNG QUÃNG (chu kỳ tuần hoàn P=180, tràn màn hình từ khung hình đầu) -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
+
+            <!-- Dây đèn Noel ấm áp chính giữa widget -->
+            <group android:name="xmas_lights_glow">
+                <path android:fillColor="#DDFDE047" android:pathData="M142,46 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 M184,28 m-2.5,0 a2.5,2.5 0 1,0 5.0,0 a2.5,2.5 0 1,0 -5.0,0 M216,66 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
+                <path android:fillColor="#CCFB7185" android:pathData="M158,76 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M228,94 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0" />
+                <path android:fillColor="#CC7DD3FC" android:pathData="M122,34 m-1.7,0 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 M198,100 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
+            </group>
+
+            <!-- Tầng 1: Bụi tuyết xa li ti rơi chậm (lặp đôi P=180 không khoảng trống) -->
+            <group android:name="snow_far_a">
+                <path
+                    android:fillColor="#94FFFFFF"
+                    android:pathData="M17,18 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M17,-162 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M53,96 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M53,-84 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M88,42 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M88,-138 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M131,134 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M131,-46 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M169,72 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M169,-108 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M214,24 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M214,-156 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M251,148 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M251,-32 m-0.9,0 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 M297,58 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M297,-122 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M339,116 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M339,-64 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+            </group>
+
+            <!-- Tầng 2: Tuyết mịn xa lớp 2 (lặp đôi P=180) -->
+            <group android:name="snow_far_b">
+                <path
+                    android:fillColor="#A8E0F2FE"
+                    android:pathData="M31,126 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M31,-54 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M74,64 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M74,-116 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M113,12 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M113,-168 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M152,158 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M152,-22 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M194,88 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M194,-92 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M237,32 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M237,-148 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 M276,104 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M276,-76 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M318,44 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M318,-136 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0 M349,146 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0 M349,-34 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+            </group>
+
+            <!-- Tầng 3: Bông tuyết vừa (lặp đôi P=180) -->
+            <group android:name="snow_mid_a">
+                <path
+                    android:fillColor="#C8FFFFFF"
+                    android:pathData="M24,48 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M24,-132 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M82,138 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M82,-42 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M141,22 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M141,-158 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M205,112 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M205,-68 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 M264,74 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M264,-106 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0 M322,16 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 M322,-164 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+                <path
+                    android:fillColor="#48E0F2FE"
+                    android:pathData="M24,48 m-2.9,0 a2.9,2.9 0 1,0 5.8,0 a2.9,2.9 0 1,0 -5.8,0 M24,-132 m-2.9,0 a2.9,2.9 0 1,0 5.8,0 a2.9,2.9 0 1,0 -5.8,0 M141,22 m-3.0,0 a3.0,3.0 0 1,0 6.0,0 a3.0,3.0 0 1,0 -6.0,0 M141,-158 m-3.0,0 a3.0,3.0 0 1,0 6.0,0 a3.0,3.0 0 1,0 -6.0,0 M264,74 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0 M264,-106 m-2.8,0 a2.8,2.8 0 1,0 5.6,0 a2.8,2.8 0 1,0 -5.6,0" />
+            </group>
+
+            <!-- Tầng 4: Tinh thể tuyết 6 cánh xoay độc lập (lặp đôi P=180) -->
+            <group android:name="snow_crystals_a">
+                <group android:name="cry_a1" android:pivotX="64" android:pivotY="38">
+                    <path android:pathData="M64,34 L64,42 M60.5,36 L67.5,40 M67.5,36 L60.5,40" android:strokeColor="#E6FFFFFF" android:strokeWidth="0.9" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_a1_dup" android:pivotX="64" android:pivotY="-142">
+                    <path android:pathData="M64,-146 L64,-138 M60.5,-144 L67.5,-140 M67.5,-144 L60.5,-140" android:strokeColor="#E6FFFFFF" android:strokeWidth="0.9" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_a2" android:pivotX="186" android:pivotY="122">
+                    <path android:pathData="M186,117.5 L186,126.5 M182.1,119.8 L189.9,124.2 M189.9,119.8 L182.1,124.2" android:strokeColor="#F0FFFFFF" android:strokeWidth="0.95" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_a2_dup" android:pivotX="186" android:pivotY="-58">
+                    <path android:pathData="M186,-62.5 L186,-53.5 M182.1,-60.2 L189.9,-55.8 M189.9,-60.2 L182.1,-55.8" android:strokeColor="#F0FFFFFF" android:strokeWidth="0.95" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_a3" android:pivotX="304" android:pivotY="82">
+                    <path android:pathData="M304,78 L304,86 M300.5,80 L307.5,84 M307.5,80 L300.5,84" android:strokeColor="#E6E0F2FE" android:strokeWidth="0.9" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_a3_dup" android:pivotX="304" android:pivotY="-98">
+                    <path android:pathData="M304,-102 L304,-94 M300.5,-100 L307.5,-96 M307.5,-100 L300.5,-96" android:strokeColor="#E6E0F2FE" android:strokeWidth="0.9" android:strokeLineCap="round" />
+                </group>
+            </group>
+
+            <!-- Tầng 5: Tinh thể tuyết 6 cánh lớp xen kẽ (lặp đôi P=180) -->
+            <group android:name="snow_crystals_b">
+                <group android:name="cry_b1" android:pivotX="118" android:pivotY="102">
+                    <path android:pathData="M118,98 L118,106 M114.5,100 L121.5,104 M121.5,100 L114.5,104" android:strokeColor="#DDFFFFFF" android:strokeWidth="0.85" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_b1_dup" android:pivotX="118" android:pivotY="-78">
+                    <path android:pathData="M118,-82 L118,-74 M114.5,-80 L121.5,-76 M121.5,-80 L114.5,-76" android:strokeColor="#DDFFFFFF" android:strokeWidth="0.85" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_b2" android:pivotX="244" android:pivotY="44">
+                    <path android:pathData="M244,39.5 L244,48.5 M240.1,41.8 L247.9,46.2 M247.9,41.8 L240.1,46.2" android:strokeColor="#EEFFFFFF" android:strokeWidth="0.95" android:strokeLineCap="round" />
+                </group>
+                <group android:name="cry_b2_dup" android:pivotX="244" android:pivotY="-136">
+                    <path android:pathData="M244,-140.5 L244,-131.5 M240.1,-138.2 L247.9,-133.8 M247.9,-138.2 L240.1,-133.8" android:strokeColor="#EEFFFFFF" android:strokeWidth="0.95" android:strokeLineCap="round" />
+                </group>
+            </group>
+
+            <!-- Tầng 6: Bông tuyết bokeh gần (lặp đôi P=180) -->
+            <group android:name="snow_near_bokeh">
+                <path
+                    android:fillColor="#44BAE6FD"
+                    android:pathData="M44,128 m-4.2,0 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0 M44,-52 m-4.2,0 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0 M158,64 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0 M158,-116 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0 M228,150 m-4.4,0 a4.4,4.4 0 1,0 8.8,0 a4.4,4.4 0 1,0 -8.8,0 M228,-30 m-4.4,0 a4.4,4.4 0 1,0 8.8,0 a4.4,4.4 0 1,0 -8.8,0 M332,32 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0 M332,-148 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0" />
+                <path
+                    android:fillColor="#EEFFFFFF"
+                    android:pathData="M44,128 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 M44,-52 m-2.1,0 a2.1,2.1 0 1,0 4.2,0 a2.1,2.1 0 1,0 -4.2,0 M158,64 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M158,-116 m-1.9,0 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M228,150 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M228,-30 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0 M284,18 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M284,-162 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M332,32 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0 M332,-148 m-2.0,0 a2.0,2.0 0 1,0 4.0,0 a2.0,2.0 0 1,0 -4.0,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="xmas_lights_glow">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1650" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-2" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="snow_far_a">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="7600" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3800" android:valueFrom="-5" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="snow_far_b">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="6400" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="3200" android:valueFrom="8" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="snow_mid_a">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="5200" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="2600" android:valueFrom="-10" android:valueTo="11" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="snow_crystals_a">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="4600" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="2300" android:valueFrom="11" android:valueTo="-10" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="cry_a1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="4200" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_a1_dup"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="4200" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_a2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="4800" android:valueFrom="360" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_a2_dup"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="4800" android:valueFrom="360" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_a3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="3900" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_a3_dup"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="3900" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+
+    <target android:name="snow_crystals_b">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="4200" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="2100" android:valueFrom="-13" android:valueTo="9" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="cry_b1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="3600" android:valueFrom="360" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_b1_dup"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="3600" android:valueFrom="360" android:valueTo="0" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_b2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="4400" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+    <target android:name="cry_b2_dup"><aapt:attr name="android:animation"><objectAnimator android:propertyName="rotation" android:duration="4400" android:valueFrom="0" android:valueTo="360" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" /></aapt:attr></target>
+
+    <target android:name="snow_near_bokeh">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="translateY" android:duration="3600" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:propertyName="translateX" android:duration="1800" android:valueFrom="14" android:valueTo="-15" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

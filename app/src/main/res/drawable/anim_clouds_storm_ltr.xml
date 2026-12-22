@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mây nhiều & mây giông đa tầng cuồn cuộn liên tục trôi theo gió Tây (sang phải) -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M26,2.5 L334,2.5 A23.5,23.5 0 0,1 357.5,26 L357.5,142 A23.5,23.5 0 0,1 334,165.5 L26,165.5 A23.5,23.5 0 0,1 2.5,142 L2.5,26 A23.5,23.5 0 0,1 26,2.5 Z" />
+
+            <!-- Cụm mây tầng cao bên trái (P = 480) -->
+            <group android:name="storm_cloud_1">
+                <!-- Tile A: x ~ 56..118 -->
+                <path android:pathData="M56,46 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="56" android:centerY="46" android:gradientRadius="42">
+                            <item android:offset="0.0" android:color="#8C475569" />
+                            <item android:offset="0.58" android:color="#4E334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M90,36 m-44,0 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="90" android:centerY="36" android:gradientRadius="44">
+                            <item android:offset="0.0" android:color="#9894A3B8" />
+                            <item android:offset="0.55" android:color="#5A64748B" />
+                            <item android:offset="1.0" android:color="#00475569" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M118,48 m-34,0 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="118" android:centerY="48" android:gradientRadius="34">
+                            <item android:offset="0.0" android:color="#7E475569" />
+                            <item android:offset="0.6" android:color="#3E334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <!-- Tile B: x - 480 -->
+                <path android:pathData="M-424,46 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-424" android:centerY="46" android:gradientRadius="42">
+                            <item android:offset="0.0" android:color="#8C475569" />
+                            <item android:offset="0.58" android:color="#4E334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-390,36 m-44,0 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-390" android:centerY="36" android:gradientRadius="44">
+                            <item android:offset="0.0" android:color="#9894A3B8" />
+                            <item android:offset="0.55" android:color="#5A64748B" />
+                            <item android:offset="1.0" android:color="#00475569" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-362,48 m-34,0 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-362" android:centerY="48" android:gradientRadius="34">
+                            <item android:offset="0.0" android:color="#7E475569" />
+                            <item android:offset="0.6" android:color="#3E334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+
+            <!-- Cụm mây dày vùng giữa-trái (P = 480) -->
+            <group android:name="storm_cloud_2">
+                <!-- Tile A: x ~ 144..220 -->
+                <path android:pathData="M172,76 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="172" android:centerY="76" android:gradientRadius="52">
+                            <item android:offset="0.0" android:color="#A41E293B" />
+                            <item android:offset="0.6" android:color="#5C334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M144,62 m-38,0 a38,38 0 1,0 76,0 a38,38 0 1,0 -76,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="144" android:centerY="62" android:gradientRadius="38">
+                            <item android:offset="0.0" android:color="#8E64748B" />
+                            <item android:offset="0.58" android:color="#46475569" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M186,54 m-46,0 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="186" android:centerY="54" android:gradientRadius="46">
+                            <item android:offset="0.0" android:color="#9CBAC4D3" />
+                            <item android:offset="0.55" android:color="#5864748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M220,68 m-36,0 a36,36 0 1,0 72,0 a36,36 0 1,0 -72,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="220" android:centerY="68" android:gradientRadius="36">
+                            <item android:offset="0.0" android:color="#88475569" />
+                            <item android:offset="0.6" android:color="#44334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <!-- Tile B: x - 480 -->
+                <path android:pathData="M-308,76 m-52,0 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-308" android:centerY="76" android:gradientRadius="52">
+                            <item android:offset="0.0" android:color="#A41E293B" />
+                            <item android:offset="0.6" android:color="#5C334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-336,62 m-38,0 a38,38 0 1,0 76,0 a38,38 0 1,0 -76,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-336" android:centerY="62" android:gradientRadius="38">
+                            <item android:offset="0.0" android:color="#8E64748B" />
+                            <item android:offset="0.58" android:color="#46475569" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-294,54 m-46,0 a46,46 0 1,0 92,0 a46,46 0 1,0 -92,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-294" android:centerY="54" android:gradientRadius="46">
+                            <item android:offset="0.0" android:color="#9CBAC4D3" />
+                            <item android:offset="0.55" android:color="#5864748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-260,68 m-36,0 a36,36 0 1,0 72,0 a36,36 0 1,0 -72,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-260" android:centerY="68" android:gradientRadius="36">
+                            <item android:offset="0.0" android:color="#88475569" />
+                            <item android:offset="0.6" android:color="#44334155" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+
+            <!-- Cụm mây xám bạc trôi nhanh tầng giữa-phải (P = 480) -->
+            <group android:name="storm_cloud_3">
+                <path android:pathData="M270,48 m-44,0 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="270" android:centerY="48" android:gradientRadius="44">
+                            <item android:offset="0.0" android:color="#82CBD5E1" />
+                            <item android:offset="0.56" android:color="#4464748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M306,54 m-38,0 a38,38 0 1,0 76,0 a38,38 0 1,0 -76,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="306" android:centerY="54" android:gradientRadius="38">
+                            <item android:offset="0.0" android:color="#7494A3B8" />
+                            <item android:offset="0.58" android:color="#3A475569" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-210,48 m-44,0 a44,44 0 1,0 88,0 a44,44 0 1,0 -88,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-210" android:centerY="48" android:gradientRadius="44">
+                            <item android:offset="0.0" android:color="#82CBD5E1" />
+                            <item android:offset="0.56" android:color="#4464748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-174,54 m-38,0 a38,38 0 1,0 76,0 a38,38 0 1,0 -76,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-174" android:centerY="54" android:gradientRadius="38">
+                            <item android:offset="0.0" android:color="#7494A3B8" />
+                            <item android:offset="0.58" android:color="#3A475569" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+
+            <!-- Dải mây dày phủ bên phải (P = 480) -->
+            <group android:name="storm_cloud_4">
+                <path android:pathData="M342,76 m-48,0 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="342" android:centerY="76" android:gradientRadius="48">
+                            <item android:offset="0.0" android:color="#96334155" />
+                            <item android:offset="0.58" android:color="#52475569" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M378,66 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="378" android:centerY="66" android:gradientRadius="40">
+                            <item android:offset="0.0" android:color="#8CA4B3C6" />
+                            <item android:offset="0.55" android:color="#4A64748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-138,76 m-48,0 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-138" android:centerY="76" android:gradientRadius="48">
+                            <item android:offset="0.0" android:color="#96334155" />
+                            <item android:offset="0.58" android:color="#52475569" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-102,66 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-102" android:centerY="66" android:gradientRadius="40">
+                            <item android:offset="0.0" android:color="#8CA4B3C6" />
+                            <item android:offset="0.55" android:color="#4A64748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+
+            <!-- Làn mây sương thấp lướt nhanh tạo chiều sâu (P = 480) -->
+            <group android:name="storm_cloud_5">
+                <path android:pathData="M24,96 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="24" android:centerY="96" android:gradientRadius="42">
+                            <item android:offset="0.0" android:color="#6494A3B8" />
+                            <item android:offset="0.6" android:color="#2E475569" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M236,98 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="236" android:centerY="98" android:gradientRadius="40">
+                            <item android:offset="0.0" android:color="#5CE2E8F0" />
+                            <item android:offset="0.6" android:color="#2A64748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-456,96 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-456" android:centerY="96" android:gradientRadius="42">
+                            <item android:offset="0.0" android:color="#6494A3B8" />
+                            <item android:offset="0.6" android:color="#2E475569" />
+                            <item android:offset="1.0" android:color="#001E293B" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+                <path android:pathData="M-244,98 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="radial" android:centerX="-244" android:centerY="98" android:gradientRadius="40">
+                            <item android:offset="0.0" android:color="#5CE2E8F0" />
+                            <item android:offset="0.6" android:color="#2A64748B" />
+                            <item android:offset="1.0" android:color="#00334155" />
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="storm_cloud_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:startOffset="0" android:duration="16500" android:valueFrom="0" android:valueTo="480" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="storm_cloud_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:startOffset="0" android:duration="20500" android:valueFrom="0" android:valueTo="480" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="storm_cloud_3">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:startOffset="0" android:duration="14000" android:valueFrom="0" android:valueTo="480" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="storm_cloud_4">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:startOffset="0" android:duration="24000" android:valueFrom="0" android:valueTo="480" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="storm_cloud_5">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:startOffset="0" android:duration="12500" android:valueFrom="0" android:valueTo="480" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

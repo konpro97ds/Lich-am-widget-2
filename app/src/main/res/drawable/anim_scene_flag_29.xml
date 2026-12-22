@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lá cờ Việt Nam tung bay phía sau Bác Hồ dịp Quốc Khánh 2/9 (tỉ lệ 360:168) -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
+
+            <!-- Lá cờ đỏ sao vàng trải phía sau Bác Hồ (x=80..226, y=26..115), 16 dải sóng mượt -->
+            <group android:name="f29_0">
+                <clip-path android:pathData="M80,20 L89.8,20 L89.8,122 L80,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s0" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_1">
+                <clip-path android:pathData="M89.1,20 L99.0,20 L99.0,122 L89.1,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s1" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_2">
+                <clip-path android:pathData="M98.3,20 L108.1,20 L108.1,122 L98.3,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s2" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_3">
+                <clip-path android:pathData="M107.4,20 L117.3,20 L117.3,122 L107.4,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s3" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_4">
+                <clip-path android:pathData="M116.5,20 L126.4,20 L126.4,122 L116.5,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s4" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_5">
+                <clip-path android:pathData="M125.6,20 L135.5,20 L135.5,122 L125.6,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s5" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_6">
+                <clip-path android:pathData="M134.8,20 L144.6,20 L144.6,122 L134.8,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s6" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_7">
+                <clip-path android:pathData="M143.9,20 L153.8,20 L153.8,122 L143.9,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s7" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_8">
+                <clip-path android:pathData="M153.0,20 L162.9,20 L162.9,122 L153.0,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s8" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_9">
+                <clip-path android:pathData="M162.1,20 L172.0,20 L172.0,122 L162.1,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s9" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_10">
+                <clip-path android:pathData="M171.3,20 L181.1,20 L181.1,122 L171.3,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s10" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_11">
+                <clip-path android:pathData="M180.4,20 L190.3,20 L190.3,122 L180.4,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s11" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_12">
+                <clip-path android:pathData="M189.5,20 L199.4,20 L199.4,122 L189.5,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s12" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_13">
+                <clip-path android:pathData="M198.6,20 L208.5,20 L208.5,122 L198.6,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s13" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_14">
+                <clip-path android:pathData="M207.8,20 L217.6,20 L217.6,122 L207.8,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s14" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+            <group android:name="f29_15">
+                <clip-path android:pathData="M216.9,20 L226.5,20 L226.5,122 L216.9,122 Z" />
+                <path android:fillColor="#DA251D" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+                <path android:fillColor="#FACC15" android:pathData="M145,45 L151.0,63.5 L170.4,63.5 L154.7,74.9 L160.7,93.4 L145,82.0 L129.3,93.4 L135.3,74.9 L119.6,63.5 L139.0,63.5 Z" />
+                <path android:name="f29s15" android:fillColor="#000000" android:fillAlpha="0" android:pathData="M80,26 L226,26 L226,115 L80,115 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="f29_0"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:propertyName="translateY" android:valueFrom="-1.2" android:valueTo="1.2" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s0"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.20" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_1"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="85" android:propertyName="translateY" android:valueFrom="-1.5" android:valueTo="1.5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s1"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="85" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.24" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_2"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="170" android:propertyName="translateY" android:valueFrom="-1.8" android:valueTo="1.8" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s2"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="170" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_3"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="255" android:propertyName="translateY" android:valueFrom="-2.1" android:valueTo="2.1" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s3"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="255" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_4"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="340" android:propertyName="translateY" android:valueFrom="-2.4" android:valueTo="2.4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s4"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="340" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_5"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="425" android:propertyName="translateY" android:valueFrom="-2.7" android:valueTo="2.7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s5"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="425" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_6"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="510" android:propertyName="translateY" android:valueFrom="-3.0" android:valueTo="3.0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s6"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="510" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_7"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="595" android:propertyName="translateY" android:valueFrom="-3.3" android:valueTo="3.3" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s7"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="595" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_8"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="680" android:propertyName="translateY" android:valueFrom="-3.5" android:valueTo="3.5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s8"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="680" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_9"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="765" android:propertyName="translateY" android:valueFrom="-3.7" android:valueTo="3.7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s9"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="765" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_10"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="850" android:propertyName="translateY" android:valueFrom="-3.9" android:valueTo="3.9" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s10"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="850" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_11"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="935" android:propertyName="translateY" android:valueFrom="-4.0" android:valueTo="4.0" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s11"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="935" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_12"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1020" android:propertyName="translateY" android:valueFrom="-4.2" android:valueTo="4.2" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s12"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1020" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.25" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_13"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1105" android:propertyName="translateY" android:valueFrom="-4.4" android:valueTo="4.4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s13"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1105" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.24" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_14"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1190" android:propertyName="translateY" android:valueFrom="-4.6" android:valueTo="4.6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s14"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1190" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.23" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29_15"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1275" android:propertyName="translateY" android:valueFrom="-4.8" android:valueTo="4.8" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="f29s15"><aapt:attr name="android:animation"><objectAnimator android:duration="1300" android:startOffset="1275" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.22" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+</animated-vector>

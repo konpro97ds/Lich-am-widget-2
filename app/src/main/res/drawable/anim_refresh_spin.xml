@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="24dp"
+            android:height="24dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+            <!-- Vòng sóng tỏa nhẹ quanh nút làm mới -->
+            <group
+                android:name="pulse_ring"
+                android:pivotX="12"
+                android:pivotY="12"
+                android:scaleX="0.82"
+                android:scaleY="0.82">
+                <path
+                    android:pathData="M12,2.5 A9.5,9.5 0 1,1 11.99,2.5 Z"
+                    android:strokeAlpha="0.55"
+                    android:strokeColor="#FFFFFFFF"
+                    android:strokeWidth="1.2" />
+            </group>
+            <group
+                android:name="spin_group"
+                android:pivotX="12"
+                android:pivotY="12">
+                <!-- Vòng tròn hở sắc nét kiểu mũi tên làm mới -->
+                <path
+                    android:pathData="M18.36,8.0 A7.5,7.5 0 1,1 12,4.5 A7.4,7.4 0 0,1 17.3,6.7"
+                    android:strokeColor="#FFFFFFFF"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:strokeWidth="2.3" />
+                <!-- Đầu mũi tên chỉ chiều xoay -->
+                <path
+                    android:pathData="M14.3,7.1 L17.9,7.1 L17.9,3.5"
+                    android:strokeColor="#FFFFFFFF"
+                    android:strokeLineCap="round"
+                    android:strokeLineJoin="round"
+                    android:strokeWidth="2.3" />
+                <!-- Điểm sáng mảnh tạo cảm giác chuyển động mượt -->
+                <path
+                    android:pathData="M12,4.5 A7.5,7.5 0 0,0 5.5,8.2"
+                    android:strokeAlpha="0.38"
+                    android:strokeColor="#FFFFFFFF"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="2.2" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="spin_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="640"
+                android:interpolator="@android:anim/linear_interpolator"
+                android:propertyName="rotation"
+                android:repeatCount="infinite"
+                android:repeatMode="restart"
+                android:valueFrom="0"
+                android:valueTo="360" />
+        </aapt:attr>
+    </target>
+    <target android:name="pulse_ring">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="640"
+                    android:interpolator="@android:anim/decelerate_interpolator"
+                    android:propertyName="scaleX"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:valueFrom="0.80"
+                    android:valueTo="1.08" />
+                <objectAnimator
+                    android:duration="640"
+                    android:interpolator="@android:anim/decelerate_interpolator"
+                    android:propertyName="scaleY"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:valueFrom="0.80"
+                    android:valueTo="1.08" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

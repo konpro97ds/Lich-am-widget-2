@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="16dp"
+            android:height="16dp"
+            android:viewportWidth="16"
+            android:viewportHeight="16">
+            <group
+                android:name="charge_pulse"
+                android:pivotX="8"
+                android:pivotY="8">
+                <!-- Vòng hào quang sáng sạc pin -->
+                <path
+                    android:name="charge_glow"
+                    android:fillColor="#3322C55E"
+                    android:pathData="M8,8 m-7.2,0 a7.2,7.2 0 1,0 14.4,0 a7.2,7.2 0 1,0 -14.4,0" />
+                <!-- Tia sét biểu tượng sạc pin sắc nét -->
+                <path
+                    android:name="charge_bolt"
+                    android:fillColor="#22C55E"
+                    android:pathData="M8.8,1.8 L4.4,8.5 L8.0,8.5 L7.2,14.2 L12.0,7.3 L8.4,7.3 Z" />
+                <path
+                    android:fillColor="#DCFCE7"
+                    android:pathData="M8.6,3.0 L5.8,7.7 L8.1,7.7 L7.6,12.2 L10.8,7.9 L8.3,7.9 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="charge_pulse">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="1000"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator"
+                    android:propertyName="scaleX"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:valueFrom="0.88"
+                    android:valueTo="1.12" />
+                <objectAnimator
+                    android:duration="1000"
+                    android:interpolator="@android:anim/accelerate_decelerate_interpolator"
+                    android:propertyName="scaleY"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:valueFrom="0.88"
+                    android:valueTo="1.12" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="charge_glow">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1000"
+                android:interpolator="@android:anim/accelerate_decelerate_interpolator"
+                android:propertyName="fillAlpha"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:valueFrom="0.20"
+                android:valueTo="0.65" />
+        </aapt:attr>
+    </target>
+</animated-vector>

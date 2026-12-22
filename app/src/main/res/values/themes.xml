@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyApplication" parent="Theme.LichAm" />
+
+    <style name="Theme.LichAm" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_app_aurora</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorControlHighlight">@color/ripple_luminous</item>
+        <item name="android:popupBackground">@drawable/bg_glass_popup</item>
+        <item name="android:dropDownListViewStyle">@style/GlassDropDownList</item>
+    </style>
+
+    <style name="GlassDropDownList" parent="Widget.AppCompat.ListView.DropDown">
+        <item name="android:divider">@color/menu_divider</item>
+        <item name="android:dividerHeight">0.6dp</item>
+        <item name="android:listSelector">@drawable/bg_glass_dropdown_row</item>
+    </style>
+</resources>

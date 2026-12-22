@@ -1,0 +1,6 @@
+{
+  "name": "Lịch Âm Widget",
+  "description": "Bộ 12 widget kính lỏng kiểu ColorOS với lịch âm Việt Nam, lễ hội, cảnh Tết & pháo hoa, dự báo thời tiết đa nguồn và điều khiển nhạc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

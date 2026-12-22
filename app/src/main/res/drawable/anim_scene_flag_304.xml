@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lá cờ Việt Nam tung bay khớp đúng đỉnh cán cờ người chiến sĩ trong ảnh 30/4 - 1/5 -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+            <clip-path android:pathData="M24,0 L336,0 A24,24 0 0,1 360,24 L360,144 A24,24 0 0,1 336,168 L24,168 A24,24 0 0,1 0,144 L0,24 A24,24 0 0,1 24,0 Z" />
+
+            <!-- Nghiêng +31.5 độ khớp đúng góc cán cờ nghiêng sang phải của người chiến sĩ; lá cờ bay ra bên phải -->
+            <group
+                android:name="flag_pole_tilt"
+                android:pivotX="101.5"
+                android:pivotY="13.6"
+                android:rotation="31.5">
+
+                <group android:name="fw0">
+                    <clip-path android:pathData="M101.0,8 L107.2,8 L107.2,58 L101.0,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws0" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw1">
+                    <clip-path android:pathData="M106.7,8 L112.4,8 L112.4,58 L106.7,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws1" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw2">
+                    <clip-path android:pathData="M111.9,8 L117.6,8 L117.6,58 L111.9,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws2" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw3">
+                    <clip-path android:pathData="M117.1,8 L122.8,8 L122.8,58 L117.1,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws3" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw4">
+                    <clip-path android:pathData="M122.3,8 L128.0,8 L128.0,58 L122.3,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws4" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw5">
+                    <clip-path android:pathData="M127.5,8 L133.2,8 L133.2,58 L127.5,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws5" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw6">
+                    <clip-path android:pathData="M132.7,8 L138.4,8 L138.4,58 L132.7,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws6" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw7">
+                    <clip-path android:pathData="M137.9,8 L143.6,8 L143.6,58 L137.9,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws7" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw8">
+                    <clip-path android:pathData="M143.1,8 L148.8,8 L148.8,58 L143.1,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws8" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+                <group android:name="fw9">
+                    <clip-path android:pathData="M148.3,8 L154.0,8 L154.0,58 L148.3,58 Z" />
+                    <path android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#DC2626" />
+                    <path android:pathData="M127.5,22.0 L129.8,28.9 L137.1,28.9 L131.2,33.2 L133.4,40.1 L127.5,35.8 L121.6,40.1 L123.8,33.2 L117.9,28.9 L125.2,28.9 Z" android:fillColor="#FDE047" />
+                    <path android:name="fws9" android:pathData="M101.5,14.5 L153.5,14.5 L153.5,48.5 L101.5,48.5 Z" android:fillColor="#000000" android:fillAlpha="0" />
+                </group>
+
+                <!-- Đường viền mép cờ nối liền sát cán cờ người chiến sĩ -->
+                <path
+                    android:pathData="M101.5,13.6 L101.5,52"
+                    android:fillColor="#00000000"
+                    android:strokeColor="#5A0808"
+                    android:strokeWidth="1.6"
+                    android:strokeLineCap="round" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="fw0"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:propertyName="translateY" android:valueFrom="-0.4" android:valueTo="0.4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws0"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.16" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw1"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="100" android:propertyName="translateY" android:valueFrom="-0.9" android:valueTo="0.9" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws1"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="100" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.22" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw2"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="200" android:propertyName="translateY" android:valueFrom="-1.4" android:valueTo="1.4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws2"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="200" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw3"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="300" android:propertyName="translateY" android:valueFrom="-1.9" android:valueTo="1.9" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws3"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="300" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.28" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw4"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="400" android:propertyName="translateY" android:valueFrom="-2.3" android:valueTo="2.3" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws4"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="400" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.28" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw5"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="500" android:propertyName="translateY" android:valueFrom="-2.7" android:valueTo="2.7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws5"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="500" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.28" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw6"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="600" android:propertyName="translateY" android:valueFrom="-3.1" android:valueTo="3.1" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws6"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="600" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.28" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw7"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="700" android:propertyName="translateY" android:valueFrom="-3.5" android:valueTo="3.5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws7"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="700" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.26" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw8"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="800" android:propertyName="translateY" android:valueFrom="-3.9" android:valueTo="3.9" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws8"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="800" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.24" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+
+    <target android:name="fw9"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="900" android:propertyName="translateY" android:valueFrom="-4.2" android:valueTo="4.2" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="fws9"><aapt:attr name="android:animation"><objectAnimator android:duration="1150" android:startOffset="900" android:propertyName="fillAlpha" android:valueFrom="0" android:valueTo="0.22" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" /></aapt:attr></target>
+</animated-vector>

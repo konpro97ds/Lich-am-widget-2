@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiệu ứng Ngày Nhà giáo Việt Nam 20/11: bụi phấn vàng & ánh sáng lơ lửng chậm rãi, mượt mà -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+
+            <!-- Hạt bụi phấn vàng & sao tri thức nhỏ khẽ lơ lửng rất chậm quanh quyển sách -->
+            <group android:name="chalk_motes_a">
+                <path android:fillColor="#A8FDE68A" android:pathData="M118,74 L119.0,76.4 L121.4,77.4 L119.0,78.4 L118,80.8 L117.0,78.4 L114.6,77.4 L117.0,76.4 Z" />
+                <path android:fillColor="#8CFEEBC7" android:pathData="M242,68 L242.9,70.2 L245.1,71.1 L242.9,72.0 L242,74.2 L241.1,72.0 L238.9,71.1 L241.1,70.2 Z" />
+                <path android:fillColor="#77FDE68A" android:pathData="M130,112 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
+                <path android:fillColor="#70FFFBEB" android:pathData="M234,108 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+            </group>
+
+            <group android:name="chalk_motes_b">
+                <path android:fillColor="#8CFEE08A" android:pathData="M142,60 L142.8,62.0 L144.8,62.8 L142.8,63.6 L142,65.6 L141.2,63.6 L139.2,62.8 L141.2,62.0 Z" />
+                <path android:fillColor="#9AFDE68A" android:pathData="M222,82 L222.9,84.2 L225.1,85.1 L222.9,86.0 L222,88.2 L221.1,86.0 L218.9,85.1 L221.1,84.2 Z" />
+                <path android:fillColor="#66FEF9C3" android:pathData="M108,96 m-1.0,0 a1.0,1.0 0 1,0 2.0,0 a1.0,1.0 0 1,0 -2.0,0" />
+                <path android:fillColor="#66FDE68A" android:pathData="M250,94 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="chalk_motes_a">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="5200" android:propertyName="translateY" android:valueFrom="2" android:valueTo="-3.5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="chalk_motes_b">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="6000" android:startOffset="900" android:propertyName="translateY" android:valueFrom="-2.5" android:valueTo="3" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

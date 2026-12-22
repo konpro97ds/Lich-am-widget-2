@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền Kính Lỏng đa lớp kiểu ColorOS: gradient sâu + các vầng sáng cực quang mềm mại + ánh phản chiếu -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Nền chuyển sắc chính -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="@color/app_bg_top"
+                android:centerColor="@color/app_bg_mid"
+                android:endColor="@color/app_bg_bottom" />
+        </shape>
+    </item>
+
+    <!-- Vầng sáng ngọc lam góc trên trái -->
+    <item
+        android:width="380dp"
+        android:height="380dp"
+        android:gravity="top|start"
+        android:left="-120dp"
+        android:top="-100dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="200dp"
+                android:startColor="@color/blob_a"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Vầng tím oải hương bên phải giữa -->
+    <item
+        android:width="400dp"
+        android:height="400dp"
+        android:gravity="center_vertical|end"
+        android:right="-140dp"
+        android:top="-60dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="210dp"
+                android:startColor="@color/blob_b"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Vầng hổ phách ấm góc dưới trái -->
+    <item
+        android:width="340dp"
+        android:height="340dp"
+        android:gravity="bottom|start"
+        android:left="-100dp"
+        android:bottom="-70dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="180dp"
+                android:startColor="@color/blob_c"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Vầng hồng ngọc nhẹ góc dưới phải tạo chiều sâu kính lỏng -->
+    <item
+        android:width="300dp"
+        android:height="300dp"
+        android:gravity="bottom|end"
+        android:right="-80dp"
+        android:bottom="-60dp">
+        <shape android:shape="oval">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="160dp"
+                android:startColor="@color/blob_d"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+
+    <!-- Dải ánh sáng phản chiếu chéo rất mịn như bề mặt thủy tinh cong -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="@color/app_sheen_start"
+                android:centerColor="#00FFFFFF"
+                android:endColor="@color/app_sheen_end" />
+        </shape>
+    </item>
+</layer-list>

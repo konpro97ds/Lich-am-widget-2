@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiệu ứng Ngày Vía Thần Tài (10/1 ÂL): thỏi vàng, đồng xu rơi & sao lấp lánh tỏa ra rồi tan biến -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+
+            <!-- Hào quang vàng kim dịu nhẹ phía sau Ông Thần Tài -->
+            <group android:name="wealth_halo" android:pivotX="180" android:pivotY="90">
+                <path android:fillColor="#26FDE047" android:pathData="M180,90 m-78,0 a78,62 0 1,0 156,0 a78,62 0 1,0 -156,0" />
+                <path android:fillColor="#30F59E0B" android:pathData="M180,90 m-52,0 a52,42 0 1,0 104,0 a52,42 0 1,0 -104,0" />
+            </group>
+
+            <!-- Lớp 1: Đồng xu vàng rơi liên tục (chu kỳ P=180) -->
+            <group android:name="coins_fall_a">
+                <path android:fillColor="#FACC15" android:pathData="
+                    M38,20 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0
+                    M38,-160 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0
+                    M96,64 m-6.0,0 a6.0,6.0 0 1,0 12,0 a6.0,6.0 0 1,0 -12,0
+                    M96,-116 m-6.0,0 a6.0,6.0 0 1,0 12,0 a6.0,6.0 0 1,0 -12,0
+                    M152,18 m-5.0,0 a5.0,5.0 0 1,0 10,0 a5.0,5.0 0 1,0 -10,0
+                    M152,-162 m-5.0,0 a5.0,5.0 0 1,0 10,0 a5.0,5.0 0 1,0 -10,0
+                    M222,42 m-6.0,0 a6.0,6.0 0 1,0 12,0 a6.0,6.0 0 1,0 -12,0
+                    M222,-138 m-6.0,0 a6.0,6.0 0 1,0 12,0 a6.0,6.0 0 1,0 -12,0
+                    M278,108 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0
+                    M278,-72 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0
+                    M328,34 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0
+                    M328,-146 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0" />
+                <path android:fillColor="#FEF08A" android:pathData="
+                    M38,20 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0
+                    M38,-160 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0
+                    M96,64 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0
+                    M96,-116 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0
+                    M152,18 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0
+                    M152,-162 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0
+                    M222,42 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0
+                    M222,-138 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0
+                    M278,108 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0
+                    M278,-72 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0
+                    M328,34 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0
+                    M328,-146 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0" />
+                <path android:fillColor="#92400E" android:pathData="
+                    M36.3,18.3 L39.7,18.3 L39.7,21.7 L36.3,21.7 Z
+                    M36.3,-161.7 L39.7,-161.7 L39.7,-158.3 L36.3,-158.3 Z
+                    M94,62 L98,62 L98,66 L94,66 Z
+                    M94,-118 L98,-118 L98,-114 L94,-114 Z
+                    M150.5,16.5 L153.5,16.5 L153.5,19.5 L150.5,19.5 Z
+                    M150.5,-163.5 L153.5,-163.5 L153.5,-160.5 L150.5,-160.5 Z
+                    M220,40 L224,40 L224,44 L220,44 Z
+                    M220,-140 L224,-140 L224,-136 L220,-136 Z
+                    M276.3,106.3 L279.7,106.3 L279.7,109.7 L276.3,109.7 Z
+                    M276.3,-73.7 L279.7,-73.7 L279.7,-70.3 L276.3,-70.3 Z
+                    M326.3,32.3 L329.7,32.3 L329.7,35.7 L326.3,35.7 Z
+                    M326.3,-147.7 L329.7,-147.7 L329.7,-144.3 L326.3,-144.3 Z" />
+            </group>
+
+            <!-- Lớp 2: Thỏi vàng (kim nguyên bảo) rơi xen kẽ -->
+            <group android:name="ingots_fall_b">
+                <path android:fillColor="#F59E0B" android:pathData="M62,38 C65,46 81,46 84,38 C79,39 76,37 73,34 C70,37 67,39 62,38 Z M62,-142 C65,-134 81,-134 84,-142 C79,-141 76,-143 73,-146 C70,-143 67,-141 62,-142 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M64,37.5 C68,36 70,33.5 73,32 C76,33.5 78,36 82,37.5 C77,41 69,41 64,37.5 Z M64,-142.5 C68,-144 70,-146.5 73,-148 C76,-146.5 78,-144 82,-142.5 C77,-139 69,-139 64,-142.5 Z" />
+                <path android:fillColor="#F59E0B" android:pathData="M118,128 C121,136 137,136 140,128 C135,129 132,127 129,124 C126,127 123,129 118,128 Z M118,-52 C121,-44 137,-44 140,-52 C135,-51 132,-53 129,-56 C126,-53 123,-51 118,-52 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M120,127.5 C124,126 126,123.5 129,122 C132,123.5 134,126 138,127.5 C133,131 125,131 120,127.5 Z M120,-52.5 C124,-54 126,-56.5 129,-58 C132,-56.5 134,-54 138,-52.5 C133,-49 125,-49 120,-52.5 Z" />
+                <path android:fillColor="#F59E0B" android:pathData="M244,78 C247,86 263,86 266,78 C261,79 258,77 255,74 C252,77 249,79 244,78 Z M244,-102 C247,-94 263,-94 266,-102 C261,-101 258,-103 255,-106 C252,-103 249,-101 244,-102 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M246,77.5 C250,76 252,73.5 255,72 C258,73.5 260,76 264,77.5 C259,81 251,81 246,77.5 Z M246,-102.5 C250,-104 252,-106.5 255,-108 C258,-106.5 260,-104 264,-102.5 C259,-99 251,-99 246,-102.5 Z" />
+                <path android:fillColor="#F59E0B" android:pathData="M294,14 C297,22 313,22 316,14 C311,15 308,13 305,10 C302,13 299,15 294,14 Z M294,-166 C297,-158 313,-158 316,-166 C311,-165 308,-167 305,-170 C302,-167 299,-165 294,-166 Z" />
+                <path android:fillColor="#FEF08A" android:pathData="M296,13.5 C300,12 302,9.5 305,8 C308,9.5 310,12 314,13.5 C309,17 301,17 296,13.5 Z M296,-166.5 C300,-168 302,-170.5 305,-172 C308,-170.5 310,-168 314,-166.5 C309,-163 301,-163 296,-166.5 Z" />
+            </group>
+
+            <!-- Lớp 3: Đồng xu nhỏ rơi -->
+            <group android:name="coins_fall_c">
+                <path android:fillColor="#FDE047" android:pathData="
+                    M64,116 m-3.6,0 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0
+                    M64,-64 m-3.6,0 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0
+                    M184,8 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0
+                    M184,-172 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0
+                    M258,144 m-3.5,0 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0
+                    M258,-36 m-3.5,0 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0
+                    M310,82 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0
+                    M310,-98 m-4.0,0 a4.0,4.0 0 1,0 8.0,0 a4.0,4.0 0 1,0 -8.0,0
+                    M130,90 m-3.5,0 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0
+                    M130,-90 m-3.5,0 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0" />
+            </group>
+
+            <!-- 8 Ngôi sao lấp lánh vàng kim tỏa ra xung quanh rồi tan biến mượt (không đung đưa ngược lại) -->
+            <group android:name="w_sp1" android:pivotX="130" android:pivotY="64">
+                <path android:name="w_sp1_p" android:fillColor="#FFFBEB" android:fillAlpha="0" android:pathData="M130,58 L131.6,62.4 L136,64 L131.6,65.6 L130,70 L128.4,65.6 L124,64 L128.4,62.4 Z" />
+            </group>
+            <group android:name="w_sp2" android:pivotX="230" android:pivotY="62">
+                <path android:name="w_sp2_p" android:fillColor="#FDE047" android:fillAlpha="0" android:pathData="M230,56.5 L231.5,60.5 L235.5,62 L231.5,63.5 L230,67.5 L228.5,63.5 L224.5,62 L228.5,60.5 Z" />
+            </group>
+            <group android:name="w_sp3" android:pivotX="182" android:pivotY="34">
+                <path android:name="w_sp3_p" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M182,28.5 L183.5,32.5 L187.5,34 L183.5,35.5 L182,39.5 L180.5,35.5 L176.5,34 L180.5,32.5 Z" />
+            </group>
+            <group android:name="w_sp4" android:pivotX="110" android:pivotY="102">
+                <path android:name="w_sp4_p" android:fillColor="#FEF08A" android:fillAlpha="0" android:pathData="M110,97 L111.4,100.6 L115,102 L111.4,103.4 L110,107 L108.6,103.4 L105,102 L108.6,100.6 Z" />
+            </group>
+            <group android:name="w_sp5" android:pivotX="252" android:pivotY="98">
+                <path android:name="w_sp5_p" android:fillColor="#FFFFFF" android:fillAlpha="0" android:pathData="M252,93 L253.4,96.6 L257,98 L253.4,99.4 L252,103 L250.6,99.4 L247,98 L250.6,96.6 Z" />
+            </group>
+            <group android:name="w_sp6" android:pivotX="148" android:pivotY="42">
+                <path android:name="w_sp6_p" android:fillColor="#FEF9C3" android:fillAlpha="0" android:pathData="M148,37.5 L149.2,40.8 L152.5,42 L149.2,43.2 L148,46.5 L146.8,43.2 L143.5,42 L146.8,40.8 Z" />
+            </group>
+            <group android:name="w_sp7" android:pivotX="214" android:pivotY="40">
+                <path android:name="w_sp7_p" android:fillColor="#FDE68A" android:fillAlpha="0" android:pathData="M214,35.5 L215.2,38.8 L218.5,40 L215.2,41.2 L214,44.5 L212.8,41.2 L209.5,40 L212.8,38.8 Z" />
+            </group>
+            <group android:name="w_sp8" android:pivotX="162" android:pivotY="112">
+                <path android:name="w_sp8_p" android:fillColor="#FFFBEB" android:fillAlpha="0" android:pathData="M162,107.5 L163.2,110.8 L166.5,112 L163.2,113.2 L162,116.5 L160.8,113.2 L157.5,112 L160.8,110.8 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="wealth_halo">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="3400" android:propertyName="scaleX" android:valueFrom="0.96" android:valueTo="1.08" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="3400" android:propertyName="scaleY" android:valueFrom="0.96" android:valueTo="1.08" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="coins_fall_a">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="3800" android:propertyName="translateY" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:duration="1900" android:propertyName="translateX" android:valueFrom="-5" android:valueTo="5" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="ingots_fall_b">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="5200" android:propertyName="translateY" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:duration="2600" android:propertyName="translateX" android:valueFrom="6" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="coins_fall_c">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="2900" android:propertyName="translateY" android:valueFrom="0" android:valueTo="180" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+                <objectAnimator android:duration="1450" android:propertyName="translateX" android:valueFrom="-4" android:valueTo="4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- MỖI NGÔI SAO TỎA RA NGOÀI + BỪNG SÁNG + TAN BIẾN MƯỢT (repeatMode="restart") -->
+    <target android:name="w_sp1"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:duration="2200" android:propertyName="translateX" android:valueFrom="0" android:valueTo="-16" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:duration="2200" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-10" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:duration="2200" android:propertyName="scaleX" android:valueFrom="0.3" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:duration="2200" android:propertyName="scaleY" android:valueFrom="0.3" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp1_p"><aapt:attr name="android:animation"><objectAnimator android:duration="2200" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.28" android:value="1.0" /><keyframe android:fraction="0.80" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="w_sp2"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:startOffset="350" android:duration="2300" android:propertyName="translateX" android:valueFrom="0" android:valueTo="16" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="350" android:duration="2300" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-10" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="350" android:duration="2300" android:propertyName="scaleX" android:valueFrom="0.3" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:startOffset="350" android:duration="2300" android:propertyName="scaleY" android:valueFrom="0.3" android:valueTo="1.30" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp2_p"><aapt:attr name="android:animation"><objectAnimator android:startOffset="350" android:duration="2300" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.28" android:value="1.0" /><keyframe android:fraction="0.80" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="w_sp3"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:startOffset="700" android:duration="2100" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-15" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="700" android:duration="2100" android:propertyName="scaleX" android:valueFrom="0.35" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:startOffset="700" android:duration="2100" android:propertyName="scaleY" android:valueFrom="0.35" android:valueTo="1.35" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp3_p"><aapt:attr name="android:animation"><objectAnimator android:startOffset="700" android:duration="2100" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.28" android:value="1.0" /><keyframe android:fraction="0.78" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="w_sp4"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:startOffset="1050" android:duration="2400" android:propertyName="translateX" android:valueFrom="0" android:valueTo="-18" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1050" android:duration="2400" android:propertyName="translateY" android:valueFrom="0" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1050" android:duration="2400" android:propertyName="scaleX" android:valueFrom="0.3" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:startOffset="1050" android:duration="2400" android:propertyName="scaleY" android:valueFrom="0.3" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp4_p"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1050" android:duration="2400" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.28" android:value="0.96" /><keyframe android:fraction="0.80" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="w_sp5"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:startOffset="1400" android:duration="2300" android:propertyName="translateX" android:valueFrom="0" android:valueTo="18" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1400" android:duration="2300" android:propertyName="translateY" android:valueFrom="0" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1400" android:duration="2300" android:propertyName="scaleX" android:valueFrom="0.3" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:startOffset="1400" android:duration="2300" android:propertyName="scaleY" android:valueFrom="0.3" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp5_p"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1400" android:duration="2300" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.28" android:value="0.98" /><keyframe android:fraction="0.80" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="w_sp6"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:startOffset="500" android:duration="2000" android:propertyName="translateX" android:valueFrom="0" android:valueTo="-12" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="500" android:duration="2000" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-13" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="500" android:duration="2000" android:propertyName="scaleX" android:valueFrom="0.25" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:startOffset="500" android:duration="2000" android:propertyName="scaleY" android:valueFrom="0.25" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp6_p"><aapt:attr name="android:animation"><objectAnimator android:startOffset="500" android:duration="2000" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="1.0" /><keyframe android:fraction="0.75" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="w_sp7"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:startOffset="1200" android:duration="2100" android:propertyName="translateX" android:valueFrom="0" android:valueTo="12" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1200" android:duration="2100" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-13" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1200" android:duration="2100" android:propertyName="scaleX" android:valueFrom="0.25" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:startOffset="1200" android:duration="2100" android:propertyName="scaleY" android:valueFrom="0.25" android:valueTo="1.25" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp7_p"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1200" android:duration="2100" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="1.0" /><keyframe android:fraction="0.75" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="w_sp8"><aapt:attr name="android:animation"><set android:ordering="together">
+        <objectAnimator android:startOffset="1700" android:duration="2200" android:propertyName="translateX" android:valueFrom="0" android:valueTo="-12" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1700" android:duration="2200" android:propertyName="translateY" android:valueFrom="0" android:valueTo="12" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" />
+        <objectAnimator android:startOffset="1700" android:duration="2200" android:propertyName="scaleX" android:valueFrom="0.25" android:valueTo="1.22" android:repeatCount="infinite" android:repeatMode="restart" />
+        <objectAnimator android:startOffset="1700" android:duration="2200" android:propertyName="scaleY" android:valueFrom="0.25" android:valueTo="1.22" android:repeatCount="infinite" android:repeatMode="restart" />
+    </set></aapt:attr></target>
+    <target android:name="w_sp8_p"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1700" android:duration="2200" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.25" android:value="0.95" /><keyframe android:fraction="0.75" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+</animated-vector>

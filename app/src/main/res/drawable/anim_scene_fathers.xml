@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ngày của Cha 21/6: Tóc cha & bé đung đưa trực tiếp trên ảnh nền; lớp này chỉ giữ mây & trái tim nhỏ trôi nhẹ -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+
+            <!-- Mây vẽ tay nhẹ nhàng trôi chậm -->
+            <group android:name="sky_cloud_drift">
+                <path
+                    android:fillColor="#66FFFFFF"
+                    android:pathData="M62,20 C65,16 71,16 74,20 C78,20 80,24 76,25 L60,25 C57,24 59,20 62,20 Z M172,18 C176,14 182,14 185,18 C189,18 191,22 187,23 L170,23 C167,22 169,18 172,18 Z" />
+            </group>
+
+            <!-- Trái tim xanh nhỏ bay lên -->
+            <group android:name="fathers_hearts" android:pivotX="210" android:pivotY="80">
+                <path android:fillColor="#BB3B82F6" android:pathData="M180,52 C178,49 174,50 174,53 C174,56 180,59 180,59 C180,59 186,56 186,53 C186,50 182,49 180,52 Z" />
+                <path android:fillColor="#AA60A5FA" android:pathData="M294,46 C292.5,44 289.5,45 289.5,47.5 C289.5,50 294,52.5 294,52.5 C294,52.5 298.5,50 298.5,47.5 C298.5,45 295.5,44 294,46 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="sky_cloud_drift">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="4800" android:propertyName="translateX" android:valueFrom="-8" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="fathers_hearts">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="2600" android:propertyName="translateY" android:valueFrom="3" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

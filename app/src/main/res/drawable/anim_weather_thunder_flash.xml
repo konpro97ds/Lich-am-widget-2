@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chớp sét phủ kín 100% toàn bộ widget (dùng kèm indeterminateOnly="false" để không bị cắt viền ở mọi tỉ lệ) -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="100dp"
+            android:height="100dp"
+            android:viewportWidth="100"
+            android:viewportHeight="100">
+            <path
+                android:name="widget_flash_overlay"
+                android:fillColor="#00E0F2FE"
+                android:pathData="M0,0 L100,0 L100,100 L0,100 Z" />
+        </vector>
+    </aapt:attr>
+    <target android:name="widget_flash_overlay">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillColor"
+                android:duration="22000"
+                android:repeatCount="infinite"
+                android:repeatMode="restart">
+                <propertyValuesHolder
+                    android:propertyName="fillColor"
+                    android:valueType="colorType">
+                    <keyframe android:fraction="0.000" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.058" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.064" android:value="#B87DD3FC" />
+                    <keyframe android:fraction="0.074" android:value="#00E0F2FE" />
+
+                    <keyframe android:fraction="0.205" android:value="#00EDE9FE" />
+                    <keyframe android:fraction="0.211" android:value="#ADDDD6FE" />
+                    <keyframe android:fraction="0.219" android:value="#24EDE9FE" />
+                    <keyframe android:fraction="0.226" android:value="#D4FFFFFF" />
+                    <keyframe android:fraction="0.238" android:value="#00EDE9FE" />
+
+                    <keyframe android:fraction="0.380" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.386" android:value="#B838BDF8" />
+                    <keyframe android:fraction="0.396" android:value="#00E0F2FE" />
+
+                    <keyframe android:fraction="0.530" android:value="#00EDE9FE" />
+                    <keyframe android:fraction="0.535" android:value="#A0C4B5FD" />
+                    <keyframe android:fraction="0.542" android:value="#28EDE9FE" />
+                    <keyframe android:fraction="0.548" android:value="#E0FFFFFF" />
+                    <keyframe android:fraction="0.556" android:value="#30E0F2FE" />
+                    <keyframe android:fraction="0.563" android:value="#B8DDD6FE" />
+                    <keyframe android:fraction="0.578" android:value="#00EDE9FE" />
+
+                    <keyframe android:fraction="0.718" android:value="#00FEF3C7" />
+                    <keyframe android:fraction="0.724" android:value="#ADFDE68A" />
+                    <keyframe android:fraction="0.734" android:value="#00FEF3C7" />
+
+                    <keyframe android:fraction="0.880" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="0.886" android:value="#AD38BDF8" />
+                    <keyframe android:fraction="0.894" android:value="#24E0F2FE" />
+                    <keyframe android:fraction="0.901" android:value="#D0E0F2FE" />
+                    <keyframe android:fraction="0.914" android:value="#00E0F2FE" />
+                    <keyframe android:fraction="1.000" android:value="#00E0F2FE" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

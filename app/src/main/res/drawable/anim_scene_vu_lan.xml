@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lễ Vu Lan báo hiếu (15/7 ÂL): Ánh sáng vàng & sao lấp lánh tỏa dịu ngay trên bông hoa sen -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+
+            <!-- Bông sen trong img_vu_lan_bg nằm tại x=58..195, y=85..138 (tâm ánh sáng ~126,97) -->
+            <group android:name="lotus_spark_1">
+                <path android:name="ls1" android:fillColor="#FFFBEB" android:fillAlpha="0"
+                    android:pathData="M104,96 L105.6,100.2 L109.8,101.8 L105.6,103.4 L104,107.6 L102.4,103.4 L98.2,101.8 L102.4,100.2 Z" />
+            </group>
+            <group android:name="lotus_spark_2">
+                <path android:name="ls2" android:fillColor="#FEF08A" android:fillAlpha="0"
+                    android:pathData="M148,92 L149.7,96.4 L154.1,98.1 L149.7,99.8 L148,104.2 L146.3,99.8 L141.9,98.1 L146.3,96.4 Z" />
+            </group>
+            <group android:name="lotus_spark_3">
+                <path android:name="ls3" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                    android:pathData="M126,78 L127.6,82.0 L131.6,83.6 L127.6,85.2 L126,89.2 L124.4,85.2 L120.4,83.6 L124.4,82.0 Z" />
+            </group>
+            <group android:name="lotus_spark_4">
+                <path android:name="ls4" android:fillColor="#FDE68A" android:fillAlpha="0"
+                    android:pathData="M84,104 L85.3,107.4 L88.7,108.7 L85.3,110.0 L84,113.4 L82.7,110.0 L79.3,108.7 L82.7,107.4 Z" />
+            </group>
+            <group android:name="lotus_spark_5">
+                <path android:name="ls5" android:fillColor="#FEF9C3" android:fillAlpha="0"
+                    android:pathData="M170,104 L171.4,107.6 L175.0,109.0 L171.4,110.4 L170,114.0 L168.6,110.4 L165.0,109.0 L168.6,107.6 Z" />
+            </group>
+            <group android:name="lotus_spark_6">
+                <path android:name="ls6" android:fillColor="#FFFFFF" android:fillAlpha="0"
+                    android:pathData="M126,108 L127.3,111.3 L130.6,112.6 L127.3,113.9 L126,117.2 L124.7,113.9 L121.4,112.6 L124.7,111.3 Z" />
+            </group>
+
+            <!-- Các hạt sáng vàng dịu bay nhẹ ngay phía trên đài sen -->
+            <group android:name="lotus_motes_a">
+                <path android:fillColor="#88FEF08A" android:pathData="M94,92 m-1.5,0 a1.5,1.5 0 1,0 3.0,0 a1.5,1.5 0 1,0 -3.0,0" />
+                <path android:fillColor="#88FDE68A" android:pathData="M138,88 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path android:fillColor="#77FFFBEB" android:pathData="M162,96 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
+            </group>
+            <group android:name="lotus_motes_b">
+                <path android:fillColor="#88FEF3C7" android:pathData="M112,84 m-1.3,0 a1.3,1.3 0 1,0 2.6,0 a1.3,1.3 0 1,0 -2.6,0" />
+                <path android:fillColor="#88FDE047" android:pathData="M154,116 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+                <path android:fillColor="#77FFFBEB" android:pathData="M78,118 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="lotus_spark_1"><aapt:attr name="android:animation"><objectAnimator android:duration="2600" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-12" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="ls1"><aapt:attr name="android:animation"><objectAnimator android:duration="2600" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.30" android:value="0.95" /><keyframe android:fraction="0.78" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="lotus_spark_2"><aapt:attr name="android:animation"><objectAnimator android:startOffset="550" android:duration="2700" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-11" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="ls2"><aapt:attr name="android:animation"><objectAnimator android:startOffset="550" android:duration="2700" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.30" android:value="0.92" /><keyframe android:fraction="0.78" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="lotus_spark_3"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1100" android:duration="2800" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-13" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="ls3"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1100" android:duration="2800" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.30" android:value="0.95" /><keyframe android:fraction="0.78" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="lotus_spark_4"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1550" android:duration="2500" android:propertyName="translateX" android:valueFrom="0" android:valueTo="-8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="ls4"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1550" android:duration="2500" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.30" android:value="0.90" /><keyframe android:fraction="0.78" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="lotus_spark_5"><aapt:attr name="android:animation"><objectAnimator android:startOffset="900" android:duration="2600" android:propertyName="translateX" android:valueFrom="0" android:valueTo="8" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="ls5"><aapt:attr name="android:animation"><objectAnimator android:startOffset="900" android:duration="2600" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.30" android:value="0.90" /><keyframe android:fraction="0.78" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="lotus_spark_6"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1950" android:duration="2700" android:propertyName="translateY" android:valueFrom="0" android:valueTo="-12" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/decelerate_interpolator" /></aapt:attr></target>
+    <target android:name="ls6"><aapt:attr name="android:animation"><objectAnimator android:startOffset="1950" android:duration="2700" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillAlpha"><keyframe android:fraction="0.0" android:value="0.0" /><keyframe android:fraction="0.30" android:value="0.92" /><keyframe android:fraction="0.78" android:value="0.0" /><keyframe android:fraction="1.0" android:value="0.0" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="lotus_motes_a">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="4600" android:propertyName="translateY" android:valueFrom="4" android:valueTo="-14" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="lotus_motes_b">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="5200" android:startOffset="600" android:propertyName="translateY" android:valueFrom="5" android:valueTo="-13" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

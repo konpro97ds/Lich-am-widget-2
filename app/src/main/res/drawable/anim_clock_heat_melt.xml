@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="160dp"
+            android:height="64dp"
+            android:viewportWidth="160"
+            android:viewportHeight="64">
+
+            <!-- Hơi nóng hồng cam rất dịu bám nhẹ trên chữ số -->
+            <path
+                android:name="warm_blush"
+                android:pathData="M6,50 Q80,58 154,50 L154,10 Q80,4 6,10 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient
+                        android:startX="80"
+                        android:startY="6"
+                        android:endX="80"
+                        android:endY="56"
+                        android:type="linear">
+                        <item android:offset="0.0" android:color="#30FB923C" />
+                        <item android:offset="0.55" android:color="#1FFDBA74" />
+                        <item android:offset="1.0" android:color="#00FEF08A" />
+                    </gradient>
+                </aapt:attr>
+            </path>
+
+            <!-- 2 làn hơi nóng mỏng bên cạnh giờ & phút -->
+            <group android:name="steam_l">
+                <path android:name="steam_pl" android:strokeColor="#00FDE68A" android:strokeWidth="1.2" android:strokeLineCap="round"
+                    android:pathData="M10,34 Q6,27 10,20 Q14,14 10,8" />
+            </group>
+            <group android:name="steam_r">
+                <path android:name="steam_pr" android:strokeColor="#00FDBA74" android:strokeWidth="1.2" android:strokeLineCap="round"
+                    android:pathData="M150,34 Q146,27 150,20 Q154,14 150,8" />
+            </group>
+
+            <!-- Vài hạt mồ hôi nhỏ lấm tấm đọng trên đỉnh số giờ & phút -->
+            <path
+                android:name="sweat_beads"
+                android:fillColor="#CCE0F2FE"
+                android:pathData="M24,14 a1.5,2.0 0 1,0 3.0,0 a1.5,2.0 0 1,0 -3.0,0 M58,13 a1.4,1.9 0 1,0 2.8,0 a1.4,1.9 0 1,0 -2.8,0 M103,14 a1.5,2.0 0 1,0 3.0,0 a1.5,2.0 0 1,0 -3.0,0 M133,13 a1.3,1.8 0 1,0 2.6,0 a1.3,1.8 0 1,0 -2.6,0" />
+
+            <!-- Giọt mồ hôi lớn đặc trưng (kiểu 😅) ở góc trên phải chữ số phút -->
+            <group android:name="sweat_big">
+                <path android:name="sweat_big_body" android:fillColor="#00BAE6FD"
+                    android:pathData="M142,8 C142,8 136.5,16.5 136.5,20.5 A5.5,5.5 0 1,0 147.5,20.5 C147.5,16.5 142,8 142,8 Z">
+                </path>
+                <path android:name="sweat_big_shine" android:strokeColor="#00FFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round"
+                    android:pathData="M139.5,18.2 Q139.0,21.0 140.8,23.2" />
+            </group>
+
+            <!-- Giọt mồ hôi 1: chảy dọc mép trái chữ số giờ -->
+            <group android:name="sw_1">
+                <path android:name="sw_p1" android:fillColor="#00E0F2FE"
+                    android:pathData="M18,16 C18,16 14.8,21.2 14.8,23.6 A3.2,3.2 0 1,0 21.2,23.6 C21.2,21.2 18,16 18,16 Z" />
+                <path android:name="sw_h1" android:strokeColor="#00FFFFFF" android:strokeWidth="0.9" android:strokeLineCap="round"
+                    android:pathData="M16.6,22.0 Q16.3,23.8 17.3,25.0" />
+            </group>
+
+            <!-- Giọt mồ hôi 2: chảy dọc mặt chữ số giờ -->
+            <group android:name="sw_2">
+                <path android:name="sw_p2" android:fillColor="#00BAE6FD"
+                    android:pathData="M45,19 C45,19 42.2,23.6 42.2,25.8 A2.8,2.8 0 1,0 47.8,25.8 C47.8,23.6 45,19 45,19 Z" />
+                <path android:name="sw_h2" android:strokeColor="#00FFFFFF" android:strokeWidth="0.85" android:strokeLineCap="round"
+                    android:pathData="M43.8,24.4 Q43.5,25.9 44.4,27.0" />
+            </group>
+
+            <!-- Giọt mồ hôi 3: chảy nhỏ cạnh dấu hai chấm -->
+            <group android:name="sw_3">
+                <path android:name="sw_p3" android:fillColor="#00E0F2FE"
+                    android:pathData="M71,18 C71,18 68.5,22.0 68.5,24.0 A2.5,2.5 0 1,0 73.5,24.0 C73.5,22.0 71,18 71,18 Z" />
+                <path android:name="sw_h3" android:strokeColor="#00FFFFFF" android:strokeWidth="0.8" android:strokeLineCap="round"
+                    android:pathData="M70.0,22.8 Q69.7,24.2 70.5,25.1" />
+            </group>
+
+            <!-- Giọt mồ hôi 4: chảy dọc mặt chữ số phút -->
+            <group android:name="sw_4">
+                <path android:name="sw_p4" android:fillColor="#00BAE6FD"
+                    android:pathData="M110,18 C110,18 107.0,23.0 107.0,25.3 A3.0,3.0 0 1,0 113.0,25.3 C113.0,23.0 110,18 110,18 Z" />
+                <path android:name="sw_h4" android:strokeColor="#00FFFFFF" android:strokeWidth="0.9" android:strokeLineCap="round"
+                    android:pathData="M108.7,23.8 Q108.4,25.5 109.4,26.6" />
+            </group>
+
+            <!-- Giọt mồ hôi 5: chảy rớt khỏi đáy số phút -->
+            <group android:name="sw_5">
+                <path android:name="sw_p5" android:fillColor="#00E0F2FE"
+                    android:pathData="M129,22 C129,22 126.4,26.2 126.4,28.2 A2.6,2.6 0 1,0 131.6,28.2 C131.6,26.2 129,22 129,22 Z" />
+                <path android:name="sw_h5" android:strokeColor="#00FFFFFF" android:strokeWidth="0.8" android:strokeLineCap="round"
+                    android:pathData="M127.9,27.0 Q127.6,28.4 128.4,29.3" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Ánh nóng dịu thở nhẹ -->
+    <target android:name="warm_blush">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:duration="2900" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.50" android:valueTo="0.95" /></aapt:attr>
+    </target>
+
+    <!-- Hơi nóng mỏng bốc lên 2 bên -->
+    <target android:name="steam_l"><aapt:attr name="android:animation"><set android:ordering="together"><objectAnimator android:propertyName="translateY" android:duration="2700" android:valueFrom="4" android:valueTo="-9" android:repeatCount="infinite" android:repeatMode="restart" /><objectAnimator android:propertyName="translateX" android:duration="1350" android:valueFrom="-1.4" android:valueTo="1.4" android:repeatCount="infinite" android:repeatMode="reverse" /></set></aapt:attr></target>
+    <target android:name="steam_pl"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:duration="2700" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FDE68A" /><keyframe android:fraction="0.28" android:value="#AAFDE68A" /><keyframe android:fraction="0.78" android:value="#55FDBA74" /><keyframe android:fraction="1.0" android:value="#00FDBA74" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="steam_r"><aapt:attr name="android:animation"><set android:ordering="together"><objectAnimator android:propertyName="translateY" android:startOffset="1150" android:duration="2850" android:valueFrom="4" android:valueTo="-9" android:repeatCount="infinite" android:repeatMode="restart" /><objectAnimator android:propertyName="translateX" android:startOffset="450" android:duration="1425" android:valueFrom="1.4" android:valueTo="-1.4" android:repeatCount="infinite" android:repeatMode="reverse" /></set></aapt:attr></target>
+    <target android:name="steam_pr"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="1150" android:duration="2850" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FDBA74" /><keyframe android:fraction="0.28" android:value="#AAFDBA74" /><keyframe android:fraction="0.78" android:value="#55FDE68A" /><keyframe android:fraction="1.0" android:value="#00FDE68A" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <!-- Hạt mồ hôi lấm tấm thở sáng -->
+    <target android:name="sweat_beads">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillAlpha" android:duration="2600" android:repeatCount="infinite" android:repeatMode="reverse" android:valueFrom="0.45" android:valueTo="0.95" /></aapt:attr>
+    </target>
+
+    <!-- Giọt mồ hôi lớn ở góc phải trên -->
+    <target android:name="sweat_big">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:duration="3100" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/accelerate_interpolator"><propertyValuesHolder android:propertyName="translateY"><keyframe android:fraction="0.0" android:value="0" /><keyframe android:fraction="0.38" android:value="3.5" /><keyframe android:fraction="0.88" android:value="24" /><keyframe android:fraction="1.0" android:value="24" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+    <target android:name="sweat_big_body">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:duration="3100" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#007DD3FC" /><keyframe android:fraction="0.18" android:value="#E6BAE6FD" /><keyframe android:fraction="0.68" android:value="#D97DD3FC" /><keyframe android:fraction="0.90" android:value="#007DD3FC" /><keyframe android:fraction="1.0" android:value="#007DD3FC" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+    <target android:name="sweat_big_shine">
+        <aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:duration="3100" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.18" android:value="#F2FFFFFF" /><keyframe android:fraction="0.68" android:value="#CCFFFFFF" /><keyframe android:fraction="0.90" android:value="#00FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr>
+    </target>
+
+    <!-- 5 giọt mồ hôi lăn dọc chữ số -->
+    <target android:name="sw_1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:duration="2900" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/accelerate_interpolator"><propertyValuesHolder android:propertyName="translateY"><keyframe android:fraction="0.0" android:value="0" /><keyframe android:fraction="0.28" android:value="2.5" /><keyframe android:fraction="0.88" android:value="34" /><keyframe android:fraction="1.0" android:value="34" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_p1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:duration="2900" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00E0F2FE" /><keyframe android:fraction="0.20" android:value="#E6E0F2FE" /><keyframe android:fraction="0.68" android:value="#CCBAE6FD" /><keyframe android:fraction="0.90" android:value="#00BAE6FD" /><keyframe android:fraction="1.0" android:value="#00BAE6FD" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_h1"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:duration="2900" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.20" android:value="#E6FFFFFF" /><keyframe android:fraction="0.68" android:value="#B3FFFFFF" /><keyframe android:fraction="0.90" android:value="#00FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="sw_2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="650" android:duration="3300" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/accelerate_interpolator"><propertyValuesHolder android:propertyName="translateY"><keyframe android:fraction="0.0" android:value="0" /><keyframe android:fraction="0.30" android:value="2.5" /><keyframe android:fraction="0.88" android:value="32" /><keyframe android:fraction="1.0" android:value="32" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_p2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:startOffset="650" android:duration="3300" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00BAE6FD" /><keyframe android:fraction="0.20" android:value="#E6BAE6FD" /><keyframe android:fraction="0.68" android:value="#CC7DD3FC" /><keyframe android:fraction="0.90" android:value="#007DD3FC" /><keyframe android:fraction="1.0" android:value="#007DD3FC" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_h2"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="650" android:duration="3300" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.20" android:value="#E6FFFFFF" /><keyframe android:fraction="0.68" android:value="#B3FFFFFF" /><keyframe android:fraction="0.90" android:value="#00FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="sw_3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="1350" android:duration="2750" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/accelerate_interpolator"><propertyValuesHolder android:propertyName="translateY"><keyframe android:fraction="0.0" android:value="0" /><keyframe android:fraction="0.26" android:value="2" /><keyframe android:fraction="0.88" android:value="30" /><keyframe android:fraction="1.0" android:value="30" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_p3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:startOffset="1350" android:duration="2750" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00E0F2FE" /><keyframe android:fraction="0.20" android:value="#DFE0F2FE" /><keyframe android:fraction="0.68" android:value="#CCBAE6FD" /><keyframe android:fraction="0.90" android:value="#00BAE6FD" /><keyframe android:fraction="1.0" android:value="#00BAE6FD" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_h3"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="1350" android:duration="2750" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.20" android:value="#D9FFFFFF" /><keyframe android:fraction="0.68" android:value="#A6FFFFFF" /><keyframe android:fraction="0.90" android:value="#00FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="sw_4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="1950" android:duration="3150" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/accelerate_interpolator"><propertyValuesHolder android:propertyName="translateY"><keyframe android:fraction="0.0" android:value="0" /><keyframe android:fraction="0.28" android:value="2.5" /><keyframe android:fraction="0.88" android:value="33" /><keyframe android:fraction="1.0" android:value="33" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_p4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:startOffset="1950" android:duration="3150" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00BAE6FD" /><keyframe android:fraction="0.20" android:value="#E6BAE6FD" /><keyframe android:fraction="0.68" android:value="#CC7DD3FC" /><keyframe android:fraction="0.90" android:value="#007DD3FC" /><keyframe android:fraction="1.0" android:value="#007DD3FC" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_h4"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="1950" android:duration="3150" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.20" android:value="#E6FFFFFF" /><keyframe android:fraction="0.68" android:value="#B3FFFFFF" /><keyframe android:fraction="0.90" android:value="#00FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+
+    <target android:name="sw_5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="translateY" android:startOffset="980" android:duration="2850" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/accelerate_interpolator"><propertyValuesHolder android:propertyName="translateY"><keyframe android:fraction="0.0" android:value="0" /><keyframe android:fraction="0.26" android:value="2" /><keyframe android:fraction="0.88" android:value="29" /><keyframe android:fraction="1.0" android:value="29" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_p5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="fillColor" android:startOffset="980" android:duration="2850" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="fillColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00E0F2FE" /><keyframe android:fraction="0.20" android:value="#E6E0F2FE" /><keyframe android:fraction="0.68" android:value="#CCBAE6FD" /><keyframe android:fraction="0.90" android:value="#00BAE6FD" /><keyframe android:fraction="1.0" android:value="#00BAE6FD" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+    <target android:name="sw_h5"><aapt:attr name="android:animation"><objectAnimator android:propertyName="strokeColor" android:startOffset="980" android:duration="2850" android:repeatCount="infinite" android:repeatMode="restart"><propertyValuesHolder android:propertyName="strokeColor" android:valueType="colorType"><keyframe android:fraction="0.0" android:value="#00FFFFFF" /><keyframe android:fraction="0.20" android:value="#D9FFFFFF" /><keyframe android:fraction="0.68" android:value="#A6FFFFFF" /><keyframe android:fraction="0.90" android:value="#00FFFFFF" /><keyframe android:fraction="1.0" android:value="#00FFFFFF" /></propertyValuesHolder></objectAnimator></aapt:attr></target>
+</animated-vector>

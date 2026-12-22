@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiệu ứng Ngày của Mẹ 9/5: Dây len & ruy băng vàng xanh đung đưa mềm mại theo gió từ vòng hoa của mẹ và bé -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="168dp"
+            android:viewportWidth="360"
+            android:viewportHeight="168">
+
+
+            <!-- Dây len vàng & xanh biếc bên vòng hoa của Mẹ (góc phải ảnh thiệp, x=204..238, y=64..100) -->
+            <group android:name="mother_yarn_sway" android:pivotX="210" android:pivotY="66">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#DDFDE047"
+                    android:strokeWidth="2.4"
+                    android:strokeLineCap="round"
+                    android:pathData="M210,66 Q224,78 232,96 Q236,104 234,110" />
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#DD3B82F6"
+                    android:strokeWidth="2.2"
+                    android:strokeLineCap="round"
+                    android:pathData="M206,70 Q218,84 224,102 Q226,108 223,113" />
+            </group>
+
+            <!-- Dây len xanh & vàng bên vòng hoa của Bé gái (góc trái ảnh thiệp, x=130..158, y=78..112) -->
+            <group android:name="girl_yarn_sway" android:pivotX="152" android:pivotY="80">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#DD3B82F6"
+                    android:strokeWidth="2.3"
+                    android:strokeLineCap="round"
+                    android:pathData="M152,80 Q138,92 132,108 Q130,114 133,119" />
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#DDFDE047"
+                    android:strokeWidth="2.1"
+                    android:strokeLineCap="round"
+                    android:pathData="M155,85 Q144,96 140,112 Q139,117 142,122" />
+            </group>
+
+            <!-- Dây len treo trang trí hai bên khung thiệp (tạo chiều sâu và cân đối khung ngang 360:168) -->
+            <group android:name="side_yarn_left" android:pivotX="86" android:pivotY="6">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#CCFDE047"
+                    android:strokeWidth="2.0"
+                    android:strokeLineCap="round"
+                    android:pathData="M86,6 Q92,30 84,56 Q78,76 86,96" />
+                <path
+                    android:fillColor="#CC60A5FA"
+                    android:pathData="M86,96 C83,94 81,97 83,100 C85,103 88,100 86,96 Z" />
+            </group>
+
+            <group android:name="side_yarn_right" android:pivotX="274" android:pivotY="6">
+                <path
+                    android:fillColor="#00000000"
+                    android:strokeColor="#CC60A5FA"
+                    android:strokeWidth="2.0"
+                    android:strokeLineCap="round"
+                    android:pathData="M274,6 Q268,32 276,58 Q282,78 274,98" />
+                <path
+                    android:fillColor="#CCFDE047"
+                    android:pathData="M274,98 C271,96 269,99 271,102 C273,105 276,102 274,98 Z" />
+            </group>
+
+            <!-- Sao nhỏ & trái tim dịu nhẹ -->
+            <group android:name="mothers_twinkle" android:pivotX="180" android:pivotY="84">
+                <path android:fillColor="#EEFFFFFF" android:pathData="M108,42 L109.4,45.5 L112.9,46.9 L109.4,48.3 L108,51.8 L106.6,48.3 L103.1,46.9 L106.6,45.5 Z" />
+                <path android:fillColor="#EEFEF08A" android:pathData="M252,48 L253.4,51.5 L256.9,52.9 L253.4,54.3 L252,57.8 L250.6,54.3 L247.1,52.9 L250.6,51.5 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="mother_yarn_sway">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="2400" android:propertyName="rotation" android:valueFrom="-8" android:valueTo="10" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="2400" android:propertyName="translateX" android:valueFrom="-2" android:valueTo="4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="girl_yarn_sway">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:duration="2600" android:startOffset="350" android:propertyName="rotation" android:valueFrom="8" android:valueTo="-9" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:duration="2600" android:startOffset="350" android:propertyName="translateX" android:valueFrom="3" android:valueTo="-3" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="side_yarn_left">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="2800" android:startOffset="150" android:propertyName="rotation" android:valueFrom="-6" android:valueTo="7" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="side_yarn_right">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="2900" android:startOffset="450" android:propertyName="rotation" android:valueFrom="7" android:valueTo="-6" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="mothers_twinkle">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="2400" android:propertyName="translateY" android:valueFrom="3" android:valueTo="-4" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hiệu ứng mưa rơi & gợn nước trên mái nhà và mặt đường dãy phố thành phố -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="360dp"
+            android:height="96dp"
+            android:viewportWidth="360"
+            android:viewportHeight="96">
+
+            <!-- Vệt mưa rơi chéo sát dãy nhà -->
+            <group android:name="city_drops">
+                <path android:fillColor="#00000000" android:strokeColor="#88BAE6FD" android:strokeWidth="1.0" android:strokeLineCap="round"
+                    android:pathData="
+                        M22,12 L18,28 M64,26 L60,42 M108,8 L104,24 M156,30 L152,46 M204,14 L200,30 M248,28 L244,44 M296,10 L292,26 M338,24 L334,40
+                        M22,-84 L18,-68 M64,-70 L60,-54 M108,-88 L104,-72 M156,-66 L152,-50 M204,-82 L200,-66 M248,-68 L244,-52 M296,-86 L292,-70 M338,-72 L334,-56" />
+            </group>
+
+            <!-- Gợn sóng & giọt bắn nhỏ trên mái nhà / mặt đường -->
+            <group android:name="city_splash_a" android:pivotX="90" android:pivotY="90">
+                <path android:fillColor="#00000000" android:strokeColor="#AA7DD3FC" android:strokeWidth="0.9"
+                    android:pathData="M28,91 a5,1.6 0 1,0 10,0 a5,1.6 0 1,0 -10,0 M114,92 a6,1.8 0 1,0 12,0 a6,1.8 0 1,0 -12,0 M228,91 a5,1.6 0 1,0 10,0 a5,1.6 0 1,0 -10,0 M308,92 a6,1.8 0 1,0 12,0 a6,1.8 0 1,0 -12,0" />
+            </group>
+
+            <group android:name="city_splash_b" android:pivotX="210" android:pivotY="90">
+                <path android:fillColor="#00000000" android:strokeColor="#AABAE6FD" android:strokeWidth="0.9"
+                    android:pathData="M68,92 a5.5,1.6 0 1,0 11,0 a5.5,1.6 0 1,0 -11,0 M168,91 a6,1.8 0 1,0 12,0 a6,1.8 0 1,0 -12,0 M264,92 a5,1.5 0 1,0 10,0 a5,1.5 0 1,0 -10,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="city_drops">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="900" android:propertyName="translateY" android:valueFrom="0" android:valueTo="96" android:repeatCount="infinite" android:repeatMode="restart" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="city_splash_a">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1100" android:propertyName="alpha" android:valueFrom="0.1" android:valueTo="0.95" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="city_splash_b">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1300" android:startOffset="350" android:propertyName="alpha" android:valueFrom="0.9" android:valueTo="0.1" android:repeatCount="infinite" android:repeatMode="reverse" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>
