@@ -241,10 +241,21 @@ object WidgetPreviewHelper {
             windSpeedKmh = windSpeed
         )
         val cloudBottomPx = (SceneEffects.lunarStripClearanceDp(actualWdp, actualHdp) * dMetrics).toInt()
-        root.findViewById<View>(R.id.frame_clouds_stage)?.setPadding(0, 0, 0, cloudBottomPx)
-        val activeCloudViewId = CloudEffects.activeViewId(cloudSpec)
-        for (cid in CloudEffects.ALL_CLOUD_IDS) {
-            root.findViewById<View>(cid)?.visibility = if (cid == activeCloudViewId) View.VISIBLE else View.GONE
+        val cloudContainer = root.findViewById<android.widget.FrameLayout>(R.id.frame_clouds_stage)
+        cloudContainer?.setPadding(0, 0, 0, cloudBottomPx)
+        val activeCloudLayout = if (cfg.animate) CloudEffects.activeLayoutRes(cloudSpec) else 0
+        if (cloudContainer != null) {
+            val prevTag = cloudContainer.tag as? Int ?: 0
+            if (activeCloudLayout == 0) {
+                if (cloudContainer.childCount > 0 || prevTag != 0) {
+                    cloudContainer.removeAllViews()
+                    cloudContainer.tag = 0
+                }
+            } else if (prevTag != activeCloudLayout || cloudContainer.childCount == 0) {
+                cloudContainer.removeAllViews()
+                android.view.LayoutInflater.from(context).inflate(activeCloudLayout, cloudContainer, true)
+                cloudContainer.tag = activeCloudLayout
+            }
         }
 
         val showRain = weatherFxEnabled && (activeEffect == "RAIN" || activeEffect == "THUNDER" || (activeEffect != "NONE" && isRealRain))
@@ -284,25 +295,40 @@ object WidgetPreviewHelper {
                 visibility = View.VISIBLE
             } else visibility = View.GONE
         }
-        fun bindFlipper(id: Int, show: Boolean) {
-            root.findViewById<android.widget.ViewFlipper>(id)?.apply {
-                if (show) {
+        val activeFlipperLayout = when {
+            useWomensFlipper -> R.layout.widget_flipper_womens
+            useVnWomenFlipper -> R.layout.widget_flipper_vn_women
+            useFathersFlipper -> R.layout.widget_flipper_fathers
+            useTeachersFlipper -> R.layout.widget_flipper_teachers
+            useThanTaiFlipper -> R.layout.widget_flipper_than_tai
+            useDoanNgoFlipper -> R.layout.widget_flipper_doan_ngo
+            else -> 0
+        }
+        val flipperContainer = root.findViewById<android.widget.FrameLayout>(R.id.container_scene_flipper)
+        if (flipperContainer != null) {
+            val prevFlipTag = flipperContainer.tag as? Int ?: 0
+            if (activeFlipperLayout == 0) {
+                for (i in 0 until flipperContainer.childCount) {
+                    (flipperContainer.getChildAt(i) as? android.widget.ViewFlipper)?.stopFlipping()
+                }
+                if (flipperContainer.childCount > 0 || prevFlipTag != 0) {
+                    flipperContainer.removeAllViews()
+                    flipperContainer.tag = 0
+                }
+            } else {
+                if (prevFlipTag != activeFlipperLayout || flipperContainer.childCount == 0) {
+                    flipperContainer.removeAllViews()
+                    android.view.LayoutInflater.from(context).inflate(activeFlipperLayout, flipperContainer, true)
+                    flipperContainer.tag = activeFlipperLayout
+                }
+                (flipperContainer.getChildAt(0) as? android.widget.ViewFlipper)?.apply {
                     scaleX = 1f
                     scaleY = 1f
                     visibility = View.VISIBLE
                     if (!isFlipping) startFlipping()
-                } else {
-                    if (isFlipping) stopFlipping()
-                    visibility = View.GONE
                 }
             }
         }
-        bindFlipper(R.id.vf_scene_womens, useWomensFlipper)
-        bindFlipper(R.id.vf_scene_vn_women, useVnWomenFlipper)
-        bindFlipper(R.id.vf_scene_fathers, useFathersFlipper)
-        bindFlipper(R.id.vf_scene_teachers, useTeachersFlipper)
-        bindFlipper(R.id.vf_scene_than_tai, useThanTaiFlipper)
-        bindFlipper(R.id.vf_scene_doan_ngo, useDoanNgoFlipper)
         root.findViewById<View>(R.id.pb_scene_petals)?.visibility = vis(scene.petals)
         root.findViewById<View>(R.id.pb_scene_fire)?.visibility = vis(scene.fire)
         root.findViewById<View>(R.id.pb_scene_clean)?.visibility = vis(scene.clean)
@@ -783,6 +809,17 @@ object WidgetPreviewHelper {
             val v = root.findViewById<View>(id)
             if (v is android.widget.ViewFlipper && v.isFlipping) v.stopFlipping()
             v?.visibility = View.GONE
+        }
+        root.findViewById<android.widget.FrameLayout>(R.id.frame_clouds_stage)?.apply {
+            removeAllViews()
+            tag = 0
+        }
+        root.findViewById<android.widget.FrameLayout>(R.id.container_scene_flipper)?.apply {
+            for (i in 0 until childCount) {
+                (getChildAt(i) as? android.widget.ViewFlipper)?.stopFlipping()
+            }
+            removeAllViews()
+            tag = 0
         }
         root.findViewById<View>(R.id.pb_lunar_water_lily)?.visibility = View.GONE
         root.findViewById<View>(R.id.pb_lunar_water_lily_rtl)?.visibility = View.GONE

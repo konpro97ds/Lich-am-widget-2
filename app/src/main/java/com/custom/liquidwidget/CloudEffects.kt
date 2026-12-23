@@ -111,4 +111,44 @@ object CloudEffects {
             }
         }
     }
+
+    fun activeLayoutRes(spec: Spec): Int = when (spec.density) {
+        Density.NONE -> 0
+        Density.FEW -> when (spec.dir) {
+            Dir.E_TO_W -> when (spec.speed) {
+                Speed.SLOW -> R.layout.w_cloud_few_ew_slow
+                Speed.MID -> R.layout.w_cloud_few_ew_mid
+                Speed.FAST -> R.layout.w_cloud_few_ew_fast
+            }
+            Dir.W_TO_E -> when (spec.speed) {
+                Speed.SLOW -> R.layout.w_cloud_few_we_slow
+                Speed.MID -> R.layout.w_cloud_few_we_mid
+                Speed.FAST -> R.layout.w_cloud_few_we_fast
+            }
+        }
+        Density.MANY -> when (spec.dir) {
+            Dir.E_TO_W -> when (spec.speed) {
+                Speed.SLOW -> R.layout.w_cloud_many_ew_slow
+                Speed.MID -> R.layout.w_cloud_many_ew_mid
+                Speed.FAST -> R.layout.w_cloud_many_ew_fast
+            }
+            Dir.W_TO_E -> when (spec.speed) {
+                Speed.SLOW -> R.layout.w_cloud_many_we_slow
+                Speed.MID -> R.layout.w_cloud_many_we_mid
+                Speed.FAST -> R.layout.w_cloud_many_we_fast
+            }
+        }
+        Density.RAIN -> when (spec.dir) {
+            Dir.E_TO_W -> when (spec.speed) {
+                Speed.SLOW -> R.layout.w_cloud_rain_ew_slow
+                Speed.MID -> R.layout.w_cloud_rain_ew_mid
+                Speed.FAST -> R.layout.w_cloud_rain_ew_fast
+            }
+            Dir.W_TO_E -> when (spec.speed) {
+                Speed.SLOW -> R.layout.w_cloud_rain_we_slow
+                Speed.MID -> R.layout.w_cloud_rain_we_mid
+                Speed.FAST -> R.layout.w_cloud_rain_we_fast
+            }
+        }
+    }
 }

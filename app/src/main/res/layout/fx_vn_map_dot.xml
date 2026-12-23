@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProgressBar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pb_vn_map_dot"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_gravity="top|start"
+    android:indeterminate="true"
+    android:indeterminateDrawable="@drawable/anim_vn_map_dot_pulse"
+    android:indeterminateOnly="true"
+    android:maxHeight="48dp"
+    android:maxWidth="48dp"
+    android:minHeight="48dp"
+    android:minWidth="48dp" />

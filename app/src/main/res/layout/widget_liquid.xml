@@ -72,28 +72,7 @@
         <FrameLayout
             android:id="@+id/frame_clouds_stage"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-            <ProgressBar android:id="@+id/pb_cloud_few_ew_slow" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_few_ew_slow" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_few_ew_mid" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_few_ew_mid" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_few_ew_fast" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_few_ew_fast" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_few_we_slow" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_few_we_slow" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_few_we_mid" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_few_we_mid" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_few_we_fast" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_few_we_fast" android:visibility="gone" />
-
-            <ProgressBar android:id="@+id/pb_cloud_many_ew_slow" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_many_ew_slow" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_many_ew_mid" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_many_ew_mid" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_many_ew_fast" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_many_ew_fast" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_many_we_slow" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_many_we_slow" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_many_we_mid" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_many_we_mid" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_many_we_fast" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_many_we_fast" android:visibility="gone" />
-
-            <ProgressBar android:id="@+id/pb_cloud_rain_ew_slow" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_rain_ew_slow" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_rain_ew_mid" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_rain_ew_mid" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_rain_ew_fast" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_rain_ew_fast" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_rain_we_slow" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_rain_we_slow" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_rain_we_mid" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_rain_we_mid" android:visibility="gone" />
-            <ProgressBar android:id="@+id/pb_cloud_rain_we_fast" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="false" android:indeterminateDrawable="@drawable/anim_cloud_rain_we_fast" android:visibility="gone" />
-        </FrameLayout>
+            android:layout_height="match_parent" />
 
         <!-- Tầng 3a: Nền SỰ KIỆN / LỄ HỘI nằm TRÊN mây để vào ngày sự kiện mây luôn trôi phía sau nền -->
         <ImageView
@@ -166,59 +145,11 @@
                 android:indeterminateDrawable="@drawable/anim_scene_flag_29"
                 android:visibility="gone" />
 
-            <!-- Hoa nền thật 8/3 đung đưa dịu dàng bằng ViewFlipper (0 byte Binder) -->
-            <ViewFlipper
-                android:id="@+id/vf_scene_womens"
+            <!-- Sân khấu ViewFlipper (nạp động theo ngày lễ qua RemoteViews.addView để tiết kiệm ~46MB RAM launcher) -->
+            <FrameLayout
+                android:id="@+id/container_scene_flipper"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoStart="false"
-                android:flipInterval="450"
-                android:visibility="gone">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f0" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f1" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f2" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f3" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f4" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f5" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f6" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/womens_83_f7" />
-            </ViewFlipper>
-
-            <!-- Tóc, tà áo dài & vải quần thật 20/10 chuyển động mượt dưới lớp số năm động (iv_scene_stage) -->
-            <ViewFlipper
-                android:id="@+id/vf_scene_vn_women"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoStart="false"
-                android:flipInterval="420"
-                android:visibility="gone">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f0" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f1" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f2" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f3" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f4" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f5" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f6" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/vn_women_f7" />
-            </ViewFlipper>
-
-            <!-- Tóc cha & bé thật 21/6 đung đưa tự nhiên bằng ViewFlipper (0 byte Binder) -->
-            <ViewFlipper
-                android:id="@+id/vf_scene_fathers"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoStart="false"
-                android:flipInterval="270"
-                android:visibility="gone">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f0" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f1" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f2" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f3" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f4" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f5" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f6" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/fathers_day_f7" />
-            </ViewFlipper>
+                android:layout_height="match_parent" />
 
             <ImageView
                 android:id="@+id/iv_scene_stage"
@@ -226,28 +157,6 @@
                 android:layout_height="match_parent"
                 android:scaleType="fitCenter"
                 android:visibility="gone" />
-
-            <!-- Sách mở & hoa hồng thật 20/11 trên nền bảng xanh full liền mạch, chuyển động chậm rãi mượt mà bằng ViewFlipper -->
-            <ViewFlipper
-                android:id="@+id/vf_scene_teachers"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoStart="false"
-                android:flipInterval="540"
-                android:visibility="gone">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f0" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f1" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f2" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f3" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f4" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f5" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f6" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f7" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f8" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f9" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f10" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/teachers_book_f11" />
-            </ViewFlipper>
 
             <ProgressBar
                 android:id="@+id/pb_scene_petals"
@@ -389,17 +298,7 @@
                 android:indeterminateDrawable="@drawable/anim_scene_vu_lan"
                 android:visibility="gone" />
 
-            <!-- Ông Thần Tài hoạt hình GIF mượt bằng ViewFlipper (0 byte Binder) phía dưới hiệu ứng vàng rơi -->
-            <ViewFlipper
-                android:id="@+id/vf_scene_than_tai"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoStart="false"
-                android:flipInterval="420"
-                android:visibility="gone">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/than_tai_f0" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/than_tai_f1" />
-            </ViewFlipper>
+
 
             <ProgressBar
                 android:id="@+id/pb_scene_than_tai"
@@ -411,23 +310,7 @@
                 android:indeterminateDrawable="@drawable/anim_scene_than_tai"
                 android:visibility="gone" />
 
-            <!-- Nền Tết Đoan Ngọ 5/5 ÂL với làn khói bay mượt bằng ViewFlipper (0 byte Binder) -->
-            <ViewFlipper
-                android:id="@+id/vf_scene_doan_ngo"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:autoStart="false"
-                android:flipInterval="280"
-                android:visibility="gone">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f0" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f1" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f2" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f3" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f4" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f5" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f6" />
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/doan_ngo_f7" />
-            </ViewFlipper>
+
 
             <ProgressBar
                 android:id="@+id/pb_scene_doan_ngo"

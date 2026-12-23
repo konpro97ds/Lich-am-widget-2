@@ -41,21 +41,29 @@ object DevicePerfProfile {
         if (isLowEnd(context)) 5 * 1024 * 1024 else 10 * 1024 * 1024
 
     fun maxGlassHeightPx(context: Context, powerMode: String = "AUTO"): Int =
-        if (shouldThrottle(context, powerMode)) 220 else 280
+        if (shouldThrottle(context, powerMode)) 180 else 224
+
+    fun maxArtHeightPx(context: Context, powerMode: String = "AUTO"): Int =
+        if (shouldThrottle(context, powerMode)) 192 else 248
+
+    fun maxCustomBgWidthPx(context: Context, widgetWidthDp: Int, powerMode: String = "AUTO"): Int {
+        val scaled = (widgetWidthDp * if (shouldThrottle(context, powerMode)) 1.25f else 1.45f).toInt()
+        return if (shouldThrottle(context, powerMode)) scaled.coerceIn(280, 420) else scaled.coerceIn(360, 540)
+    }
 
     fun maxSkylineWidthPx(context: Context, baseWidthDp: Int, powerMode: String = "AUTO"): Int {
-        val scaled = (baseWidthDp * if (shouldThrottle(context, powerMode)) 1.5f else 1.8f).toInt()
-        return if (shouldThrottle(context, powerMode)) scaled.coerceIn(360, 520) else scaled.coerceIn(420, 720)
+        val scaled = (baseWidthDp * if (shouldThrottle(context, powerMode)) 1.3f else 1.55f).toInt()
+        return if (shouldThrottle(context, powerMode)) scaled.coerceIn(360, 460) else scaled.coerceIn(380, 560)
     }
 
     fun maxSkylineHeightPx(context: Context, powerMode: String = "AUTO"): Int =
-        if (shouldThrottle(context, powerMode)) 112 else 144
+        if (shouldThrottle(context, powerMode)) 96 else 120
 
     fun lunarStripSize(context: Context, powerMode: String = "AUTO"): Pair<Int, Int> =
-        if (shouldThrottle(context, powerMode)) 420 to 72 else 540 to 90
+        if (shouldThrottle(context, powerMode)) 360 to 64 else 460 to 78
 
     fun snowCapSize(context: Context, powerMode: String = "AUTO"): Pair<Int, Int> =
-        if (shouldThrottle(context, powerMode)) 420 to 56 else 540 to 72
+        if (shouldThrottle(context, powerMode)) 360 to 48 else 460 to 62
 
     fun allowGlassShimmer(context: Context, powerMode: String = "AUTO"): Boolean =
         powerMode == "ALWAYS_ON" || (!isLowEnd(context) && !isPowerSave(context) && powerMode != "SAVER")

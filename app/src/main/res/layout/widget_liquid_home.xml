@@ -1,0 +1,935 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:padding="4dp">
+
+    <!-- 1. Lớp nền Kính Lỏng thuần túy -->
+    <ImageView
+        android:id="@+id/iv_glass_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_liquid_glass" />
+
+    <!-- 2. Khung cắt bo góc 4 cạnh khớp tuyệt đối viền nền kính lỏng.
+         Tất cả hiệu ứng được thay bằng ô trống và chỉ nạp động khi đang bật qua WidgetFx.kt -->
+    <FrameLayout
+        android:id="@+id/frame_effects_clip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_glass_clip_mask"
+        android:clipChildren="true"
+        android:clipToOutline="true"
+        android:clipToPadding="true">
+
+        <ImageView
+            android:id="@+id/iv_custom_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/slot_fx_sky_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/iv_weather_art"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY" />
+
+        <FrameLayout
+            android:id="@+id/frame_sun"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/frame_clouds_stage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/iv_event_art_fg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/slot_fx_event_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/iv_weather_decor"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/frame_scene_stage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <FrameLayout
+                android:id="@+id/slot_scene_flag_29"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <FrameLayout
+                android:id="@+id/container_scene_flipper"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iv_scene_stage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
+            <FrameLayout
+                android:id="@+id/slot_scene_fx"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/slot_fx_fg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/frame_city_skyline"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_gravity="bottom"
+            android:clipChildren="true"
+            android:clipToPadding="true">
+
+            <ImageView
+                android:id="@+id/iv_city_skyline"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitXY" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/frame_vn_map_dot"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false" />
+    </FrameLayout>
+
+    <!-- 3. Nội dung chính -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="true"
+        android:clipToPadding="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="11dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="9dp">
+
+        <LinearLayout
+            android:id="@+id/ll_top_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="38dp"
+            android:gravity="top"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_greeting"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:shadowColor="#B3000000"
+                android:shadowDx="1"
+                android:shadowDy="1.5"
+                android:shadowRadius="4"
+                android:text="Chào buổi sáng ⚙"
+                android:textColor="#FFFFFF"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_top_weather"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_glass_pill"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:maxWidth="148dp"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="3dp"
+                android:shadowColor="#B3000000"
+                android:shadowDx="1"
+                android:shadowDy="1.5"
+                android:shadowRadius="3"
+                android:text="⛅ 28°"
+                android:textColor="#FFFFFF"
+                android:textSize="10.5sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_quote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="34dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:shadowColor="#B3000000"
+            android:shadowDx="1"
+            android:shadowDy="1.5"
+            android:shadowRadius="3.5"
+            android:textColor="#E2E8F0"
+            android:textSize="10.5sp"
+            android:textStyle="italic"
+            android:visibility="gone" />
+
+        <!-- CHẾ ĐỘ 0: Giờ bên Trái -->
+        <LinearLayout
+            android:id="@+id/layout_header_left"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.45"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/slot_clock_top_l"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:clipToPadding="false" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/zone_clock_left"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clipChildren="false"
+                            android:clipToPadding="false">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <FrameLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false">
+
+                                    <TextClock
+                                        android:id="@+id/tc_hour_shadow"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="HH"
+                                        android:format24Hour="HH"
+                                        android:gravity="center"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#B3000000"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold"
+                                        android:translationX="1.4dp"
+                                        android:translationY="1.8dp" />
+
+                                    <TextClock
+                                        android:id="@+id/tc_hour"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="HH"
+                                        android:format24Hour="HH"
+                                        android:gravity="center"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#FFFFFF"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold" />
+                                </FrameLayout>
+
+                                <ProgressBar
+                                    android:id="@+id/pb_colon"
+                                    android:layout_width="14dp"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginHorizontal="2dp"
+                                    android:indeterminate="true"
+                                    android:indeterminateDrawable="@drawable/anim_colon_pulse"
+                                    android:indeterminateOnly="true" />
+
+                                <ImageView
+                                    android:id="@+id/iv_colon"
+                                    android:layout_width="14dp"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center"
+                                    android:layout_marginHorizontal="2dp"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/ic_colon_solid"
+                                    android:visibility="gone" />
+
+                                <FrameLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false">
+
+                                    <TextClock
+                                        android:id="@+id/tc_minute_shadow"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="mm"
+                                        android:format24Hour="mm"
+                                        android:gravity="center"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#B3000000"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold"
+                                        android:translationX="1.4dp"
+                                        android:translationY="1.8dp" />
+
+                                    <TextClock
+                                        android:id="@+id/tc_minute"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="mm"
+                                        android:format24Hour="mm"
+                                        android:gravity="center"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#FFFFFF"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold" />
+                                </FrameLayout>
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:id="@+id/slot_clock_overlay_l"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/slot_clock_zzz_l"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/zone_calendar_left"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/iv_solar_custom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:scaleType="fitStart" />
+
+                    <ImageView
+                        android:id="@+id/iv_lunar_custom"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:adjustViewBounds="true"
+                        android:scaleType="fitStart" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/zone_weather_right"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.95"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/iv_temp_custom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitEnd" />
+
+                <TextView
+                    android:id="@+id/tv_weather_desc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Đang tải..."
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_city"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏙️ TP. Hồ Chí Minh"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tv_temp_range"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="↑--° ↓--°"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- CHẾ ĐỘ 1: Giờ Căn Giữa -->
+        <LinearLayout
+            android:id="@+id/layout_header_center"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/slot_clock_top_c"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false">
+
+                    <FrameLayout
+                        android:id="@+id/zone_clock_center"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:clipChildren="false"
+                        android:clipToPadding="false">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:clipChildren="false"
+                                android:clipToPadding="false">
+
+                                <TextClock
+                                    android:id="@+id/tc_hour_shadow_c"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:format12Hour="HH"
+                                    android:format24Hour="HH"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:textColor="#B3000000"
+                                    android:textSize="46sp"
+                                    android:textStyle="bold"
+                                    android:translationX="1.4dp"
+                                    android:translationY="1.8dp" />
+
+                                <TextClock
+                                    android:id="@+id/tc_hour_c"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:format12Hour="HH"
+                                    android:format24Hour="HH"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="46sp"
+                                    android:textStyle="bold" />
+                            </FrameLayout>
+
+                            <ProgressBar
+                                android:id="@+id/pb_colon_c"
+                                android:layout_width="14dp"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:layout_marginHorizontal="2dp"
+                                android:indeterminate="true"
+                                android:indeterminateDrawable="@drawable/anim_colon_pulse"
+                                android:indeterminateOnly="true" />
+
+                            <ImageView
+                                android:id="@+id/iv_colon_c"
+                                android:layout_width="14dp"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:layout_marginHorizontal="2dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_colon_solid"
+                                android:visibility="gone" />
+
+                            <FrameLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:clipChildren="false"
+                                android:clipToPadding="false">
+
+                                <TextClock
+                                    android:id="@+id/tc_minute_shadow_c"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:format12Hour="mm"
+                                    android:format24Hour="mm"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:textColor="#B3000000"
+                                    android:textSize="46sp"
+                                    android:textStyle="bold"
+                                    android:translationX="1.4dp"
+                                    android:translationY="1.8dp" />
+
+                                <TextClock
+                                    android:id="@+id/tc_minute_c"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:format12Hour="mm"
+                                    android:format24Hour="mm"
+                                    android:gravity="center"
+                                    android:includeFontPadding="false"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="46sp"
+                                    android:textStyle="bold" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:id="@+id/slot_clock_overlay_c"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/slot_clock_zzz_c"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginEnd="-36dp"
+                        android:layout_marginTop="-4dp" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_sub_center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <!-- CHẾ ĐỘ 2: Giờ bên Phải -->
+        <LinearLayout
+            android:id="@+id/layout_header_right"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/zone_info_left_in_right_mode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.35"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_weather_left_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_solar_left_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11.5sp" />
+
+                <TextView
+                    android:id="@+id/tv_lunar_left_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFD54F"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.05"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:id="@+id/slot_clock_top_r"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:clipToPadding="false" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/zone_clock_right"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clipChildren="false"
+                            android:clipToPadding="false">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <FrameLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false">
+
+                                    <TextClock
+                                        android:id="@+id/tc_hour_shadow_r"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="HH"
+                                        android:format24Hour="HH"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#B3000000"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold"
+                                        android:translationX="1.4dp"
+                                        android:translationY="1.8dp" />
+
+                                    <TextClock
+                                        android:id="@+id/tc_hour_r"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="HH"
+                                        android:format24Hour="HH"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#FFFFFF"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold" />
+                                </FrameLayout>
+
+                                <ProgressBar
+                                    android:id="@+id/pb_colon_r"
+                                    android:layout_width="14dp"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_marginHorizontal="2dp"
+                                    android:indeterminate="true"
+                                    android:indeterminateDrawable="@drawable/anim_colon_pulse"
+                                    android:indeterminateOnly="true" />
+
+                                <ImageView
+                                    android:id="@+id/iv_colon_r"
+                                    android:layout_width="14dp"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_marginHorizontal="2dp"
+                                    android:scaleType="fitCenter"
+                                    android:src="@drawable/ic_colon_solid"
+                                    android:visibility="gone" />
+
+                                <FrameLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:clipChildren="false"
+                                    android:clipToPadding="false">
+
+                                    <TextClock
+                                        android:id="@+id/tc_minute_shadow_r"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="mm"
+                                        android:format24Hour="mm"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#B3000000"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold"
+                                        android:translationX="1.4dp"
+                                        android:translationY="1.8dp" />
+
+                                    <TextClock
+                                        android:id="@+id/tc_minute_r"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:format12Hour="mm"
+                                        android:format24Hour="mm"
+                                        android:includeFontPadding="false"
+                                        android:textColor="#FFFFFF"
+                                        android:textSize="46sp"
+                                        android:textStyle="bold" />
+                                </FrameLayout>
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:id="@+id/slot_clock_overlay_r"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/slot_clock_zzz_r"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_range_right_r"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Thông tin Pin -->
+        <LinearLayout
+            android:id="@+id/zone_battery_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginBottom="3dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/bg_glass_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="7dp"
+            android:paddingVertical="2dp"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:id="@+id/slot_battery_charging"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/tv_battery_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="🔋 Pin 100% · 30°C"
+                android:textColor="#E2E8F0"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/slot_week_rain_splash"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="-28dp" />
+
+        <!-- DẢI LỊCH TUẦN T2 -> CN -->
+        <FrameLayout
+            android:id="@+id/frame_week_calendar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2dp"
+            android:clipChildren="true"
+            android:clipToPadding="true">
+
+            <ImageView
+                android:id="@+id/iv_lunar_strip_bg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:visibility="gone" />
+
+            <FrameLayout
+                android:id="@+id/slot_lunar_water_lily"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:id="@+id/zone_week_calendar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_pill"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="2dp"
+                android:paddingVertical="2dp">
+
+                <TextView android:id="@+id/day_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="0.5dp" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:minHeight="32dp" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="0.5dp" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:minHeight="32dp" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="0.5dp" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:minHeight="32dp" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="0.5dp" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:minHeight="32dp" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="0.5dp" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:minHeight="32dp" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="0.5dp" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:minHeight="32dp" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+                <TextView android:id="@+id/day_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="0.5dp" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.92" android:maxLines="3" android:minHeight="32dp" android:paddingVertical="1.5dp" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textSize="10sp" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/slot_tet_strip_fx"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/iv_lunar_snow_cap"
+                android:layout_width="match_parent"
+                android:layout_height="26dp"
+                android:layout_gravity="top"
+                android:layout_marginTop="-3dp"
+                android:scaleType="fitXY"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- DẢI DỰ BÁO THỜI TIẾT 7 NGÀY TỚI -->
+        <LinearLayout
+            android:id="@+id/zone_forecast_strip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:layout_marginHorizontal="2dp"
+            android:layout_marginTop="3dp"
+            android:background="@drawable/bg_recessed_strip_dark"
+            android:gravity="center_vertical"
+            android:minHeight="34dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="2dp"
+            android:paddingVertical="2dp">
+
+            <TextView android:id="@+id/fc_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+            <TextView android:id="@+id/fc_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:ellipsize="end" android:gravity="center" android:includeFontPadding="false" android:lineSpacingMultiplier="0.90" android:maxLines="4" android:shadowColor="#B3000000" android:shadowDx="1" android:shadowDy="1.2" android:shadowRadius="3" android:textColor="#FFFFFF" android:textSize="9sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Nút cập nhật thời tiết -->
+    <FrameLayout
+        android:id="@+id/frame_refresh_btn"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="13dp"
+        android:layout_marginTop="11dp"
+        android:background="@drawable/bg_glass_pill">
+
+        <TextView
+            android:id="@+id/tv_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="↻"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/pb_refresh_spin"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/anim_refresh_spin"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+    </FrameLayout>
+</FrameLayout>

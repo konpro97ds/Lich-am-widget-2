@@ -639,7 +639,7 @@ class WidgetPreviewSmokeTest {
             ctx, root,
             WidgetPreviewConfig(enableEffects = true, animate = false, testEffectMode = "DOAN_NGO")
         )
-        assertEquals(View.GONE, root.findViewById<View>(R.id.vf_scene_doan_ngo).visibility)
+        assertTrue("Expected Đoan Ngọ flipper cleared when paused", root.findViewById<View>(R.id.vf_scene_doan_ngo)?.visibility != View.VISIBLE)
         assertEquals(View.VISIBLE, root.findViewById<View>(R.id.iv_scene_stage).visibility)
 
         // 3. Normal weather days keep art behind clouds in iv_weather_art
@@ -934,6 +934,8 @@ class WidgetPreviewSmokeTest {
         prefs.edit().clear().apply()
         val inflater = android.view.LayoutInflater.from(ctx)
         val root = inflater.inflate(R.layout.widget_liquid, FrameLayout(ctx), false)
+        assertEquals(0, root.findViewById<ViewGroup>(R.id.container_scene_flipper).childCount)
+        assertEquals(0, root.findViewById<ViewGroup>(R.id.frame_clouds_stage).childCount)
 
         // 1. Compact widget preserves lunar dates on day_0..day_6 and scales font size down cleanly
         WidgetPreviewHelper.renderPreview(
@@ -979,14 +981,30 @@ class WidgetPreviewSmokeTest {
             android.graphics.Color.alpha(sky.getPixel(sky.width / 2, (sky.height * 0.90f).toInt())) > 100
         )
 
-        // 3. ViewFlippers do not auto-start in XML, and only active layout's colon ProgressBar is visible
-        for (vfId in intArrayOf(
-            R.id.vf_scene_womens, R.id.vf_scene_vn_women, R.id.vf_scene_fathers,
-            R.id.vf_scene_teachers, R.id.vf_scene_than_tai, R.id.vf_scene_doan_ngo
-        )) {
-            val vf = root.findViewById<android.widget.ViewFlipper>(vfId)
+        // 3. Lazy ViewFlipper & Cloud containers only hold at most 1 active child after rendering
+        assertEquals(0, root.findViewById<ViewGroup>(R.id.container_scene_flipper).childCount)
+        assertTrue(root.findViewById<ViewGroup>(R.id.frame_clouds_stage).childCount <= 1)
+        val flipperPairs = listOf(
+            R.layout.widget_flipper_womens to R.id.vf_scene_womens,
+            R.layout.widget_flipper_vn_women to R.id.vf_scene_vn_women,
+            R.layout.widget_flipper_fathers to R.id.vf_scene_fathers,
+            R.layout.widget_flipper_teachers to R.id.vf_scene_teachers,
+            R.layout.widget_flipper_than_tai to R.id.vf_scene_than_tai,
+            R.layout.widget_flipper_doan_ngo to R.id.vf_scene_doan_ngo
+        )
+        for ((layoutRes, vfId) in flipperPairs) {
+            val vf = inflater.inflate(layoutRes, FrameLayout(ctx), false).findViewById<android.widget.ViewFlipper>(vfId)
+            assertNotNull("Expected ViewFlipper in $layoutRes", vf)
             assertTrue("ViewFlipper should not autoStart to prevent launcher lag", !vf.isAutoStart)
         }
+        val bigBmp = android.graphics.Bitmap.createBitmap(800, 400, android.graphics.Bitmap.Config.ARGB_8888)
+        bigBmp.eraseColor(android.graphics.Color.BLUE)
+        val maxH = DevicePerfProfile.maxArtHeightPx(ctx, "AUTO")
+        val remoteCompact = WidgetArtRenderer.downscaleAndClipForRemoteViews(bigBmp, maxH, "test_compact_key")
+        assertTrue("Expected compact remote bitmap height <= $maxH", remoteCompact.height <= maxH)
+        assertEquals(0, android.graphics.Color.alpha(remoteCompact.getPixel(0, 0)))
+        assertTrue("Expected remoteArtCache hit on identical key", WidgetArtRenderer.downscaleAndClipForRemoteViews(bigBmp, maxH, "test_compact_key") === remoteCompact)
+        bigBmp.recycle()
         WidgetPreviewHelper.renderPreview(
             ctx, root,
             WidgetPreviewConfig(layoutMode = 1, clockColon = "BLINK", animate = false)
@@ -1041,5 +1059,119 @@ class WidgetPreviewSmokeTest {
             WidgetPreviewConfig(previewWidthDp = 320, previewHeightDp = 220, enableEffects = true, animate = true, alwaysAnimateVnMapDot = true)
         )
         assertEquals(View.GONE, root.findViewById<View>(R.id.pb_vn_map_dot).visibility)
+    }
+
+    @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+    @Test
+    fun homeWidgetZeroDormantEffectsAndDynamicWidgetFxWork() {
+        val ctx = ApplicationProvider.getApplicationContext<Application>()
+        val inflater = android.view.LayoutInflater.from(ctx)
+        val homeRoot = inflater.inflate(R.layout.widget_liquid_home, FrameLayout(ctx), false)
+
+        // 1. All dynamic effect slots in widget_liquid_home start empty (0 dormant ProgressBars)
+        val slotIds = intArrayOf(
+            R.id.slot_fx_sky_bg,
+            R.id.frame_sun,
+            R.id.frame_clouds_stage,
+            R.id.slot_fx_event_bg,
+            R.id.slot_scene_flag_29,
+            R.id.container_scene_flipper,
+            R.id.slot_scene_fx,
+            R.id.slot_fx_fg,
+            R.id.frame_vn_map_dot,
+            R.id.slot_clock_top_l,
+            R.id.slot_clock_top_c,
+            R.id.slot_clock_top_r,
+            R.id.slot_clock_overlay_l,
+            R.id.slot_clock_overlay_c,
+            R.id.slot_clock_overlay_r,
+            R.id.slot_clock_zzz_l,
+            R.id.slot_clock_zzz_c,
+            R.id.slot_clock_zzz_r,
+            R.id.slot_battery_charging,
+            R.id.slot_week_rain_splash,
+            R.id.slot_lunar_water_lily,
+            R.id.slot_tet_strip_fx
+        )
+        for (slotId in slotIds) {
+            assertEquals("Expected empty slot for id=$slotId", 0, homeRoot.findViewById<ViewGroup>(slotId).childCount)
+        }
+        assertNotNull(homeRoot.findViewById<View>(R.id.pb_colon))
+        assertNotNull(homeRoot.findViewById<View>(R.id.pb_refresh_spin))
+
+        // 2. When animate = true with active rain + center clock + GPS dot, ONLY matching slots are populated
+        val rvActive = android.widget.RemoteViews(ctx.packageName, R.layout.widget_liquid_home)
+        WidgetFx.applyHomeEffects(
+            views = rvActive,
+            packageName = ctx.packageName,
+            spec = WidgetFx.Spec(
+                animate = true,
+                layoutMode = 1,
+                activeCloudLayout = R.layout.w_cloud_rain_we_mid,
+                showMoonStars = false,
+                showSun = false,
+                showMidAutumn = false,
+                showXmas = false,
+                showRain = true,
+                showThunder = false,
+                showShimmer = true,
+                showFreeze = false,
+                showHeatMelt = false,
+                showSleepZzz = true,
+                showVnMapDot = true,
+                showBatteryCharging = true,
+                showLunarWaterLily = true,
+                isWestWind = true,
+                scene = SceneEffects.State(),
+                activeFlipperLayout = 0
+            )
+        )
+        val appliedActive = rvActive.apply(ctx, FrameLayout(ctx))
+        assertEquals(0, appliedActive.findViewById<ViewGroup>(R.id.slot_fx_sky_bg).childCount)
+        assertEquals(1, appliedActive.findViewById<ViewGroup>(R.id.frame_clouds_stage).childCount)
+        assertEquals(2, appliedActive.findViewById<ViewGroup>(R.id.slot_fx_fg).childCount) // shimmer + rain
+        assertEquals(1, appliedActive.findViewById<ViewGroup>(R.id.frame_vn_map_dot).childCount)
+        assertNotNull(appliedActive.findViewById<View>(R.id.pb_vn_map_dot))
+        assertEquals(0, appliedActive.findViewById<ViewGroup>(R.id.slot_clock_top_l).childCount)
+        assertEquals(1, appliedActive.findViewById<ViewGroup>(R.id.slot_clock_top_c).childCount)
+        assertEquals(0, appliedActive.findViewById<ViewGroup>(R.id.slot_clock_top_r).childCount)
+        assertEquals(1, appliedActive.findViewById<ViewGroup>(R.id.slot_clock_zzz_c).childCount)
+        assertEquals(1, appliedActive.findViewById<ViewGroup>(R.id.slot_battery_charging).childCount)
+        assertEquals(1, appliedActive.findViewById<ViewGroup>(R.id.slot_week_rain_splash).childCount)
+        assertEquals(1, appliedActive.findViewById<ViewGroup>(R.id.slot_lunar_water_lily).childCount)
+        assertEquals(0, appliedActive.findViewById<ViewGroup>(R.id.slot_tet_strip_fx).childCount)
+
+        // 3. When animate = false (SAVER / screen off), ALL effect slots stay empty while core colon stays present
+        val rvSaver = android.widget.RemoteViews(ctx.packageName, R.layout.widget_liquid_home)
+        WidgetFx.applyHomeEffects(
+            views = rvSaver,
+            packageName = ctx.packageName,
+            spec = WidgetFx.Spec(
+                animate = false,
+                layoutMode = 0,
+                activeCloudLayout = R.layout.w_cloud_rain_we_mid,
+                showMoonStars = true,
+                showSun = true,
+                showMidAutumn = true,
+                showXmas = true,
+                showRain = true,
+                showThunder = true,
+                showShimmer = true,
+                showFreeze = true,
+                showHeatMelt = true,
+                showSleepZzz = true,
+                showVnMapDot = true,
+                showBatteryCharging = true,
+                showLunarWaterLily = true,
+                isWestWind = true,
+                scene = SceneEffects.State(tetDecor = true, fireworks = true, lights = true, hangings = true, corners = true),
+                activeFlipperLayout = R.layout.widget_flipper_womens
+            )
+        )
+        val appliedSaver = rvSaver.apply(ctx, FrameLayout(ctx))
+        for (slotId in slotIds) {
+            assertEquals("Expected empty slot when animate=false for id=$slotId", 0, appliedSaver.findViewById<ViewGroup>(slotId).childCount)
+        }
+        assertNotNull(appliedSaver.findViewById<View>(R.id.pb_colon))
     }
 }

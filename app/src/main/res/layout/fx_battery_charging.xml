@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProgressBar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pb_battery_charging"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="14dp"
+    android:layout_height="14dp"
+    android:layout_marginEnd="4dp"
+    android:indeterminate="true"
+    android:indeterminateDrawable="@drawable/anim_battery_charging"
+    android:indeterminateOnly="true" />

@@ -22,7 +22,7 @@ class LichAmApp : Application() {
         if (!PowerPolicy.isScreenOff && prefs.getString("power_mode", "AUTO") == "ALWAYS_ON") {
             return@Runnable
         }
-        WidgetUpdater.updateAll(this)
+        LiquidWidgetProvider.refreshAllIfStateChanged(this)
     }
 
     override fun onCreate() {
@@ -45,18 +45,16 @@ class LichAmApp : Application() {
                     Intent.ACTION_SCREEN_OFF -> {
                         PowerPolicy.isScreenOff = true
                         LiquidWidgetProvider.cancelPeriodicRefresh(this@LichAmApp)
-                        WidgetUpdater.updateAll(this@LichAmApp)
+                        LiquidWidgetProvider.refreshAllIfStateChanged(this@LichAmApp)
                     }
                     Intent.ACTION_SCREEN_ON,
                     Intent.ACTION_USER_PRESENT -> {
+                        // LiquidWidgetProvider tự xử lý ACTION_SCREEN_ON / ACTION_USER_PRESENT qua Manifest;
+                        // không gọi WidgetUpdater.updateAll lần 2 để tránh giật lag Launcher khi mở khoá.
                         PowerPolicy.isScreenOff = false
-                        handler.postDelayed({
-                            WidgetUpdater.updateAll(this@LichAmApp)
-                            LiquidWidgetProvider.schedulePeriodicRefresh(this@LichAmApp)
-                        }, 350)
                     }
                     else -> {
-                        handler.postDelayed(refresh, 600)
+                        handler.postDelayed(refresh, 1200)
                     }
                 }
             }

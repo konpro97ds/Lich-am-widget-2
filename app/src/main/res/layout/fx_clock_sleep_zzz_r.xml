@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProgressBar xmlns:android="http://schemas.android.com/apk/res/android"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="34dp"
+    android:layout_height="26dp"
+    android:layout_marginStart="2dp"
+    android:layout_marginTop="2dp"
+    android:indeterminate="true"
+    android:indeterminateDrawable="@drawable/anim_clock_sleep_zzz" />

@@ -49,7 +49,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     PowerPolicy.isAppForeground = true
                     cancelPeriodicRefresh(context)
                 }
-                for (id in ids) updateAppWidget(context, manager, id)
+                if (ids.isNotEmpty()) refreshAllIfStateChanged(context)
             }
             "com.custom.liquidwidget.UNFREEZE_ANIMATIONS",
             "com.custom.liquidwidget.PLAY_EFFECT",
@@ -64,18 +64,31 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     // Màn hình đang tắt -> bỏ qua hoàn toàn để không hao pin / nóng máy
                     return
                 }
-                if (intent.action == Intent.ACTION_SCREEN_ON) {
-                    PowerPolicy.isScreenOff = false
-                    lastUnlockUpdateMs = System.currentTimeMillis()
+                if (intent.action == "com.custom.liquidwidget.UNFREEZE_ANIMATIONS") {
+                    PowerPolicy.isAppForeground = false
                 }
-                if (intent.action == Intent.ACTION_USER_PRESENT) {
+                if (intent.action == Intent.ACTION_SCREEN_ON || intent.action == Intent.ACTION_USER_PRESENT) {
                     PowerPolicy.isScreenOff = false
+                    if (ids.isEmpty()) return
+                    val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+                    val curAnimate = PowerPolicy.animationsAllowed(context, prefs)
+                    val calNow = Calendar.getInstance()
+                    val curDayKey = calNow.get(Calendar.YEAR) * 10000 +
+                        (calNow.get(Calendar.MONTH) + 1) * 100 +
+                        calNow.get(Calendar.DAY_OF_MONTH)
                     val now = System.currentTimeMillis()
-                    // Tránh dựng lại widget 2 lần liên tiếp ngay khi bật màn hình rồi mở khóa (< 4s)
-                    if (now - lastUnlockUpdateMs < 4_000L) return
+                    // Tránh gửi lại hàng MB RemoteViews qua Binder nếu trạng thái động & ngày không đổi (TextClock tự nhảy giờ)
+                    if (lastRenderedAnimate == curAnimate &&
+                        lastRenderedDayKey == curDayKey &&
+                        (now - lastUnlockUpdateMs) < 120_000L
+                    ) {
+                        if (pm.isInteractive && !PowerPolicy.isScreenOff) {
+                            schedulePeriodicRefresh(context)
+                        }
+                        return
+                    }
                     lastUnlockUpdateMs = now
                 }
-                if (intent.action == "com.custom.liquidwidget.UNFREEZE_ANIMATIONS") PowerPolicy.isAppForeground = false
                 for (id in ids) updateAppWidget(context, manager, id)
                 ensurePeriodicWeatherSync(context)
                 if (pm.isInteractive && !PowerPolicy.isScreenOff) {
@@ -92,6 +105,14 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         newOptions: Bundle
     ) {
         super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+        val isLand = context.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        val minW = (if (isLand) newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 320) else newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320)).coerceAtLeast(180)
+        val minH = (if (isLand) newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 200) else newOptions.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 220)).coerceAtLeast(110)
+        val prev = lastWidgetBoundsMs[appWidgetId]
+        val now = System.currentTimeMillis()
+        if (prev != null && prev.first == minW && prev.second == minH && (now - prev.third) < 2_500L) {
+            return
+        }
         updateAppWidget(context, appWidgetManager, appWidgetId)
     }
 
@@ -110,6 +131,25 @@ class LiquidWidgetProvider : AppWidgetProvider() {
     companion object {
         @Volatile
         private var lastUnlockUpdateMs: Long = 0L
+        @Volatile
+        private var lastRenderedAnimate: Boolean? = null
+        @Volatile
+        private var lastRenderedDayKey: Int = -1
+        private val lastWidgetBoundsMs = java.util.concurrent.ConcurrentHashMap<Int, Triple<Int, Int, Long>>()
+
+        fun refreshAllIfStateChanged(context: Context) {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(ComponentName(context, LiquidWidgetProvider::class.java))
+            if (ids.isEmpty()) return
+            val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
+            val curAnimate = PowerPolicy.animationsAllowed(context, prefs)
+            val calNow = Calendar.getInstance()
+            val curDayKey = calNow.get(Calendar.YEAR) * 10000 +
+                (calNow.get(Calendar.MONTH) + 1) * 100 +
+                calNow.get(Calendar.DAY_OF_MONTH)
+            if (lastRenderedAnimate == curAnimate && lastRenderedDayKey == curDayKey) return
+            for (id in ids) updateAppWidget(context, manager, id)
+        }
 
         private fun buildClockPendingIntent(context: Context): PendingIntent {
             val clockPackages = listOf(
@@ -246,7 +286,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
         }
 
         fun updateAppWidget(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int) {
-            val views = RemoteViews(context.packageName, R.layout.widget_liquid)
+            val views = RemoteViews(context.packageName, R.layout.widget_liquid_home)
             val prefs = context.getSharedPreferences("widget_prefs", Context.MODE_PRIVATE)
 
             val opts = appWidgetManager.getAppWidgetOptions(appWidgetId)
@@ -320,12 +360,32 @@ class LiquidWidgetProvider : AppWidgetProvider() {
 
             val powerMode = prefs.getString("power_mode", "AUTO") ?: "AUTO"
             val lowQuality = DevicePerfProfile.shouldThrottle(context, powerMode)
-            val bgTargetW = if (lowQuality) (minW * 1.35f).toInt().coerceIn(320, 520) else (minW * 1.7f).toInt().coerceIn(420, 720)
-            val rawCustomBgBmp = BackgroundPresets.resolveBitmap(context, prefs, aspectRatio, targetW = bgTargetW)
-            val customBgBmp = rawCustomBgBmp?.let { src ->
-                val clipped = WidgetArtRenderer.clipBitmapToWidgetCorners(src)
-                if (clipped !== src) src.recycle()
-                clipped
+            val bgTargetW = DevicePerfProfile.maxCustomBgWidthPx(context, minW, powerMode)
+            val bgModePref = prefs.getString("custom_bg_mode", BackgroundPresets.MODE_DEFAULT) ?: BackgroundPresets.MODE_DEFAULT
+            val bgPresetPref = prefs.getString("custom_bg_preset", "VN_MAP_NIGHT") ?: "VN_MAP_NIGHT"
+            val bgDimPref = prefs.getInt("custom_bg_dim", 12).coerceIn(0, 80)
+            val bgGpsDotOn = prefs.getBoolean("custom_bg_gps_dot", true)
+            val aspectBucket = (aspectRatio * 20).toInt()
+            val customBgBmp = if (bgModePref == BackgroundPresets.MODE_DEFAULT) {
+                null
+            } else {
+                val galleryTag = if (bgModePref == BackgroundPresets.MODE_GALLERY) {
+                    val f = BackgroundPresets.customFile(context)
+                    "${f.lastModified()}_${f.length()}"
+                } else ""
+                val mapTag = if (bgPresetPref == "VN_MAP_NIGHT" || bgPresetPref == "VN_MAP_DAY") {
+                    val cityKey = prefs.getString("last_city", "") ?: ""
+                    "${(latPref * 100).toInt()}_${(lonPref * 100).toInt()}_$cityKey"
+                } else ""
+                val bgCacheKey = "cbg|$bgModePref|$bgPresetPref|$bgDimPref|$bgGpsDotOn|$aspectBucket|$bgTargetW|$galleryTag|$mapTag"
+                WidgetArtRenderer.getCachedRemoteBitmap(bgCacheKey) ?: BackgroundPresets.resolveBitmap(
+                    context, prefs, aspectRatio, targetW = bgTargetW
+                )?.let { src ->
+                    val clipped = WidgetArtRenderer.clipBitmapToWidgetCorners(src)
+                    if (clipped !== src) src.recycle()
+                    WidgetArtRenderer.putCachedRemoteBitmap(bgCacheKey, clipped)
+                    clipped
+                }
             }
             val hideWeatherOnBg = prefs.getBoolean("custom_bg_hide_weather_fx", false)
             val suppressWeatherOnBg = (customBgBmp != null) && hideWeatherOnBg
@@ -351,15 +411,13 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.iv_glass_bg, View.VISIBLE)
             }
             val animate = PowerPolicy.animationsAllowed(context, prefs)
-            val bgModePref = prefs.getString("custom_bg_mode", BackgroundPresets.MODE_DEFAULT) ?: BackgroundPresets.MODE_DEFAULT
-            val bgPresetPref = prefs.getString("custom_bg_preset", "VN_MAP_NIGHT") ?: "VN_MAP_NIGHT"
-            val bgGpsDotOn = prefs.getBoolean("custom_bg_gps_dot", true)
             val showVnMapDot = customBgBmp != null &&
                 bgModePref == BackgroundPresets.MODE_PRESET &&
                 (bgPresetPref == "VN_MAP_NIGHT" || bgPresetPref == "VN_MAP_DAY") &&
                 bgGpsDotOn &&
                 animate &&
                 enableEffects
+            var vnMapDotActive = false
             if (showVnMapDot) {
                 val mapW = bgTargetW.coerceIn(240, 960)
                 val mapH = (mapW / aspectRatio.coerceIn(0.6f, 4.2f)).toInt().coerceIn(140, 720)
@@ -375,16 +433,11 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                     val padL = ((dotNorm.first * innerWdp - 24f) * densityPx).toInt().coerceIn(0, maxPadL)
                     val padT = ((dotNorm.second * innerHdp - 24f) * densityPx).toInt().coerceIn(0, maxPadT)
                     views.setViewPadding(R.id.frame_vn_map_dot, padL, padT, 0, 0)
-                    views.setViewVisibility(R.id.pb_vn_map_dot, View.VISIBLE)
-                } else {
-                    views.setViewVisibility(R.id.pb_vn_map_dot, View.GONE)
+                    vnMapDotActive = true
                 }
-            } else {
-                views.setViewVisibility(R.id.pb_vn_map_dot, View.GONE)
             }
             val glassShimmer = prefs.getBoolean("glass_shimmer", true)
             val showShimmer = enableEffects && glassShimmer && !suppressWeatherOnBg && DevicePerfProfile.allowGlassShimmer(context, powerMode)
-            views.setViewVisibility(R.id.pb_glass_shimmer, if (showShimmer) View.VISIBLE else View.GONE)
 
             val weatherFxEnabled = enableEffects && !suppressWeatherOnBg
             val isWeatherOnlyEffect = activeEffect in setOf(
@@ -392,8 +445,17 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 "MOON", "MOON_CLOUD", "FREEZE", "MELT", "LOTUS"
             )
             val skipOpaqueSkyArtOnBg = customBgBmp != null && (suppressWeatherOnBg && isWeatherOnlyEffect || (!suppressWeatherOnBg && activeEffect in setOf("CLOUD", "RAIN", "THUNDER")))
-            val rawArtBmp = if (!enableEffects || skipOpaqueSkyArtOnBg) null else WidgetArtRenderer.resolveArtBitmap(context, activeEffect, lunarToday.first, aspectRatio, weatherEff, yy)
-            val clippedArtBmp = rawArtBmp?.let { WidgetArtRenderer.clipBitmapToWidgetCorners(it) }
+            val maxArtH = DevicePerfProfile.maxArtHeightPx(context, powerMode)
+            val artCacheKey = "art|$activeEffect|${lunarToday.first}|$aspectBucket|$weatherEff|$yy|$isNight|$maxArtH"
+            val clippedArtBmp = if (!enableEffects || skipOpaqueSkyArtOnBg) {
+                null
+            } else {
+                WidgetArtRenderer.getCachedRemoteBitmap(artCacheKey) ?: WidgetArtRenderer.resolveArtBitmap(
+                    context, activeEffect, lunarToday.first, aspectRatio, weatherEff, yy
+                )?.let { raw ->
+                    WidgetArtRenderer.downscaleAndClipForRemoteViews(raw, maxArtH, artCacheKey)
+                }
+            }
             val isHolidayOverlay = enableEffects && activeEffect != "NONE" && activeEffect != weatherEff && activeEffect != "TET"
             val showRain = weatherFxEnabled && (activeEffect == "RAIN" || activeEffect == "THUNDER" || (activeEffect != "NONE" && isRealRain))
             val showThunder = weatherFxEnabled && (activeEffect == "THUNDER" || (activeEffect != "NONE" && weatherEff == "THUNDER"))
@@ -451,35 +513,20 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 windDirDeg = windDir,
                 windSpeedKmh = windSpeed
             )
-            val activeCloudViewId = CloudEffects.activeViewId(cloudSpec)
             val dPx = context.resources.displayMetrics.density
             val cloudBottomPx = (SceneEffects.lunarStripClearanceDp(minW, minH) * dPx).toInt()
             views.setViewPadding(R.id.frame_clouds_stage, 0, 0, 0, cloudBottomPx)
-            for (cid in CloudEffects.ALL_CLOUD_IDS) {
-                views.setViewVisibility(cid, if (cid == activeCloudViewId) View.VISIBLE else View.GONE)
-            }
+            val activeCloudLayout = if (animate) CloudEffects.activeLayoutRes(cloudSpec) else 0
             val showSun = weatherFxEnabled && !isTetScene && (activeEffect == "SUN" || activeEffect == "SUN_CLOUD" || activeEffect == "CLEAR")
-            views.setViewVisibility(R.id.pb_weather_sun, if (showSun) View.VISIBLE else View.GONE)
-            if (showSun) {
+            if (showSun && animate) {
                 val sp = SunRenderer.overlayPaddingPx(context, minW, minH, aspectRatio)
                 views.setViewPadding(R.id.frame_sun, sp[0], sp[1], sp[2], sp[3])
             }
 
-            fun vis(on: Boolean) = if (on) View.VISIBLE else View.GONE
-            views.setViewVisibility(R.id.pb_weather_firework, vis(scene.fireworks))
-            views.setViewVisibility(R.id.pb_weather_firework_fg, vis(scene.fireworksFg))
-            views.setViewVisibility(R.id.pb_weather_rain, if (showRain) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_week_rain_splash, if (showRain) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_weather_thunder_flash, if (showThunder) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_weather_thunder, if (showThunder) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_weather_tet, vis(scene.tetDecor))
-            views.setViewVisibility(R.id.pb_tet_lights, vis(scene.lights))
-            views.setViewVisibility(R.id.pb_tet_hangings, vis(scene.hangings))
             val sceneSizePct = prefs.getInt("scene_size", 100).coerceIn(50, 150)
             val useTeachersFlipper = scene.teachers && animate
             val useThanTaiFlipper = scene.thanTaiGif && animate
             val useWomensFlipper = scene.womens && animate
-            val useVnWomenFlipper = scene.vnWomen && animate
             val useFathersFlipper = scene.fathers && animate
             val useDoanNgoFlipper = scene.doanNgo && animate
             val hideStageImg = useTeachersFlipper || useThanTaiFlipper || useWomensFlipper || useFathersFlipper || useDoanNgoFlipper
@@ -495,34 +542,7 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 views.setViewLayoutMargin(R.id.frame_scene_stage, RemoteViews.MARGIN_RIGHT, 0f, TypedValue.COMPLEX_UNIT_DIP)
                 views.setViewLayoutMargin(R.id.frame_scene_stage, RemoteViews.MARGIN_TOP, 0f, TypedValue.COMPLEX_UNIT_DIP)
             }
-            views.setViewVisibility(R.id.vf_scene_womens, vis(useWomensFlipper))
-            views.setViewVisibility(R.id.vf_scene_vn_women, vis(useVnWomenFlipper))
-            views.setViewVisibility(R.id.vf_scene_fathers, vis(useFathersFlipper))
-            views.setViewVisibility(R.id.vf_scene_teachers, vis(useTeachersFlipper))
-            views.setViewVisibility(R.id.vf_scene_than_tai, vis(useThanTaiFlipper))
-            views.setViewVisibility(R.id.vf_scene_doan_ngo, vis(useDoanNgoFlipper))
-            views.setViewVisibility(R.id.pb_scene_petals, vis(scene.petals))
-            views.setViewVisibility(R.id.pb_scene_fire, vis(scene.fire))
-            views.setViewVisibility(R.id.pb_scene_clean, vis(scene.clean))
-            views.setViewVisibility(R.id.pb_scene_sad, vis(scene.sad))
-            views.setViewVisibility(R.id.pb_scene_flag, vis(scene.flag))
-            views.setViewVisibility(R.id.pb_scene_flag_29, vis(scene.flag29))
-            views.setViewVisibility(R.id.pb_scene_flag_304, vis(scene.flag304))
-            views.setViewVisibility(R.id.pb_scene_sparkle, vis(scene.sparkle))
-            views.setViewVisibility(R.id.pb_scene_kitchen_gods, vis(scene.kitchenGods))
-            views.setViewVisibility(R.id.pb_scene_bronze_drum, vis(scene.bronzeDrum))
-            views.setViewVisibility(R.id.pb_scene_womens, vis(scene.womens))
-            views.setViewVisibility(R.id.pb_scene_vn_women, vis(scene.vnWomen))
-            views.setViewVisibility(R.id.pb_scene_fathers, vis(scene.fathers))
-            views.setViewVisibility(R.id.pb_scene_mothers, vis(scene.mothers))
-            views.setViewVisibility(R.id.pb_scene_vu_lan, vis(scene.vuLan))
-            views.setViewVisibility(R.id.pb_scene_than_tai, vis(scene.thanTai))
-            views.setViewVisibility(R.id.pb_scene_doan_ngo, vis(scene.doanNgo))
-            views.setViewVisibility(R.id.pb_scene_teachers, vis(scene.teachers))
-            views.setViewVisibility(R.id.pb_scene_valentine, vis(scene.valentine))
-            for (cid in intArrayOf(R.id.pb_tet_corner_tl, R.id.pb_tet_corner_tr, R.id.pb_tet_corner_bl, R.id.pb_tet_corner_br)) {
-                views.setViewVisibility(cid, vis(scene.corners))
-            }
+            val activeFlipperLayout = WidgetFx.activeFlipperLayoutRes(scene, animate)
             // Vùng đặt cảnh: tự tránh đồng hồ (to nhỏ tuỳ chỉnh), cho phép thu phóng & đẩy từ dưới lên không cắt chữ
             val stagePad = SceneEffects.stagePaddingPx(
                 context, minW, minH, clockSize, layoutMode,
@@ -530,15 +550,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
                 prefs.getInt("scene_shift", 0), prefs.getInt("scene_shift_y", 0)
             )
             views.setViewPadding(R.id.frame_scene_stage, stagePad[0], stagePad[1], stagePad[2], stagePad[3])
-            views.setViewVisibility(R.id.pb_weather_mid_autumn, if (showMidAutumn) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.pb_weather_xmas, if (showXmas) View.VISIBLE else View.GONE)
-
-            if (showMoonStars) {
-                views.setViewVisibility(R.id.pb_weather_moon, View.GONE)
-                views.setViewVisibility(R.id.pb_weather_moon, View.VISIBLE)
-            } else {
-                views.setViewVisibility(R.id.pb_weather_moon, View.GONE)
-            }
 
             val curTempVal = prefs.getInt("last_temp_val", 28)
             val maxTempVal = prefs.getInt("last_max_val", 32)
@@ -546,17 +557,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val isVeryHot = curTempVal >= 34
             val showFreeze = weatherFxEnabled && (activeEffect == "FREEZE" || (activeEffect != "MELT" && !showRain && isVeryCold))
             val showHeatMelt = weatherFxEnabled && (activeEffect == "MELT" || (!showRain && !showFreeze && isVeryHot))
-
-            val umbrellaIds = intArrayOf(R.id.pb_clock_rain_umbrella, R.id.pb_clock_rain_umbrella_c, R.id.pb_clock_rain_umbrella_r)
-            val acIds = intArrayOf(R.id.pb_clock_heat_ac, R.id.pb_clock_heat_ac_c, R.id.pb_clock_heat_ac_r)
-            val freezeIds = intArrayOf(R.id.pb_clock_freeze, R.id.pb_clock_freeze_c, R.id.pb_clock_freeze_r)
-            val meltIds = intArrayOf(R.id.pb_clock_heat_melt, R.id.pb_clock_heat_melt_c, R.id.pb_clock_heat_melt_r)
-            for (uId in umbrellaIds) views.setViewVisibility(uId, if (showRain) View.VISIBLE else View.GONE)
-            for (aId in acIds) views.setViewVisibility(aId, if (showHeatMelt) View.VISIBLE else View.GONE)
-            for (fId in freezeIds) views.setViewVisibility(fId, if (showFreeze) View.VISIBLE else View.GONE)
-            for (mId in meltIds) views.setViewVisibility(mId, if (showHeatMelt) View.VISIBLE else View.GONE)
-            val zzzIds = intArrayOf(R.id.pb_clock_sleep_zzz, R.id.pb_clock_sleep_zzz_c, R.id.pb_clock_sleep_zzz_r)
-            for (zId in zzzIds) views.setViewVisibility(zId, if (weatherFxEnabled && isSleepTime) View.VISIBLE else View.GONE)
 
             val hourIds = intArrayOf(R.id.tc_hour, R.id.tc_hour_c, R.id.tc_hour_r)
             val minIds = intArrayOf(R.id.tc_minute, R.id.tc_minute_c, R.id.tc_minute_r)
@@ -733,27 +733,24 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showBattery = prefs.getBoolean("show_battery", true)
             val bInfo = PowerPolicy.batteryInfo(context)
             val activePillId = R.id.zone_battery_pill
-            val activePbId = R.id.pb_battery_charging
             val activeTvId = R.id.tv_battery_text
+            val showBatteryCharging = showBattery && bInfo.percent >= 0 && minH >= 135 && bInfo.charging
             if (showBattery && bInfo.percent >= 0 && minH >= 135) {
                 views.setViewVisibility(activePillId, View.VISIBLE)
                 val tempFormatted = if (bInfo.tempC > 0f) String.format(Locale.forLanguageTag("vi"), "%.1f°C", bInfo.tempC) else "--"
                 when {
                     bInfo.charging -> {
                         views.setInt(activePillId, "setBackgroundResource", R.drawable.bg_battery_pill_charging)
-                        views.setViewVisibility(activePbId, if (animate) View.VISIBLE else View.GONE)
                         views.setTextViewText(activeTvId, "⚡ Đang sạc ${bInfo.percent}% · $tempFormatted")
                         views.setTextColor(activeTvId, android.graphics.Color.parseColor("#4ADE80"))
                     }
                     bInfo.percent in 0..20 -> {
                         views.setInt(activePillId, "setBackgroundResource", R.drawable.bg_battery_pill_low)
-                        views.setViewVisibility(activePbId, View.GONE)
                         views.setTextViewText(activeTvId, "⚠️ Pin yếu ${bInfo.percent}% · $tempFormatted")
                         views.setTextColor(activeTvId, android.graphics.Color.parseColor("#FB7185"))
                     }
                     else -> {
                         views.setInt(activePillId, "setBackgroundResource", R.drawable.bg_glass_pill)
-                        views.setViewVisibility(activePbId, View.GONE)
                         views.setTextViewText(activeTvId, "🔋 Pin ${bInfo.percent}% · $tempFormatted")
                         views.setTextColor(activeTvId, (mainColor and 0x00FFFFFF) or (0xEB shl 24))
                     }
@@ -783,14 +780,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             val showLunarWaterLily = weatherFxEnabled &&
                 animate &&
                 ((activeEffect == "LOTUS") || (LunarCalendar.isLotusWaterLilyDay(dd, mm, yy) && !isMajorFestival))
-            views.setViewVisibility(
-                R.id.pb_lunar_water_lily,
-                if (showLunarWaterLily && isWestWind) View.VISIBLE else View.GONE
-            )
-            views.setViewVisibility(
-                R.id.pb_lunar_water_lily_rtl,
-                if (showLunarWaterLily && !isWestWind) View.VISIBLE else View.GONE
-            )
             val hasCustomStrip = !lunarStripColorHex.equals("AUTO", true) || !glassBorderColorHex.equals("AUTO", true)
             if (hasCustomStrip) {
                 val (stripW, stripH) = DevicePerfProfile.lunarStripSize(context, powerMode)
@@ -954,8 +943,6 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             } else {
                 views.setViewVisibility(R.id.iv_city_skyline, View.GONE)
             }
-            views.setViewVisibility(R.id.pb_city_rain, View.GONE)
-
             val playEffectIntent = Intent(context, LiquidWidgetProvider::class.java).apply { action = "com.custom.liquidwidget.PLAY_EFFECT" }
             val playEffectPi = PendingIntent.getBroadcast(context, 14, playEffectIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val settingsPi = PendingIntent.getActivity(context, 10, Intent(context, MainActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -976,12 +963,34 @@ class LiquidWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.zone_info_left_in_right_mode, calPi)
             views.setOnClickPendingIntent(R.id.zone_weather_right, weatherPi)
 
-            // Tiết kiệm pin: tắt mọi lớp hiệu ứng chuyển động, giữ lại hình tĩnh
-            if (!animate) {
-                for (aid in SceneEffects.ANIMATED_IDS) views.setViewVisibility(aid, View.GONE)
-                views.setViewVisibility(R.id.pb_lunar_water_lily, View.GONE)
-                views.setViewVisibility(R.id.pb_lunar_water_lily_rtl, View.GONE)
-            }
+            WidgetFx.applyHomeEffects(
+                views = views,
+                packageName = context.packageName,
+                spec = WidgetFx.Spec(
+                    animate = animate,
+                    layoutMode = layoutMode,
+                    activeCloudLayout = activeCloudLayout,
+                    showMoonStars = showMoonStars,
+                    showSun = showSun,
+                    showMidAutumn = showMidAutumn,
+                    showXmas = showXmas,
+                    showRain = showRain,
+                    showThunder = showThunder,
+                    showShimmer = showShimmer,
+                    showFreeze = showFreeze,
+                    showHeatMelt = showHeatMelt,
+                    showSleepZzz = weatherFxEnabled && isSleepTime,
+                    showVnMapDot = vnMapDotActive,
+                    showBatteryCharging = showBatteryCharging,
+                    showLunarWaterLily = showLunarWaterLily,
+                    isWestWind = isWestWind,
+                    scene = scene,
+                    activeFlipperLayout = activeFlipperLayout
+                )
+            )
+            lastRenderedAnimate = animate
+            lastRenderedDayKey = yy * 10000 + mm * 100 + dd
+            lastWidgetBoundsMs[appWidgetId] = Triple(minW, minH, System.currentTimeMillis())
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
 

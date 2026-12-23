@@ -25,6 +25,11 @@ object WidgetArtRenderer {
         override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {}
     }
 
+    private val remoteArtCache = object : android.util.LruCache<String, Bitmap>(6 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount.coerceAtLeast(1)
+        override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {}
+    }
+
     fun drawLunarWaterLilyBitmap(
         widthPx: Int,
         heightPx: Int,
@@ -1311,6 +1316,40 @@ object WidgetArtRenderer {
         }
         canvas.drawRoundRect(rect, radius, radius, shaderPaint)
         return out
+    }
+
+    fun getCachedRemoteBitmap(cacheKey: String): Bitmap? =
+        remoteArtCache.get(cacheKey)?.takeUnless { it.isRecycled }
+
+    fun putCachedRemoteBitmap(cacheKey: String, bmp: Bitmap) {
+        if (!bmp.isRecycled) remoteArtCache.put(cacheKey, bmp)
+    }
+
+    /** Thu gọn bitmap hiệu ứng nền cho RemoteViews (giảm dung lượng Binder IPC) và bo 4 góc + lưu cache LRU. */
+    fun downscaleAndClipForRemoteViews(
+        src: Bitmap,
+        maxHeightPx: Int,
+        cacheKey: String? = null
+    ): Bitmap {
+        if (cacheKey != null) {
+            getCachedRemoteBitmap(cacheKey)?.let { return it }
+        }
+        val targetH = maxHeightPx.coerceAtLeast(96)
+        val scaled = if (src.height > targetH && src.width > 4) {
+            val scale = targetH.toFloat() / src.height.toFloat()
+            val targetW = (src.width * scale).toInt().coerceAtLeast(4)
+            Bitmap.createScaledBitmap(src, targetW, targetH, true)
+        } else {
+            src
+        }
+        val clipped = clipBitmapToWidgetCorners(scaled)
+        if (scaled !== src && scaled !== clipped && !scaled.isRecycled) {
+            scaled.recycle()
+        }
+        if (cacheKey != null && !clipped.isRecycled) {
+            remoteArtCache.put(cacheKey, clipped)
+        }
+        return clipped
     }
 
     /** Vẽ nền kính bo tròn cho dải lịch âm khi người dùng tùy chỉnh màu dải lịch âm hoặc kính viền nền. */
